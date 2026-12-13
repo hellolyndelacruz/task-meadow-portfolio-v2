@@ -495,7 +495,7 @@
   // 7. Typing test: pink mechanical keyboard + a little desktop with today's tasks
   (function () {
     var box = $("typer"), kb = $("kb");
-    if (!box || !kb) return;
+    if (!box) return;
     // TKL board in white & mint (matches the sample): [id, label, width-in-units, extra class]
     // ids keep the old names so the typing animation can find keys; "|" = gap, "_" = half gap
     var G = "green", rows = [
@@ -506,9 +506,9 @@
       [["⇧", "⇧ Shift", 2.25], ["z", "Z"], ["x", "X"], ["c", "C"], ["v", "V"], ["b", "B"], ["n", "N"], ["m", "M"], [",", "&lt;<br>,"], [".", "&gt;<br>.", 1, G], ["/", "?<br>/"], ["⇧r", "⇧ Shift ♥♥♥", 2.75], "_", ["_x2", "", 1, "ghost"], ["↑", "♥"], ["_x3", "", 1, "ghost"]],
       [["ctrl", "Control", 1.25], ["sys", "System", 1.25], ["⌥", "Alt", 1.25], [" ", "", 6.25, "space"], ["♥", "♥", 1.25], ["⌥r", "Alt", 1.25], ["fn", "Fn", 1.25], ["ctrlr", "Control", 1.25], "_", ["←", "♥"], ["↓", "♥"], ["→", "♥"]]
     ];
-    var keys = {}, mk = kb.parentNode;
+    var keys = {}, mk = kb && kb.parentNode;
     if (mk) mk.classList.add("tkl");
-    rows.forEach(function (r, ri) {
+    if (kb) rows.forEach(function (r, ri) {
       var row = document.createElement("div"); row.className = "kr tk-row tk-row" + ri;
       r.forEach(function (k) {
         var el = document.createElement("span");
