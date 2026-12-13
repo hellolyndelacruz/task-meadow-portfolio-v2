@@ -41,7 +41,8 @@
     });
     var cnt = document.getElementById("ksCount"); if (cnt) cnt.textContent = N;
     if (pickTile) { var p = pickTile; setTimeout(function () { p.classList.add("tg-pick"); }, 900); }
-    setTimeout(function () { box.classList.remove("feeding"); sec.classList.add("tg-done"); busy = false; }, 300);
+    // hide the reel at once: once feeding stops it would spring back to its idle shape across the tablet
+    box.classList.remove("feeding"); sec.classList.add("tg-done"); busy = false;
   }
   function desk(tile) {
     if (busy) return; busy = true; pickTile = tile || null;
