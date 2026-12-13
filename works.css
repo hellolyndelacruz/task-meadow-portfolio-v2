@@ -53,3 +53,12 @@
 .wk.in .wk-table tbody tr, .wk .wk-table tbody tr.wk-in { animation: wkRow .45s calc(var(--r) * 45ms) cubic-bezier(.2, .8, .2, 1) forwards; }
 @keyframes wkRow { to { opacity: 1; transform: none; } }
 @media (max-width: 960px) { .wk { grid-template-columns: 1fr; } }
+/* the Boolean string, shown like a code snippet */
+.wk-code { position: relative; margin: 0 0 18px; padding: 12px 44px 12px 14px; border-radius: 14px; background: #10161d; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.wk-code code { display: block; font: 600 12.5px/1.6 var(--f-mono); color: #e6edf3; word-break: break-word; }
+.wk-code .op { color: #7dd3fc; font-weight: 800; }
+.wk-code .p { color: #fbbf24; }
+.wk-code .q { color: #86efac; }
+.wk-copy { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: 0; border-radius: 8px; color: #e6edf3; background: rgba(255, 255, 255, .1); cursor: pointer; transition: background .2s; }
+.wk-copy:hover { background: rgba(255, 255, 255, .2); }
+.wk-copy.done { background: #16a34a; }

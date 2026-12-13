@@ -15,3 +15,12 @@
     if (count) count.textContent = n;
   });
 })();
+// copy the Boolean search string
+(function () {
+  var b = document.querySelector(".wk-copy"); if (!b) return;
+  b.addEventListener("click", function () {
+    var t = b.parentNode.querySelector("code").textContent;
+    var ok = function () { b.classList.add("done"); b.innerHTML = '<i class="fa-solid fa-check"></i>'; setTimeout(function () { b.classList.remove("done"); b.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
+  });
+})();
