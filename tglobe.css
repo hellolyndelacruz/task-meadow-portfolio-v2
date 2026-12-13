@@ -65,3 +65,10 @@
 #tools .ks-grid.filtering .ks-tile.hit { opacity: 1; background: linear-gradient(160deg, #26324a, #1a2232); }
 #tools .ks-glare { background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0 10%, transparent 24%); }
 #tools .ks-glare::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .06) 50%, transparent); }
+
+/* crisp text: lift the pocket's tools in 2D (3D depth + scale made the text rasterise soft) */
+#tools .ks-panel { perspective: none; }
+#tools .ks-grid { transform-style: flat; }
+#tools .ks-tile { --z: 0px; will-change: auto; transform: translate3d(0, var(--y), 0); }
+#tools .ks-grid.filtering .ks-tile { --z: 0px; --s: 1; }
+#tools .ks-grid.filtering .ks-tile.hit { --z: 0px; --s: 1; --y: -3px; }
