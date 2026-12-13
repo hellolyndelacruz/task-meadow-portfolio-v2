@@ -31,15 +31,15 @@
   var HOT = "a, button, [role='button'], .iac-p, input, textarea, select, label";
   function tick() {
     rx += (mx - rx) * .2; ry += (my - ry) * .2;
-    ring.style.transform = "translate(" + rx + "px," + ry + "px)";
-    spot.style.setProperty("--mx", mx + "px"); spot.style.setProperty("--my", my + "px");
+    ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+    spot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
     raf = Math.abs(mx - rx) + Math.abs(my - ry) > .3 ? requestAnimationFrame(tick) : 0;
   }
   document.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse") return;
     if (rx < -900) { rx = e.clientX; ry = e.clientY; }
     mx = e.clientX; my = e.clientY;
-    dot.style.transform = "translate(" + mx + "px," + my + "px)";
+    dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
     spot.classList.add("on"); ring.classList.add("on"); dot.classList.add("on");
     ring.classList.toggle("hot", !!(e.target.closest && e.target.closest(HOT)));
     if (!raf) raf = requestAnimationFrame(tick);

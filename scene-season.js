@@ -59,7 +59,7 @@
   var par = { x: 0, y: 0, tx: 0, ty: 0 };
   function size() {
     var b = host.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2); W = b.width; H = b.height;
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5); W = b.width; H = b.height;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
@@ -161,7 +161,7 @@
     while (parts.length < target()) parts.push(spawnAnywhere(k, true));
     // photo parallax eases toward the cursor
     par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06;
-    host.style.setProperty("--px", par.x.toFixed(3)); host.style.setProperty("--py", par.y.toFixed(3));
+    photos.style.transform = "translate3d(" + (par.x * -22).toFixed(1) + "px," + (par.y * -14).toFixed(1) + "px,0)";
     draw();
     requestAnimationFrame(tick);
   }

@@ -21,7 +21,7 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -56,8 +56,11 @@
     ctx.globalAlpha = a * .25; ctx.beginPath(); ctx.arc(0, 0, p.s * 2.6, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
   }
 
+  var heroOn = false, hero = document.getElementById("seasonStage");
+  if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) ctx.clearRect(0, 0, W, H); }).observe(hero);
   function frame(now) {
     raf = requestAnimationFrame(frame);
+    if (heroOn) { last = 0; return; }
     var dt = Math.min((now - (last || now)) / 1000, .05); last = now;
     var t = now / 1000;
     ctx.clearRect(0, 0, W, H);

@@ -20,24 +20,53 @@
     btn.querySelector("i").className = on ? "fa-solid fa-tablet-screen-button" : "fa-solid fa-earth-europe";
     if (hint) hint.textContent = on ? "Hover a tool to read it, click it to open its pocket." : HINT0;
   }
+  // globe -> tablet: the reel whips and unspools, the globe rushes at you and dissolves,
+  // then the tablet rises and every tool bursts out of the spot where the Earth was
+  var leaving = false, busy = false;
   function desk(tile) {
+    if (busy) return; busy = true; leaving = true;
+    var g = holder.getBoundingClientRect(), ox = g.left + g.width / 2, oy = g.top + g.height / 2;
     box.classList.add("leaving");
     setTimeout(function () {
-      box.classList.remove("leaving");
+      box.classList.remove("leaving"); leaving = false;
       sec.classList.add("tg-on");
       btn.setAttribute("aria-expanded", "true");
-      stage.classList.remove("in"); void stage.offsetWidth; stage.classList.add("in");
+      stage.classList.remove("in");
       var c = document.querySelector('.ks-cat[data-f="' + (tile ? tile.dataset.cat : "all") + '"]');
       if (c) c.click();
       tiles.forEach(function (t) { t.classList.remove("tg-pick"); });
-      if (tile) tile.classList.add("tg-pick");
-      stage.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 650);
+      burst(ox, oy, tile);
+      setTimeout(function () {
+        busy = false;
+        var r = stage.getBoundingClientRect();
+        if (r.top < 60 || r.bottom > innerHeight + 40) stage.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 1100);
+    }, 720);
+  }
+  function burst(ox, oy, pick) {
+    if (!document.body.animate) { if (pick) pick.classList.add("tg-pick"); return; }
+    var kiosk = document.getElementById("kiosk");
+    kiosk.animate([{ opacity: 0, transform: "perspective(1600px) translate3d(0, 70px, -220px) rotateX(16deg) scale(.86)", filter: "blur(6px)" },
+      { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 900, easing: "cubic-bezier(.2,.9,.25,1)" });
+    document.querySelectorAll("#tools .ks-cat").forEach(function (b, i) {
+      b.animate([{ opacity: 0, transform: "translate3d(-40px,0,0)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 250 + i * 55, easing: "cubic-bezier(.2,.9,.25,1)", fill: "backwards" });
+    });
+    tiles.forEach(function (t) {
+      var r = t.getBoundingClientRect(), dx = ox - (r.left + r.width / 2), dy = oy - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+      t.animate([
+        { opacity: 0, transform: "translate3d(" + dx.toFixed(0) + "px," + dy.toFixed(0) + "px,0) scale(.15) rotate(" + (Math.random() * 60 - 30).toFixed(0) + "deg)" },
+        { opacity: 1, offset: .35 },
+        { opacity: 1, transform: "none" }
+      ], { duration: 950, delay: 120 + d * .45, easing: "cubic-bezier(.2,1.15,.35,1)", fill: "backwards" });
+    });
+    if (pick) setTimeout(function () { pick.classList.add("tg-pick"); }, 1300);
   }
   btn.addEventListener("click", function () { if (!wrapped) setWrap(true); else desk(null); });
   if (back) back.addEventListener("click", function () {
-    sec.classList.remove("tg-on"); btn.setAttribute("aria-expanded", "false");
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    var k = document.getElementById("kiosk");
+    function swap() { sec.classList.remove("tg-on"); btn.setAttribute("aria-expanded", "false"); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    if (!k.animate) return swap();
+    k.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "perspective(1600px) translate3d(0,40px,-260px) rotateX(-12deg) scale(.8)", filter: "blur(8px)" }], { duration: 450, easing: "cubic-bezier(.5,0,.75,0)" }).onfinish = swap;
   });
 
   var gl = cv && (cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true }) || cv.getContext("experimental-webgl"));
@@ -214,10 +243,10 @@
   }
 
   // ---------- render loop ----------
-  var W = 0, H = 0, DPR = 1, live = false, running = false, last = 0, spin = 0, earthSpin = 0;
+  var boost = 0, W = 0, H = 0, DPR = 1, live = false, running = false, last = 0, spin = 0, earthSpin = 0;
   var mx = 0, my = 0, tmx = 0, tmy = 0, px = -1, py = -1, MVP = null, MV = null, PR = null;
   function size() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   }
   function loc(p, n) { return gl.getAttribLocation(p, n); }
@@ -226,16 +255,17 @@
     if (!live) { running = false; return; }
     var dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
     var time = now / 1000;
-    wrapT += (wrapped ? 1 : -1) * dt / 2.4; wrapT = Math.max(0, Math.min(1, wrapT));
-    var want = hoverTool >= 0 ? .04 : .32; speed += (want - speed) * Math.min(1, dt * 4);
-    flow += speed * dt; spin += dt * (hoverTool >= 0 ? .01 : .06); earthSpin += dt * .12;
+    boost += ((leaving ? 1 : 0) - boost) * Math.min(1, dt * 3.2);
+    wrapT += (wrapped && !leaving ? 1 : -1) * dt / (leaving ? .7 : 2.4); wrapT = Math.max(0, Math.min(1, wrapT));
+    var want = leaving ? 4 : hoverTool >= 0 ? .04 : .32; speed += (want - speed) * Math.min(1, dt * 4);
+    flow += speed * dt; spin += dt * (hoverTool >= 0 ? .01 : .06) + dt * boost * 2.2; earthSpin += dt * .12;
     mx += (tmx - mx) * .05; my += (tmy - my) * .05;
     if (!W) size();
     gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     var fov = 30 * Math.PI / 180, D = (H / 2) / Math.tan(fov / 2);
-    var fit = Math.min(1, W / (W < 700 ? 820 : 1150), H / 600);
+    var fit = Math.min(1, W / (W < 700 ? 820 : 1150), H / 600) * (1 + boost * boost * .9);
     PR = persp(fov, W / H, 50, D + 2000);
     var world = mul(tr(0, 0, -D), mul(rX(.2 + my * .18), mul(rZ(-.14), mul(rY(spin + mx * .35), sc(fit)))));
     // globe

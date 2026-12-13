@@ -23,12 +23,12 @@
 .tg-hint { min-height: 1.4em; margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
 
 /* globe leaves, tablet takes its place */
-.tg.leaving { animation: tgOut .65s cubic-bezier(.5, 0, .75, 0) forwards; }
-@keyframes tgOut { to { opacity: 0; transform: scale(.5) translateY(-40px); filter: blur(8px); } }
+.tg-stage, .tg-open, .tg-hint { transition: opacity .6s ease, filter .6s ease, transform .6s cubic-bezier(.5, 0, .75, 0); }
+.tg.leaving .tg-stage { opacity: 0; filter: blur(14px) brightness(1.6); transition: opacity .45s ease .28s, filter .45s ease .28s; }
+.tg.leaving .tg-open, .tg.leaving .tg-hint { opacity: 0; transform: translateY(24px); }
+.tg.leaving { pointer-events: none; }
 #tools.tg-on .tg { display: none; }
 #tools:not(.tg-on) #kioskStage, #tools:not(.tg-on) .tg-backrow { display: none; }
-#tools.tg-on #kioskStage { animation: tgDesk 1s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes tgDesk { from { opacity: 0; transform: perspective(1400px) translate3d(0, 60px, -260px) rotateX(-18deg) scale(.7); } }
 .tg-backrow { text-align: center; margin-top: 4px; }
 .ks-tile.tg-pick::before { content: ""; position: absolute; inset: -4px; border-radius: 16px; pointer-events: none; border: 2px solid var(--ring, var(--c)); animation: tgPick 1.4s ease-out 3; }
 @keyframes tgPick { 0% { opacity: 1; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.12); } }
@@ -38,3 +38,30 @@
   .tg-stage { height: 440px; }
   .tg-stage::before { width: 320px; height: 320px; margin: -160px 0 0 -160px; }
 }
+
+/* =====================================================================
+   The tool desk, restyled as a "reel room": a dark glass screen with film
+   sprockets on its edges, tools as softly lit cards whose icons glow in
+   their own brand colour, matching the ribbon and the night-blue globe.
+   ===================================================================== */
+#tools .ks-screen { --ks-screen: radial-gradient(120% 80% at 85% -10%, rgba(80, 140, 255, .22), transparent 55%), linear-gradient(160deg, #141a24, #0b0f16);
+  --ks-tile: #1a212c; --ks-bar: #0d1118; --ink: #eef2f8; --ink-2: #8d99ab; --line: rgba(255, 255, 255, .07); --sky: rgba(255, 255, 255, .08); --blue-d: #cfe0ff; --track: rgba(255, 255, 255, .1);
+  color: var(--ink); border-color: #05070b; }
+#tools .ks-bar { position: relative; padding-bottom: 16px; color: var(--ink); }
+#tools .ks-bar::after, #tools .ks-foot::before { content: ""; position: absolute; left: 0; right: 0; height: 8px; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .5) 2px, transparent 2.6px) 6px 50% / 16px 8px repeat-x; }
+#tools .ks-bar::after { bottom: 3px; }
+#tools .ks-foot { position: relative; padding-top: 16px; }
+#tools .ks-foot::before { top: 2px; }
+#tools .ks-panel { background: rgba(255, 255, 255, .025); box-shadow: inset 0 0 0 1px var(--line); }
+#tools .ks-panel-head h4 { color: #fff; }
+#tools .ks-cat { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+#tools .ks-cat .kc-ico { background: rgba(255, 90, 70, .14); color: #ff7a66; }
+#tools .ks-tile { background: linear-gradient(160deg, #1e2633, #161c26); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 22px -14px rgba(0, 0, 0, .8); }
+#tools .ks-tile .kt-ico { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 18px -6px var(--ring, var(--c)); }
+#tools .ks-tile:hover { --y: -5px; background: linear-gradient(160deg, #253043, #1a2130); }
+#tools .ks-tile .kt-txt b { color: #f3f6fb; }
+#tools .ks-grid.filtering .ks-tile { opacity: .18; }
+#tools .ks-grid.filtering .ks-tile.hit { opacity: 1; background: linear-gradient(160deg, #26324a, #1a2232); }
+#tools .ks-glare { background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0 10%, transparent 24%); }
+#tools .ks-glare::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .06) 50%, transparent); }
