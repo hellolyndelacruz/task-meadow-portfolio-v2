@@ -1,5 +1,5 @@
 /* "Meet Lyn": a black and white film still between the dream and the contact form */
-.meet { position: relative; display: block !important; background: #0a0a0a !important; padding: 0; margin: 0; border-radius: 0 !important; overflow: hidden; isolation: isolate; }
+.lynfilm { position: relative; display: block; background: #0a0a0a; padding: 0; margin: 0; overflow: hidden; isolation: isolate; }
 .meet-holes { display: block; height: 26px; background:
   radial-gradient(closest-side, transparent 0, transparent 0) ,
   repeating-linear-gradient(90deg, transparent 0 14px, #d9d3c4 14px 30px, transparent 30px 44px) 0 50% / 100% 12px no-repeat, #0b0b0b;
@@ -20,7 +20,7 @@
 .meet-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, #0a0a0a 0, transparent 6%, transparent 94%, #0a0a0a 100%), linear-gradient(0deg, rgba(5,5,5,.5), transparent 25%); }
 .meet-grain { display: none; }
-.meet::before { content: ""; position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .08; mix-blend-mode: screen;
+.lynfilm::before { content: ""; position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .08; mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: meetGrain .9s steps(4) infinite; z-index: 3; }
 @keyframes meetGrain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
