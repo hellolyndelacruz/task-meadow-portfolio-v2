@@ -169,7 +169,9 @@
     "vec3 h=normalize(L+v);float sp=pow(max(dot(nn,h),0.),60.)*.55+pow(max(dot(nn,h),0.),8.)*.08;" +
     "float fr=pow(1.-abs(dot(nn,v)),4.)*.18;" +
     "vec3 col=c*lit*vec3(1.,.98,.94)+vec3(sp+fr);" +
-    "if(!gl_FrontFacing)col=vec3(.07,.06,.055)*(.6+.6*df)+vec3(sp*.5);" +
+    // the back of real film: clear amber acetate, the printed frames showing through faded and mirrored
+    "if(!gl_FrontFacing){float lum=dot(c,vec3(.3,.59,.11));vec3 base=mix(vec3(.86,.66,.42),vec3(.98,.86,.66),lum);" +
+    "base=mix(base,c,.22);col=base*(.62+.38*df)+vec3(sp*.7+fr);}" +
     "if(abs(id-hov)<.5)col*=1.12;" +
     "float fog=smoothstep(-dz-700.,-dz+200.,vP.z);col*=.55+.45*fog;" +
     "float a=smoothstep(0.,.06,vT.z)*smoothstep(1.,.94,vT.z);gl_FragColor=vec4(col*a,a);}");
@@ -293,7 +295,8 @@
   var spH = 520, TILT = .3, CT = Math.cos(TILT), ST = Math.sin(TILT);
   function spiral(q, time, o, i) {
     var th = q * 4.2 * Math.PI * 2 - time * 1.6, r = 14 + spR * Math.pow(1 - q, 1.15);
-    var x = r * Math.cos(th), z = r * Math.sin(th), y = spH * (.5 - q);
+    // the funnel's lower half wanders gently, like a real twister
+    var sw = q * q, x = r * Math.cos(th) + Math.sin(time * 1.1 + q * 2.6) * 26 * sw, z = r * Math.sin(th) + Math.cos(time * .9 + q * 2.2) * 18 * sw, y = spH * (.5 - q);
     o[0] = tx + x; o[1] = ty + y * CT - z * ST; o[2] = y * ST + z * CT;
   }
   var flow = 0, speed = .32, fitNow = 1, drainNow = 0;
