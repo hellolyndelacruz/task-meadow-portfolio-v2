@@ -103,8 +103,6 @@
 .idc-social a[aria-label="LinkedIn"]  { --sb: #e2ecf7; --sc: #0a66c2; }
 .idc-social a[aria-label="Facebook"]  { --sb: #e3edfc; --sc: #1877f2; }
 .idc-social a[aria-label="Instagram"] { --sb: #fbe6ef; --sc: #d62976; }
-.idc-social a[aria-label="TikTok"]    { --sb: #ececec; --sc: #111; }
-.idc-social a[aria-label="Linktree"]  { --sb: #e6f2e0; --sc: #3f8f3a; }
 .idc-social a[aria-label="Email"]     { --sb: #fde4e1; --sc: #d6312a; }
 .idc-social a[aria-label="Phone"]     { --sb: #e2efe3; --sc: #2f7a3c; }
 .ab-profile .idc-connect.script { color: var(--green-d, #3d5a2f); }
