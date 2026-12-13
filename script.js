@@ -227,16 +227,17 @@
   (function () {
     var root = document.documentElement, btn = $("themeBtn"), meta = document.querySelector('meta[name="theme-color"]');
     var THEMES = [
-      { id: "meadow", name: "Meadow", desc: "Olive, sage, poppy, peach", sw: ["#6b8a4e", "#d4dfa6", "#d14b4b", "#f7e3c3"], color: "#6b8a4e" },
-      { id: "light", name: "Alpine", desc: "Pine green on cream", sw: ["#2f5d3a", "#a9bd94", "#e2b33c", "#f6efdf"], color: "#1f4a2c" },
-      { id: "picnic", name: "Cozy Picnic", desc: "Olive, oat, terracotta", sw: ["#536344", "#fbf5e9", "#e8d8be", "#bf765e", "#382e28"], color: "#536344", isNew: true },
-      { id: "lakeside", name: "Lakeside Meadow", desc: "Pine, lake blue, soft sage", sw: ["#264f46", "#f5f8f4", "#a9cbcd", "#b6c5a4", "#273b39"], color: "#264f46", isNew: true },
+      { id: "spring", name: "Spring", desc: "Meadow green, blossom pink", sw: ["#6b8a4e", "#d4dfa6", "#d65f86", "#ffc4d6"], color: "#6b8a4e" },
+      { id: "summer", name: "Summer", desc: "Lake blue, sunshine, sunset", sw: ["#264f46", "#a9cbcd", "#f2b632", "#e0803a"], color: "#264f46" },
+      { id: "autumn", name: "Autumn", desc: "Olive, rust, harvest gold", sw: ["#536344", "#e8d8be", "#e0a03a", "#c8642a"], color: "#536344" },
+      { id: "winter", name: "Winter", desc: "Frosted slate and snow", sw: ["#2f4f6b", "#d6e4f0", "#4f86c0", "#fbfdff"], color: "#2f4f6b" },
       { id: "dark", name: "Night", desc: "Moss under the stars", sw: ["#5e9a6c", "#3a4840", "#e8c25a", "#2e3a33"], color: "#0e1a13" }
     ];
-    function cur() { var t = root.getAttribute("data-theme"); return THEMES.some(function (x) { return x.id === t; }) ? t : "meadow"; }
+    function season() { var m = new Date().getMonth(); return m < 2 || m === 11 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn"; }
+    function cur() { var t = root.getAttribute("data-theme"); return THEMES.some(function (x) { return x.id === t; }) ? t : season(); }
     var pop = document.createElement("div");
     pop.className = "tpick"; pop.id = "tpick"; pop.setAttribute("role", "radiogroup"); pop.setAttribute("aria-label", "Choose a theme");
-    pop.innerHTML = '<p class="tpick-t">Choose a theme</p>' + THEMES.map(function (t) {
+    pop.innerHTML = '<p class="tpick-t">Choose a season</p>' + THEMES.map(function (t) {
       return '<button type="button" role="radio" data-t="' + t.id + '"><span class="tp-sw" aria-hidden="true">' + t.sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") +
         '</span><span class="tp-txt"><b>' + t.name + (t.isNew ? '<span class="tp-new">NEW</span>' : "") + '</b><small>' + t.desc + '</small></span><i class="fa-solid fa-check tp-check" aria-hidden="true"></i></button>';
     }).join("");

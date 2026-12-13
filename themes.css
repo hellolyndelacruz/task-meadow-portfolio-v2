@@ -1,20 +1,22 @@
 /* =====================================================================
-   The Task Meadow · themes
-   light (Alpine) and dark (Night) live in style.css. The palette themes
+   The Task Meadow · season themes
+   light (Alpine) and dark (Night) live in style.css. The season themes
    below are built on the light theme and only change tokens + accents.
-     meadow   · olive #6B8A4E · sage #D4DFA6 · poppy #D14B4B · peach #F7E3C3
-     picnic   · olive #536344 · cream #FBF5E9 · oat #E8D8BE · terracotta #BF765E · brown #382E28
-     lakeside · pine #264F46 · mist #F5F8F4 · lake #A9CBCD · sage #B6C5A4 · charcoal #273B39
+     spring · olive #6B8A4E · sage #D4DFA6 · blossom #D65F86
+     summer · pine #264F46 · lake #A9CBCD · sun #F2B632 · sunset #E0803A
+     autumn · olive #536344 · oat #E8D8BE · gold #E0A03A · rust #C8642A
+     winter · slate #2F4F6B · frost #D6E4F0 · ice #4F86C0 · snow #FBFDFF
+   The site opens in the current season; falling effects: seasons.js
    ===================================================================== */
 
-/* ---------- Meadow ---------- */
-:root[data-theme="meadow"] {
+/* ---------- Spring: meadow green with blossom pink ---------- */
+:root[data-theme="spring"] {
   --t-1: #6b8a4e; --t-1d: #4e6a36; --t-1dd: #3a5027;
-  --t-accent: #d14b4b; --t-accent-l: #ffb4a8; --t-soft: #d4dfa6; --t-chip: #d4dfa6;
+  --t-accent: #d65f86; --t-accent-l: #ffc4d6; --t-soft: #d4dfa6; --t-chip: #d4dfa6;
   --t-veil: 58, 64, 30; --t-veil2: 90, 80, 40;
 
   --brand: var(--t-1d); --brand-2: var(--t-1);
-  --red: #c94545; --red-d: #b83a3a;
+  --red: #c9557a; --red-d: #b0466a;
   --blue: var(--t-1); --blue-d: var(--t-1dd);
   --green: var(--t-1); --green-d: var(--t-1d);
   --gold: #e3a94f;
@@ -41,20 +43,20 @@
   color-scheme: light;
 }
 
-/* ---------- Cozy Picnic ---------- */
-:root[data-theme="picnic"] {
+/* ---------- Autumn: olive, rust and harvest gold ---------- */
+:root[data-theme="autumn"] {
   --t-1: #536344; --t-1d: #424f36; --t-1dd: #313b28;
-  --t-accent: #bf765e; --t-accent-l: #f2b8a4; --t-soft: #e8d8be; --t-chip: #e8d8be;
+  --t-accent: #c8642a; --t-accent-l: #f6c39a; --t-soft: #e8d8be; --t-chip: #e8d8be;
   --t-veil: 56, 46, 40; --t-veil2: 120, 84, 60;
 
   --brand: var(--t-1d); --brand-2: var(--t-1);
-  --red: #a9604a; --red-d: #8f4f3b;
+  --red: #b5531f; --red-d: #94431a;
   --blue: var(--t-1); --blue-d: var(--t-1dd);
   --green: var(--t-1); --green-d: var(--t-1d);
-  --gold: #d6a04e;
+  --gold: #e0a03a;
   --ink: #382e28; --ink-2: #6e5f53;
   --paper: #fffcf5; --cream: #fbf5e9; --sky: #f1e6d3;
-  --gingham: rgba(191, 118, 94, .2); --gingham-solid: #dfb7a4;
+  --gingham: rgba(200, 110, 50, .2); --gingham-solid: #e0b08a;
   --line: rgba(56, 46, 40, .13);
   --shadow: 0 18px 40px -18px rgba(56, 46, 40, .45); --shadow-sm: 0 8px 20px -10px rgba(56, 46, 40, .38);
   --card: #fffdf8; --card-a: rgba(255, 253, 248, .94); --card-2: #f5ecdc;
@@ -75,17 +77,17 @@
   color-scheme: light;
 }
 
-/* ---------- Lakeside Meadow ---------- */
-:root[data-theme="lakeside"] {
+/* ---------- Summer: lake blue with sunset orange ---------- */
+:root[data-theme="summer"] {
   --t-1: #264f46; --t-1d: #1e4039; --t-1dd: #16302b;
-  --t-accent: #3f8086; --t-accent-l: #bfe0e2; --t-soft: #a9cbcd; --t-chip: #d4e6e7;
+  --t-accent: #e0803a; --t-accent-l: #ffd29e; --t-soft: #a9cbcd; --t-chip: #d4e6e7;
   --t-veil: 22, 44, 42; --t-veil2: 40, 80, 84;
 
   --brand: var(--t-1d); --brand-2: var(--t-1);
-  --red: #2f6a62; --red-d: #264f46;
+  --red: #d36f32; --red-d: #b85d27;
   --blue: #3f8086; --blue-d: #264f46;
   --green: #3a6b5f; --green-d: var(--t-1);
-  --gold: #c9b25e;
+  --gold: #f2b632;
   --ink: #273b39; --ink-2: #546a67;
   --paper: #fbfdfb; --cream: #f5f8f4; --sky: #e2eeee;
   --gingham: rgba(182, 197, 164, .42); --gingham-solid: #b6c5a4;
@@ -109,32 +111,67 @@
   color-scheme: light;
 }
 
+/* ---------- Winter: frosted slate blue and snow ---------- */
+:root[data-theme="winter"] {
+  --t-1: #2f4f6b; --t-1d: #233d55; --t-1dd: #182c40;
+  --t-accent: #4f86c0; --t-accent-l: #cfe3f7; --t-soft: #d6e4f0; --t-chip: #e3edf6;
+  --t-veil: 24, 40, 60; --t-veil2: 70, 100, 130;
+
+  --brand: var(--t-1d); --brand-2: var(--t-1);
+  --red: #4a7fb5; --red-d: #36658f;
+  --blue: #4f86c0; --blue-d: var(--t-1);
+  --green: #3f6b8a; --green-d: var(--t-1);
+  --gold: #c9a94e;
+  --ink: #1f2d3a; --ink-2: #556677;
+  --paper: #fbfdff; --cream: #f3f7fb; --sky: #e3edf6;
+  --gingham: rgba(150, 180, 210, .32); --gingham-solid: #b8cde0;
+  --line: rgba(31, 45, 58, .13);
+  --shadow: 0 18px 40px -18px rgba(24, 40, 60, .42); --shadow-sm: 0 8px 20px -10px rgba(24, 40, 60, .35);
+  --card: #ffffff; --card-a: rgba(255, 255, 255, .94); --card-2: #eef3f8;
+  --paper-a: rgba(251, 253, 255, .96); --note: #fbfdff; --cloth: #f3f7fb;
+  --glass: rgba(243, 247, 251, .85); --glass-2: rgba(243, 247, 251, .95);
+  --hole: #dde7f0; --track: #e3ebf3; --tan: #e1e9f1; --tan-d: #b8cde0;
+  --veil-1: rgba(243, 247, 251, .88); --veil-2: rgba(243, 247, 251, .96);
+  --tm-green: var(--t-1);
+  --ld-sky1: #dbe7f2; --ld-sky2: #f3f7fb; --ld-far: #b8cde0; --ld-near: #4f86c0;
+  --m1: #e3edf6; --m2: #f3f7fb; --m3: #fbfdff;
+  --night: #1f2d3a;
+  --dk-check: rgba(184, 205, 224, .22);
+  --kb-navy1: #3f6b8a; --kb-navy2: #2f4f6b; --kb-navyline: #182c40;
+  --kb-red1: #9fc0de; --kb-red2: #7aa5cf; --kb-redline: #4a7fb5;
+  --dk-shut: #3f6b8a; --dk-shut2: #2f4f6b;
+  --sign: #cfe0ef; --sign-ink: #1a2b3a;
+  --xp-sky: #e0ebf5; --xp-bg: #f3f7fb; --xp-r3: #cddcea; --xp-r2: #b8cde0; --xp-topo: rgba(47, 79, 107, .08);
+  color-scheme: light;
+}
+
 /* ---------- shared accents for the palette themes ---------- */
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .photo-bg { background-image: linear-gradient(180deg, rgba(var(--t-veil), .5), rgba(var(--t-veil2), .22) 40%, rgba(var(--t-veil), .55)), var(--bg); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .contact-bg { background-image: linear-gradient(180deg, rgba(var(--t-veil), .5), rgba(var(--t-veil2), .2) 40%, rgba(var(--t-veil), .55)), var(--bg); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) :is(.script, .script-h) { color: var(--t-accent); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .sec-head.light h2 .script { color: var(--t-accent-l); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .links :is(.nav-cta, .nav-cta.active) { background: var(--t-1d); color: #fff; }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .links a:is(:hover, .active) { color: var(--t-1dd); background: color-mix(in srgb, var(--t-soft) 55%, transparent); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .nl-ico { color: var(--t-1); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .links a.active .nl-ico { color: var(--t-accent); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .btn-red { background: var(--t-1d); box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--t-1dd) 80%, transparent); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .btn-red:hover { background: var(--t-1dd); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .stop b { background: var(--t-1dd); color: var(--sign); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .home-btn { background: linear-gradient(160deg, color-mix(in srgb, var(--t-1) 75%, #fff), var(--t-1) 55%, var(--t-1d)); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .alti-scale::after { background: linear-gradient(0deg, var(--t-1), var(--t-accent)); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .theme-btn { background: var(--t-chip); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .photo-bg { background-image: linear-gradient(180deg, rgba(var(--t-veil), .5), rgba(var(--t-veil2), .22) 40%, rgba(var(--t-veil), .55)), var(--bg); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .contact-bg { background-image: linear-gradient(180deg, rgba(var(--t-veil), .5), rgba(var(--t-veil2), .2) 40%, rgba(var(--t-veil), .55)), var(--bg); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) :is(.script, .script-h) { color: var(--t-accent); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .sec-head.light h2 .script { color: var(--t-accent-l); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .links :is(.nav-cta, .nav-cta.active) { background: var(--t-1d); color: #fff; }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .links a:is(:hover, .active) { color: var(--t-1dd); background: color-mix(in srgb, var(--t-soft) 55%, transparent); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .nl-ico { color: var(--t-1); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .links a.active .nl-ico { color: var(--t-accent); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .btn-red { background: var(--t-1d); box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--t-1dd) 80%, transparent); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .btn-red:hover { background: var(--t-1dd); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .stop b { background: var(--t-1dd); color: var(--sign); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .home-btn { background: linear-gradient(160deg, color-mix(in srgb, var(--t-1) 75%, #fff), var(--t-1) 55%, var(--t-1d)); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .alti-scale::after { background: linear-gradient(0deg, var(--t-1), var(--t-accent)); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .theme-btn { background: var(--t-chip); }
 /* brush underline in each palette's soft colour */
-[data-theme="meadow"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23d4dfa6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
-[data-theme="picnic"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23e8d8be' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
-[data-theme="lakeside"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23a9cbcd' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+[data-theme="spring"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23d4dfa6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+[data-theme="autumn"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23e8d8be' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+[data-theme="summer"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23a9cbcd' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+[data-theme="winter"] .sec-head h2 .script::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 5 90 4 197 9 C150 10 90 12 30 17' fill='none' stroke='%23cfe0ef' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
 /* ---------- theme button: one icon per theme ---------- */
 :root .theme-btn i.fa-solid { transform: translateY(140%); opacity: 0; }
-:root:not([data-theme]) .theme-btn i.fa-sun, [data-theme="light"] .theme-btn i.fa-sun { transform: none; opacity: 1; color: #e9a400; }
-[data-theme="meadow"] .theme-btn i.fa-seedling { transform: none; opacity: 1; color: #4e6a36; }
-[data-theme="picnic"] .theme-btn i.fa-basket-shopping { transform: none; opacity: 1; color: #a9604a; }
-[data-theme="lakeside"] .theme-btn i.fa-water { transform: none; opacity: 1; color: #264f46; }
+[data-theme="spring"] .theme-btn i.fa-seedling { transform: none; opacity: 1; color: #c9557a; }
+[data-theme="summer"] .theme-btn i.fa-sun { transform: none; opacity: 1; color: #e9a400; }
+[data-theme="autumn"] .theme-btn i.fa-leaf { transform: none; opacity: 1; color: #b5531f; }
+[data-theme="winter"] .theme-btn i.fa-snowflake { transform: none; opacity: 1; color: #4f86c0; }
 [data-theme="dark"] .theme-btn i.fa-moon { transform: none; opacity: 1; color: #ffd86b; }
 
 /* ---------- theme picker ---------- */
@@ -155,7 +192,17 @@
 .tp-new { font: 700 9.5px var(--f-mono); letter-spacing: .08em; background: #bf765e; color: #fff; padding: 2px 6px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
 
 /* ---------- pieces that had fixed greens: itinerary cable cars ---------- */
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .cab-box { background: linear-gradient(180deg, color-mix(in srgb, var(--t-1) 82%, #fff), var(--t-1) 45%, var(--t-1dd)); }
-:is([data-theme="meadow"], [data-theme="picnic"], [data-theme="lakeside"]) .cab-stop { color: var(--t-1d); }
-[data-theme="picnic"] .cab-time { color: #f6dccf; }
-[data-theme="lakeside"] .cab-time { color: #d4ecee; }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .cab-box { background: linear-gradient(180deg, color-mix(in srgb, var(--t-1) 82%, #fff), var(--t-1) 45%, var(--t-1dd)); }
+:is([data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .cab-stop { color: var(--t-1d); }
+[data-theme="autumn"] .cab-time { color: #f6dccf; }
+[data-theme="summer"] .cab-time { color: #d4ecee; }
+[data-theme="winter"] .cab-time { color: #e1edf8; }
+
+/* ---------- seasonal effects toggle (in the picker) ---------- */
+.tpick .tp-fx { margin-top: 6px; border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; justify-content: space-between; font: 600 13px var(--f-body, inherit); }
+.tp-fx .tp-sw2 { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--line); transition: background .2s; flex: none; }
+.tp-fx .tp-sw2::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.tp-fx[aria-checked="true"] .tp-sw2 { background: var(--green); }
+.tp-fx[aria-checked="true"] .tp-sw2::after { transform: translateX(16px); }
+.tpick .tp-fx[aria-checked="true"] { border-color: transparent; }
+#seasonFx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
