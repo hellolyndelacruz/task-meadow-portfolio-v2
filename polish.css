@@ -206,3 +206,31 @@
 .ab-ready-list span { display: grid; gap: 2px; }
 .ab-ready-list b { font-size: 15px; }
 .ab-ready-list small { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+/* Lead gen rates menu */
+.lgr { max-width: 1160px; margin: 56px auto 0; padding: 36px 30px 26px; border-radius: 28px; background: var(--card, #fff); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); outline: 1.5px dashed color-mix(in srgb, var(--gold) 45%, transparent); outline-offset: -12px; }
+.lgr-head { text-align: center; margin-bottom: 26px; }
+.lgr-head h3 { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(26px, 3.4vw, 34px); color: var(--ink); }
+.lgr-head h3 i { color: var(--red); font-size: .85em; }
+.lgr-head .script { margin: 2px 0 0; font-size: 22px; color: var(--gold); }
+.lgr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.lgr-card { position: relative; padding: 30px 24px 24px; border-radius: 22px; text-align: center; background: color-mix(in srgb, var(--green) 6%, var(--card, #fff)); border: 1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.lgr-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -18px rgba(0,0,0,.3); }
+.lgr-ico { font-size: 26px; color: var(--gold); margin-bottom: 8px; }
+.lgr-treat { margin: 0; font: 700 24px var(--f-hand); color: var(--red); }
+.lgr-card h4 { margin: 2px 0 10px; font-size: 22px; }
+.lgr-price { margin: 0 0 18px; padding-bottom: 18px; border-bottom: 2px dotted color-mix(in srgb, var(--gold) 55%, transparent); }
+.lgr-price b { font: 800 30px var(--f-display); }
+.lgr-price small { font-size: 14px; color: var(--ink-2); }
+.lgr-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+.lgr-card li { position: relative; padding-left: 26px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.lgr-card li::before { content: "\f058"; font: 900 13px "Font Awesome 6 Free"; position: absolute; left: 0; top: 3px; color: var(--green); }
+.lgr-card.is-fav { background: var(--green-d); color: #fff; border-color: transparent; transform: translateY(-8px); box-shadow: 0 22px 40px -20px rgba(0,0,0,.45); }
+.lgr-card.is-fav:hover { transform: translateY(-12px); }
+.lgr-card.is-fav h4, .lgr-card.is-fav .lgr-price b { color: #fff; }
+.lgr-card.is-fav .lgr-treat, .lgr-card.is-fav .lgr-ico { color: var(--gold); }
+.lgr-card.is-fav li, .lgr-card.is-fav .lgr-price small { color: rgba(255,255,255,.88); }
+.lgr-card.is-fav li::before { color: var(--gold); }
+.lgr-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px; font: 700 12px var(--f-mono); letter-spacing: .04em; white-space: nowrap; color: #1d2733; background: var(--gold); }
+.lgr-note { margin: 22px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 860px) { .lgr-grid { grid-template-columns: 1fr; gap: 26px; } .lgr-card.is-fav { transform: none; } .lgr { padding: 28px 18px 20px; } }
