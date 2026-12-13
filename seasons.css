@@ -1,111 +1,132 @@
 /* =====================================================================
-   The Task Meadow · Swiss season diorama
-   A linden tree beside a chalet in the Alps. Every part takes its colour
-   from per-season variables, so switching season animates the scene:
-   blossoms open, the canopy deepens, turns gold, drops, and snow settles.
+   The Task Meadow · "Wake up to <season>" Swiss tree scene
+   Every part of the painting takes its colour from per-season variables,
+   so switching season animates the landscape: blossoms open, the canopy
+   deepens, turns gold and falls, and snow settles on the branches.
    ===================================================================== */
-.sd {
-  --sky1: #bfe3f5; --sky2: #eaf6ee; --sun: #ffd75e; --sunglow: rgba(255, 215, 94, .35);
-  --mt1: #8fa7b8; --mt2: #6f9a62; --ground: #9cc56a; --ground2: #86b456;
-  --leaf: #9bd46a; --leaf2: #7cbf4f; --trunk: #6b4a32;
-  --wall: #9a6a44; --roof: #5a3a28; --win: #cfe6f2;
-  position: fixed; left: 18px; bottom: 18px; z-index: 85; width: 270px;
-  border-radius: 22px; background: var(--card, #fff); border: 1px solid var(--line);
-  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .45); overflow: hidden;
-  transform-origin: bottom left; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s;
-  font-family: inherit;
+.ss-sec { padding: 0 !important; }
+.ss {
+  --sky1: #9fd6e8; --sky2: #e4f4ea; --sun: #ffe27a; --sung: rgba(255, 226, 122, .45);
+  --mt1: #93aabd; --h1: #a9cf79; --h2: #8fc061; --h3: #7cb24e; --river: #bfe3ef;
+  --leaf: #b5df82; --leaf2: #9bd46a; --leaf3: #cde9a0; --tex: rgba(70, 120, 40, .18);
+  --trunk: #7a5236; --trunkd: #5e3d27; --small: #9bd46a; --small2: #f3a9c0; --pine: #3f6b45;
+  --wall: #9a6a44; --roof: #5a3a28; --win: #f6e7b8; --door: #c0392b;
+  --ink-s: #4a2030; --fall: #f7b6c8;
+  position: relative; overflow: hidden; height: clamp(620px, 94vh, 860px); isolation: isolate;
 }
-.sd * { transition: fill 1.1s ease, stop-color 1.1s ease, opacity .9s ease, transform 1s cubic-bezier(.4, .1, .2, 1); }
-.sd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px 7px 14px; }
-.sd-cap { margin: 0; font: 600 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sd-cap b { color: var(--ink); font-weight: 800; }
-.sd-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--card-2, #eee); color: var(--ink-2); cursor: pointer; }
-.sd-x:hover { color: var(--ink); }
-.sd-svg { display: block; width: 100%; height: auto; cursor: pointer; }
-.sd-chips { display: flex; justify-content: space-between; gap: 4px; padding: 8px 10px 10px; }
-.sd-chips button { flex: 1; height: 32px; border: 1.5px solid transparent; border-radius: 10px; background: var(--card-2, #f2f2f2); color: var(--ink-2); cursor: pointer; font-size: 13px; transition: background .2s, color .2s, border-color .2s, transform .2s; }
-.sd-chips button:hover { transform: translateY(-2px); color: var(--ink); }
-.sd-chips button[aria-pressed="true"] { border-color: var(--green); color: #fff; background: var(--green-d); }
+.ss * { transition: fill 1.2s ease, stop-color 1.2s ease, opacity 1s ease, transform 1.1s cubic-bezier(.4, .1, .2, 1); }
+.ss-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* collapsed: a round tree button */
-.sd-open { position: fixed; left: 18px; bottom: 18px; z-index: 85; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center;
-  background: var(--card, #fff); color: var(--green-d); font-size: 21px; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .45);
-  transform: scale(0); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.sd-open:hover { transform: scale(1.08) !important; }
-.sd-min .sd { transform: scale(.2); opacity: 0; pointer-events: none; }
-.sd-min .sd-open { transform: scale(1); }
+/* text panel */
+.ss-copy { position: relative; z-index: 3; max-width: 1160px; margin: 0 auto; height: 100%; padding: clamp(96px, 14vh, 130px) 24px 34px; display: flex; flex-direction: column; pointer-events: none; }
+.ss-copy > * { pointer-events: auto; }
+.ss-kick { margin: 0 0 10px; font: 600 11.5px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-s); opacity: .8; }
+.ss-title { margin: 0; max-width: 560px; font: italic 700 clamp(44px, 7vw, 92px)/.98 var(--f-display); color: var(--ink-s); letter-spacing: -.02em; }
+.ss-title em { display: inline-block; font-style: italic; }
+.ss-title em.pop { animation: ssPop .9s cubic-bezier(.2, .8, .2, 1); }
+.ss-sub { margin: 16px 0 0; max-width: 380px; font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--ink-s); }
+.ss-place { margin: 6px 0 0; font: 700 22px var(--f-hand); color: var(--ink-s); opacity: .85; }
+.ss-pills { margin-top: auto; display: inline-flex; align-self: flex-start; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(60, 30, 30, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); }
+.ss-pills button { border: 0; border-radius: 999px; padding: 9px 16px; font: 700 14px var(--f-display); color: #fff; background: transparent; cursor: pointer; transition: background .3s, color .3s; }
+.ss-pills button:hover { background: rgba(255, 255, 255, .16); }
+.ss-pills button[aria-pressed="true"] { background: #fff; color: var(--ink-s); }
+.ss-hint { margin: 10px 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-s); opacity: .75; }
 
-/* ---------- scene parts ---------- */
-.sd-s1 { stop-color: var(--sky1); } .sd-s2 { stop-color: var(--sky2); }
-.sd-sun { fill: var(--sun); } .sd-glow { fill: var(--sunglow); }
-.sd-mt1 { fill: var(--mt1); } .sd-mt2 { fill: var(--mt2); }
-.sd-cap1 { fill: #fff; } .sd-capw { fill: #fff; opacity: 0; }
-.sd-ground { fill: var(--ground); } .sd-ground2 { fill: var(--ground2); }
-.sd-trunk { fill: var(--trunk); } .sd-br { fill: none; stroke: var(--trunk); stroke-linecap: round; }
-.sd-bsnow { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
-.sd-leaf { fill: var(--leaf); transform-box: fill-box; transform-origin: center; transition-delay: calc(var(--d, 0) * 70ms); }
-.sd-leaf:nth-child(even) { fill: var(--leaf2); }
-.sd-bl, .sd-apple, .sd-fl, .sd-roofsnow, .sd-stars, .sd-smoke, .sd-ff, .sd-drift { opacity: 0; }
-.sd-bl { fill: #f7a8c0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition-delay: calc(var(--d, 0) * 60ms); }
-.sd-bl:nth-child(3n) { fill: #fff0f5; }
-.sd-apple { fill: #d8402f; transform-box: fill-box; transform-origin: center; transform: scale(0); }
-.sd-fl circle:nth-child(3n) { fill: #ffd75e; } .sd-fl circle:nth-child(3n+1) { fill: #fff; } .sd-fl circle:nth-child(3n+2) { fill: #f39ab4; }
-.sd-wall { fill: var(--wall); } .sd-roof { fill: var(--roof); } .sd-trim { fill: var(--roof); }
-.sd-win { fill: var(--win); } .sd-door { fill: var(--roof); }
-.sd-box { fill: #d8402f; transition-delay: .3s; }
-.sd-roofsnow, .sd-drift { fill: #fff; }
-.sd-stars circle { fill: #fff; }
-.sd-flag { transform-box: fill-box; transform-origin: left center; animation: sdWave 2.6s ease-in-out infinite; }
-.sd-cloud { fill: #fff; opacity: .85; animation: sdDrift 38s linear infinite; }
-.sd-cloud.c2 { animation-duration: 52s; animation-delay: -20s; opacity: .7; }
-.sd-smoke circle { fill: #e9eef2; animation: sdSmoke 3.6s ease-out infinite; }
-.sd-smoke circle:nth-child(2) { animation-delay: -1.2s; } .sd-smoke circle:nth-child(3) { animation-delay: -2.4s; }
-.sd-ff circle { fill: #ffe98a; animation: sdBlink 2.4s ease-in-out infinite; }
-.sd-ff circle:nth-child(2n) { animation-delay: -.8s; } .sd-ff circle:nth-child(3n) { animation-delay: -1.6s; }
-/* particles that fall inside the scene */
-.sd-p { opacity: 0; }
-.sd-p ellipse { transform-box: fill-box; animation: sdFall var(--t, 6s) linear infinite; animation-delay: var(--dl, 0s); }
+/* painting parts */
+.ss-s1 { stop-color: var(--sky1); } .ss-s2 { stop-color: var(--sky2); }
+.ss-sg { stop-color: var(--sung); } .ss-sg0 { stop-color: transparent; }
+.ss-sun { fill: var(--sun); }
+.ss-cloud { fill: #fff; opacity: .9; animation: ssDrift 70s linear infinite; }
+.ss-cloud.c2 { animation-duration: 95s; animation-delay: -40s; opacity: .75; }
+.ss-mt1 { fill: var(--mt1); } .ss-cap { fill: #fff; } .ss-capw { fill: #fff; opacity: 0; }
+.ss-h1 { fill: var(--h1); } .ss-h2 { fill: var(--h2); } .ss-h3 { fill: var(--h3); }
+.ss-river { fill: none; stroke: var(--river); stroke-width: 18; stroke-linecap: round; }
+.ss-tree circle { fill: var(--small); } .ss-tree.b circle { fill: var(--small2); }
+.ss-pine path { fill: var(--pine); } .ss-pine .ss-pinesnow { fill: #fff; opacity: 0; }
+.ss-wall { fill: var(--wall); } .ss-roof { fill: var(--roof); } .ss-win { fill: var(--win); } .ss-box { fill: #d8402f; }
+.ss-roofsnow, .ss-drift, .ss-snowtop ellipse { fill: #fff; }
+.ss-roofsnow, .ss-drift, .ss-snowtop, .ss-stars, .ss-flies, .ss-smoke { opacity: 0; }
+.ss-flag { transform-box: fill-box; transform-origin: left center; animation: ssWave 2.6s ease-in-out infinite; }
+.ss-smoke circle { fill: #eef2f5; animation: ssSmoke 4s ease-out infinite; }
+.ss-smoke circle:nth-child(2) { animation-delay: -1.3s; } .ss-smoke circle:nth-child(3) { animation-delay: -2.6s; }
+.ss-fence rect { fill: #8a6a4a; }
+.ss-flowers circle:nth-child(3n) { fill: #ffd75e; } .ss-flowers circle:nth-child(3n+1) { fill: #fff; } .ss-flowers circle:nth-child(3n+2) { fill: #f39ab4; }
+.ss-trunk { fill: var(--trunk); } .ss-trunkd { fill: none; stroke: var(--trunkd); stroke-width: 4; stroke-linecap: round; opacity: .5; }
+.ss-br { fill: none; stroke: var(--trunk); stroke-linecap: round; }
+.ss-bsnow { fill: none; stroke: #fff; stroke-linecap: round; opacity: 0; }
+.ss-leaf { fill: var(--leaf); transform-box: fill-box; transform-origin: center; transition-delay: calc(var(--d) * 45ms); }
+.ss-leaf:nth-child(3n) { fill: var(--leaf2); } .ss-leaf:nth-child(4n) { fill: var(--leaf3); }
+.ss-tex circle { fill: var(--tex); }
+.ss-bloom circle { fill: #f7a8c0; transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; transition-delay: calc(var(--d) * 40ms); }
+.ss-bloom circle:nth-child(3n) { fill: #ffe3ec; } .ss-bloom circle:nth-child(4n) { fill: #ec86a6; }
+.ss-swing line { stroke: #8a6a4a; stroke-width: 2.5; } .ss-swing rect { fill: #7a5236; }
+.ss-swing { transform-box: view-box; transform-origin: 737px 304px; animation: ssSwing 4.5s ease-in-out infinite; }
+.ss-door { fill: var(--door); } .ss-step { fill: rgba(0, 0, 0, .15); }
+.ss-stars circle { fill: #fff; animation: ssTwinkle 3s ease-in-out infinite; animation-delay: var(--d); }
+.ss-flies circle { fill: #ffe98a; animation: ssFly 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.ss-fall { opacity: 0; } .ss-fall ellipse { fill: var(--fall); transform-box: fill-box; animation: ssFall var(--t) linear infinite; animation-delay: var(--dl); }
 
-@keyframes sdWave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-6deg) scaleX(.92); } }
-@keyframes sdDrift { from { transform: translateX(-90px); } to { transform: translateX(360px); } }
-@keyframes sdSmoke { 0% { transform: translate(0, 0) scale(.4); opacity: .8; } 100% { transform: translate(10px, -26px) scale(1.6); opacity: 0; } }
-@keyframes sdBlink { 0%, 100% { opacity: .15; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
-@keyframes sdFall { 0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx, 20px), 250px) rotate(320deg); opacity: .9; } }
+/* cursor bits shed by the tree */
+.ss-bit { position: absolute; z-index: 2; width: 12px; height: 8px; margin: -4px 0 0 -6px; border-radius: 60% 0 60% 0; background: var(--fall); pointer-events: none;
+  transform: scale(var(--s)); animation: ssBit 2s cubic-bezier(.3, .1, .5, 1) forwards; }
 
-/* ---------- spring: blossom, fresh green, flowers in the grass ---------- */
-[data-theme="spring"] .sd-bl { opacity: 1; transform: scale(1); }
-[data-theme="spring"] .sd-fl, [data-theme="summer"] .sd-fl { opacity: 1; }
-[data-theme="spring"] .sd-p { opacity: 1; } [data-theme="spring"] .sd-p ellipse { fill: #f7b6c8; }
+@keyframes ssPop { 0% { opacity: 0; transform: translateY(18px) rotate(-3deg); filter: blur(6px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes ssDrift { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
+@keyframes ssWave { 0%, 100% { transform: skewY(0) scaleX(1); } 50% { transform: skewY(-7deg) scaleX(.9); } }
+@keyframes ssSmoke { 0% { transform: translate(0, 0) scale(.4); opacity: .85; } 100% { transform: translate(16px, -46px) scale(1.9); opacity: 0; } }
+@keyframes ssSwing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+@keyframes ssTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes ssFly { 0%, 100% { opacity: .1; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(8px, -10px); } }
+@keyframes ssFall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 8% { opacity: 1; } 100% { transform: translate(var(--dx), 720px) rotate(340deg); opacity: .9; } }
+@keyframes ssBit { 0% { opacity: 0; transform: translate(0, 0) scale(0) rotate(0); } 12% { opacity: 1; transform: translate(0, 0) scale(var(--s)) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotate(var(--rot)); } }
 
-/* ---------- summer: deep canopy, apples, bright sky ---------- */
-[data-theme="summer"] .sd { --sky1: #5fb0ea; --sky2: #cdeaf8; --sun: #ffc93c; --sunglow: rgba(255, 201, 60, .4); --mt1: #7f9db3; --mt2: #4f8a4a; --ground: #6fae4a; --ground2: #5c9a3c; --leaf: #3f8f3a; --leaf2: #2f7a30; }
-[data-theme="summer"] .sd-apple { opacity: 1; transform: scale(1); transition-delay: .5s; }
+/* ---------- spring (defaults above): blossom on a fresh, sparse canopy ---------- */
+[data-theme="spring"] .ss-leaf { transform: scale(.78); opacity: .9; }
+[data-theme="spring"] .ss-bloom circle { transform: scale(1); opacity: 1; }
+[data-theme="spring"] .ss-fall { opacity: 1; }
+[data-theme="spring"] .ss { --ink-s: #6a1f3c; }
+
+/* ---------- summer: deep green, bright sky ---------- */
+[data-theme="summer"] .ss { --sky1: #5fb4ea; --sky2: #d6eef8; --sun: #ffd23f; --sung: rgba(255, 210, 63, .5); --mt1: #7f9db3; --h1: #7fbf54; --h2: #63a83e; --h3: #4f9432; --river: #8fd0ea;
+  --leaf: #3f8f3a; --leaf2: #2f7a30; --leaf3: #5aa548; --tex: rgba(20, 60, 20, .22); --small: #3f8f3a; --small2: #5aa548; --ink-s: #1e3d2a; --fall: #5aa548; }
+[data-theme="summer"] .ss-fall { opacity: 0; }
 
 /* ---------- autumn: gold and rust, leaves letting go ---------- */
-[data-theme="autumn"] .sd { --sky1: #f1c391; --sky2: #fbe8cf; --sun: #f29a3a; --sunglow: rgba(242, 154, 58, .35); --mt1: #a3918a; --mt2: #8a7a3a; --ground: #c8a24a; --ground2: #b38a35; --leaf: #e0782a; --leaf2: #c0392b; }
-[data-theme="autumn"] .sd-leaf:nth-child(3n) { fill: #e8b03a; }
-[data-theme="autumn"] .sd-leaf:nth-child(4n) { transform: scale(.72); }
-[data-theme="autumn"] .sd-p { opacity: 1; } [data-theme="autumn"] .sd-p ellipse { fill: #d2691e; } [data-theme="autumn"] .sd-p ellipse:nth-child(2n) { fill: #c0392b; } [data-theme="autumn"] .sd-p ellipse:nth-child(3n) { fill: #e0a03a; }
-[data-theme="autumn"] .sd-smoke { opacity: .7; }
+[data-theme="autumn"] .ss { --sky1: #c9a6c4; --sky2: #f4d6b6; --sun: #ffb35a; --sung: rgba(255, 179, 90, .45); --mt1: #a98ba6; --h1: #d9ae54; --h2: #c99a3c; --h3: #b8862a; --river: #d8c8e0;
+  --leaf: #f08a1c; --leaf2: #e06a12; --leaf3: #f6b23a; --tex: rgba(150, 50, 10, .25); --small: #e88a2a; --small2: #d2691e; --ink-s: #5a2412; --fall: #e07a1e; }
+[data-theme="autumn"] .ss-fall { opacity: 1; }
+[data-theme="autumn"] .ss-fall ellipse:nth-child(2n) { fill: #c0392b; } [data-theme="autumn"] .ss-fall ellipse:nth-child(3n) { fill: #f2b23a; }
+[data-theme="autumn"] .ss-leaf:nth-child(5n) { transform: scale(.7) translateY(14px); }
+[data-theme="autumn"] .ss-smoke { opacity: .7; }
+[data-theme="autumn"] .ss-flowers, [data-theme="winter"] .ss-flowers, [data-theme="dark"] .ss-flowers { opacity: 0; }
 
-/* ---------- winter: bare branches, snow on everything, chimney smoke ---------- */
-[data-theme="winter"] .sd { --sky1: #b3c8dc; --sky2: #eef3f8; --sun: #f6f8fb; --sunglow: rgba(255, 255, 255, .45); --mt1: #a3b6c8; --mt2: #dfe8f0; --ground: #f7fafc; --ground2: #e6eef5; --trunk: #5a4636; --win: #ffd98a; }
-[data-theme="winter"] .sd-leaf { transform: scale(0) translateY(30px); opacity: 0; }
-[data-theme="winter"] :is(.sd-bsnow, .sd-roofsnow, .sd-capw, .sd-drift, .sd-smoke) { opacity: 1; }
-[data-theme="winter"] .sd-box { fill: var(--roof); }
-[data-theme="winter"] .sd-p { opacity: 1; } [data-theme="winter"] .sd-p ellipse { fill: #fff; }
-[data-theme="winter"] .sd-cloud { fill: #f4f7fa; }
+/* ---------- winter: bare branches, snow everywhere ---------- */
+[data-theme="winter"] .ss { --sky1: #9db8d6; --sky2: #eef3f9; --sun: #ffffff; --sung: rgba(255, 255, 255, .55); --mt1: #b1c2d4; --h1: #f2f6fa; --h2: #e7eef5; --h3: #f9fbfd; --river: #cfdceb;
+  --trunk: #5d4636; --trunkd: #46342a; --small: #dfe8f0; --small2: #cfdbe6; --pine: #2f5540; --win: #ffd98a; --ink-s: #1c3550; --fall: #ffffff; }
+[data-theme="winter"] .ss-leaf { transform: scale(0) translateY(60px); opacity: 0; }
+[data-theme="winter"] .ss-tex { opacity: 0; }
+[data-theme="winter"] :is(.ss-bsnow, .ss-roofsnow, .ss-capw, .ss-drift, .ss-smoke, .ss-pinesnow) { opacity: 1; }
+[data-theme="winter"] .ss-fall { opacity: 1; }
+[data-theme="winter"] .ss-box { fill: var(--roof); }
 
 /* ---------- night: moon, stars, lit windows, fireflies ---------- */
-[data-theme="dark"] .sd { --sky1: #0b1826; --sky2: #23384b; --sun: #f4f1d0; --sunglow: rgba(244, 241, 208, .18); --mt1: #2b3a48; --mt2: #1f2e28; --ground: #1b2a22; --ground2: #16231c; --leaf: #1f3d2a; --leaf2: #18321f; --trunk: #2c241d; --wall: #4a3524; --roof: #2a1c13; --win: #ffcf66; }
-[data-theme="dark"] :is(.sd-stars, .sd-ff, .sd-smoke) { opacity: 1; }
-[data-theme="dark"] .sd-cloud { fill: #3a4d5e; opacity: .5; }
-[data-theme="dark"] .sd-box { fill: #5a2a22; }
+[data-theme="dark"] .ss { --sky1: #0a1726; --sky2: #253b52; --sun: #f4f1d0; --sung: rgba(244, 241, 208, .2); --mt1: #2c3c4c; --h1: #1f3326; --h2: #1a2c20; --h3: #15241a; --river: #2e4a64;
+  --leaf: #1f3d2a; --leaf2: #18321f; --leaf3: #26482f; --tex: rgba(0, 0, 0, .25); --trunk: #3a2a1e; --trunkd: #251a12; --small: #1f3d2a; --small2: #26482f; --pine: #16301f;
+  --wall: #4a3524; --roof: #2a1c13; --win: #ffcf66; --door: #7a2a22; --ink-s: #f4efd8; }
+[data-theme="dark"] :is(.ss-stars, .ss-flies, .ss-smoke) { opacity: 1; }
+[data-theme="dark"] .ss-cloud { fill: #33475a; opacity: .5; }
+[data-theme="dark"] .ss-pills { background: rgba(255, 255, 255, .14); }
+[data-theme="dark"] .ss-pills button[aria-pressed="true"] { color: #0e1a13; }
 
-@media (max-width: 760px) { .sd { width: 220px; left: 10px; bottom: 10px; } .sd-open { left: 10px; bottom: 10px; width: 48px; height: 48px; } }
-@media (prefers-reduced-motion: reduce) { .sd-flag, .sd-cloud, .sd-smoke circle, .sd-ff circle, .sd-p ellipse { animation: none; } }
+/* readability wash behind the words on narrow screens */
+@media (max-width: 760px) {
+  .ss { height: 680px; }
+  .ss::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--sky2) 70%, transparent), transparent); }
+  .ss-copy { padding: 92px 18px 22px; }
+  .ss-pills button { padding: 8px 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .ss-cloud, .ss-flag, .ss-smoke circle, .ss-swing, .ss-stars circle, .ss-flies circle, .ss-fall ellipse { animation: none; } .ss-fall { display: none; } }
 
-/* ---------- page-wide season change: a circle that grows from where you clicked ---------- */
+/* ---------- page-wide season change: a painted brush reveal from where you clicked ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 2; }
-[data-theme="dark"] .sd-chips button[aria-pressed="true"] { color: #0e1a13; }

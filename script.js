@@ -257,7 +257,18 @@
     }
     function open() { place(); pop.classList.add("open"); btn.setAttribute("aria-expanded", "true"); var c = pop.querySelector('[aria-checked="true"]'); if (c) c.focus(); }
     function close(focusBtn) { if (!pop.classList.contains("open")) return; pop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
-    var px = 0, py = 0;
+    var px = 0, py = 0, brushUrl = "";
+    // an irregular paint-splash shape, made once, used as the reveal mask
+    function brush() {
+      if (brushUrl) return brushUrl;
+      var pts = [], n = 46, i, a, rr;
+      for (i = 0; i < n; i++) { a = i / n * Math.PI * 2; rr = 84 + Math.sin(i * 1.7) * 6 + Math.cos(i * 3.3) * 5 + (i % 5 === 0 ? 9 : 0) + (i % 7 === 3 ? -7 : 0); pts.push([100 + Math.cos(a) * rr, 100 + Math.sin(a) * rr]); }
+      var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+      for (i = 0; i < n; i++) { var p = pts[(i + 1) % n], q = pts[i]; d += " Q" + q[0].toFixed(1) + " " + q[1].toFixed(1) + " " + ((q[0] + p[0]) / 2).toFixed(1) + " " + ((q[1] + p[1]) / 2).toFixed(1); }
+      var dots = "<circle cx='22' cy='40' r='6'/><circle cx='178' cy='150' r='7'/><circle cx='160' cy='22' r='4'/><circle cx='30' cy='170' r='5'/>";
+      brushUrl = "url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path d='" + d + " Z'/>" + dots + "</svg>") + "\")";
+      return brushUrl;
+    }
     document.addEventListener("pointerdown", function (e) { px = e.clientX; py = e.clientY; }, true);
     function set(t) {
       if (t === root.getAttribute("data-theme")) return;
@@ -267,8 +278,14 @@
       if (!px && !py) { var b = btn.getBoundingClientRect(); px = b.left + b.width / 2; py = b.top + b.height / 2; }
       var x = px, y = py, rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       document.startViewTransition(apply).ready.then(function () {
-        root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
-          { duration: 900, easing: "cubic-bezier(.6,.05,.25,1)", pseudoElement: "::view-transition-new(root)" });
+        // a painted, brush-edged blob that spreads out from the click
+        var D = rad * 2.6, pe = "::view-transition-new(root)";
+        root.animate({
+          maskImage: [brush(), brush()], webkitMaskImage: [brush(), brush()],
+          maskSize: ["0px 0px", D + "px " + D + "px"], webkitMaskSize: ["0px 0px", D + "px " + D + "px"],
+          maskPosition: [x + "px " + y + "px", (x - D / 2) + "px " + (y - D / 2) + "px"], webkitMaskPosition: [x + "px " + y + "px", (x - D / 2) + "px " + (y - D / 2) + "px"],
+          maskRepeat: ["no-repeat", "no-repeat"], webkitMaskRepeat: ["no-repeat", "no-repeat"]
+        }, { duration: 1150, easing: "cubic-bezier(.55,.05,.3,1)", pseudoElement: pe, fill: "both" });
       }).catch(function () {});
     }
     btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "tpick");
