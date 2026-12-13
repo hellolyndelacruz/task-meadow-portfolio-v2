@@ -174,3 +174,10 @@
 .gc-stage { grid-template-columns: 1fr; }
 .gc-side { grid-template-columns: 1.3fr 1fr; padding: 0 12px 12px; }
 @media (max-width: 600px) { .gc-side { grid-template-columns: 1fr; } }
+
+/* honest credit: the idea is Lyn's, the slides were made with AI */
+.wk-ai{display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1rem;padding:.65rem .8rem;border-radius:12px;
+  background:linear-gradient(135deg,rgba(124,92,214,.1),rgba(92,140,214,.08));border:1px dashed rgba(124,92,214,.45);
+  font-size:.82rem;line-height:1.45;color:#4a4560}
+.wk-ai i{color:#7c5cd6;margin-top:.15rem}
+.wk-ai b{color:#3b2f6b}

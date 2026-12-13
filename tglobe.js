@@ -21,7 +21,7 @@
     var t = tiles[id]; t.classList.add("landed");
     if (!t.animate) return;
     var g = grid.getBoundingClientRect(), r = t.getBoundingClientRect();
-    var dx = g.left + g.width / 2 - (r.left + r.width / 2), dy = g.top + g.height / 2 - (r.top + r.height / 2);
+    var dx = g.left + g.width / 2 - (r.left + r.width / 2), dy = g.top + g.height / 2 + spH * .5 * CT - (r.top + r.height / 2);
     t.animate([
       { opacity: 0, transform: "translate3d(" + dx.toFixed(0) + "px," + dy.toFixed(0) + "px,0) scale(.35) rotate(-12deg)", boxShadow: "0 30px 40px rgba(0,0,0,.55)" },
       { opacity: 1, offset: .2 },
@@ -68,7 +68,7 @@
       size();
       var cr = cv.getBoundingClientRect();
       tx = g.left + g.width / 2 - (cr.left + cr.width / 2); ty = (cr.top + cr.height / 2) - (g.top + g.height / 2);
-      spR = Math.min(g.width * .48, g.height * .62, 330);
+      spR = Math.min(g.width * .42, 300); spH = Math.min(g.height * .9, 560);
       feeding = true; feedT = 0; start();
     }, 220);
   }
@@ -288,11 +288,13 @@
   }
   // spiral: a vortex of film over the tablet, converging into the middle of the tool wall
   var spR = 300, RD = new Float32Array((M + 1) * 2);
+  // a tornado: a conical helix around a vertical axis, wide at the top, narrowing to a tip
+  // in the tool wall, seen a little from above so each loop opens into an ellipse
+  var spH = 520, TILT = .3, CT = Math.cos(TILT), ST = Math.sin(TILT);
   function spiral(q, time, o, i) {
-    var th = q * 2.7 * Math.PI * 2 - time * 1.1, r = 26 + spR * Math.pow(1 - q, .85);
-    var cx = Math.cos(th), sy = Math.sin(th);
-    o[0] = tx + r * cx; o[1] = ty + r * sy * .92; o[2] = 120 - 260 * q;
-    RD[i * 2] = cx; RD[i * 2 + 1] = sy;
+    var th = q * 4.2 * Math.PI * 2 - time * 1.6, r = 14 + spR * Math.pow(1 - q, 1.15);
+    var x = r * Math.cos(th), z = r * Math.sin(th), y = spH * (.5 - q);
+    o[0] = tx + x; o[1] = ty + y * CT - z * ST; o[2] = y * ST + z * CT;
   }
   var flow = 0, speed = .32, fitNow = 1, drainNow = 0;
   function buildRibbon(time) {
@@ -318,7 +320,8 @@
       if (i > 0) len += Math.hypot(C[i * 3] - C[i * 3 - 3], C[i * 3 + 1] - C[i * 3 - 2], C[i * 3 + 2] - C[i * 3 - 1]);
       var bx = -ty_ * tx_, by = 1 - ty_ * ty_, bz = -ty_ * tz_, bl = Math.hypot(bx, by, bz) || 1; bx /= bl; by /= bl; bz /= bl;
       if (kmNow > 0) {
-        var kk = kmNow * kmNow; bx = bx * (1 - kk) - RD[i * 2] * kk; by = by * (1 - kk) - RD[i * 2 + 1] * kk; bz = bz * (1 - kk);
+        // the film stands upright on the tornado (width along its tilted vertical axis)
+        var kk = kmNow * kmNow; bx = bx * (1 - kk); by = by * (1 - kk) + CT * kk; bz = bz * (1 - kk) + ST * kk;
         var dp = bx * tx_ + by * ty_ + bz * tz_; bx -= dp * tx_; by -= dp * ty_; bz -= dp * tz_;
         bl = Math.hypot(bx, by, bz) || 1; bx /= bl; by /= bl; bz /= bl;
       }
