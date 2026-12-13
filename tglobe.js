@@ -13,36 +13,83 @@
   var feeding = false, feedT = 0, busy = false, tx = 0, ty = 0;
 
   // ---------- reel -> tablet ----------
-  function finish(pick) {
+  // 1) the long ribbon coils into a spinning spiral over the tablet  2) the tools stream down the spiral
+  // into the screen one by one, each landing in its own slot  3) the tail drains and a scan shows them all
+  var PA = 1.0, PB = 2.4, PC = .6, landed = {}, nLanded = 0, lastCell = null, pickTile = null, flowB0 = null;
+  function land(id) {
+    if (landed[id]) return; landed[id] = 1; nLanded++;
+    var t = tiles[id]; t.classList.add("landed");
+    if (!t.animate) return;
+    var g = grid.getBoundingClientRect(), r = t.getBoundingClientRect();
+    var dx = g.left + g.width / 2 - (r.left + r.width / 2), dy = g.top + g.height / 2 - (r.top + r.height / 2);
+    t.animate([
+      { opacity: 0, transform: "translate3d(" + dx.toFixed(0) + "px," + dy.toFixed(0) + "px,0) scale(.2) rotate(-25deg)", filter: "brightness(3)", boxShadow: "0 0 0 1px rgba(130,215,255,.9), 0 0 30px rgba(90,190,255,.8)" },
+      { opacity: 1, offset: .25 },
+      { opacity: 1, transform: "none", filter: "brightness(1.6)", boxShadow: "0 0 0 1px rgba(130,215,255,.9), 0 0 22px rgba(90,190,255,.6)", offset: .8 },
+      { opacity: 1, transform: "none", filter: "brightness(1)", boxShadow: "0 0 0 1px rgba(130,215,255,0), 0 0 0 rgba(90,190,255,0)" }
+    ], { duration: 700, easing: "cubic-bezier(.2,1.1,.35,1)" });
+    decode([{ el: t.querySelector(".kt-txt b"), t0: 80 }]);
+    var cnt = document.getElementById("ksCount"); if (cnt) cnt.textContent = nLanded;
+  }
+  function finale() {
+    tiles.forEach(function (t, i) { if (!landed[i]) land(i); });
     grid.classList.remove("feed-wait");
-    burst(pick);
-    setTimeout(function () { box.classList.remove("feeding"); sec.classList.add("tg-done"); feeding = false; busy = false; }, 500);
+    tiles.forEach(function (t) { t.classList.remove("landed"); });
+    var panel = stage.querySelector(".ks-panel");
+    if (panel) { var sc = document.createElement("span"); sc.className = "tg-scan"; sc.setAttribute("aria-hidden", "true"); panel.appendChild(sc); setTimeout(function () { sc.remove(); }, 1150); }
+    var scr = stage.querySelector(".ks-screen");
+    if (scr && scr.animate) scr.animate([{ boxShadow: "0 0 0 0 rgba(120,180,255,0)" }, { boxShadow: "0 0 70px 12px rgba(120,180,255,.55)" }, { boxShadow: "0 0 0 0 rgba(120,180,255,0)" }], { duration: 900 });
+    if (document.body.animate) document.querySelectorAll("#tools .ks-cat").forEach(function (b, i) {
+      b.animate([{ opacity: 0, transform: "translate3d(-30px,0,0)", filter: "brightness(2.2)" }, { opacity: 1, transform: "none", filter: "brightness(1)" }], { duration: 520, delay: i * 50, easing: "cubic-bezier(.2,.9,.25,1)", fill: "backwards" });
+    });
+    var cnt = document.getElementById("ksCount"); if (cnt) cnt.textContent = N;
+    if (pickTile) { var p = pickTile; setTimeout(function () { p.classList.add("tg-pick"); }, 900); }
+    setTimeout(function () { box.classList.remove("feeding"); sec.classList.add("tg-done"); busy = false; }, 300);
   }
   function desk(tile) {
-    if (busy) return; busy = true;
+    if (busy) return; busy = true; pickTile = tile || null;
+    landed = {}; nLanded = 0; lastCell = null; flowB0 = null;
     var c = document.querySelector('.ks-cat[data-f="' + (tile ? tile.dataset.cat : "all") + '"]');
-    tiles.forEach(function (t) { t.classList.remove("tg-pick"); });
+    tiles.forEach(function (t) { t.classList.remove("tg-pick", "landed"); });
     sec.classList.add("tg-on"); box.classList.add("feeding"); btn.setAttribute("aria-expanded", "true");
     stage.classList.remove("in");
     grid.classList.add("feed-wait");
     if (c) c.click();
+    var cnt = document.getElementById("ksCount"); setTimeout(function () { if (cnt && busy) cnt.textContent = "0"; }, 500);
     var kiosk = document.getElementById("kiosk");
     if (kiosk.animate) kiosk.animate([{ opacity: 0, transform: "perspective(1600px) translate3d(0,50px,-180px) rotateX(10deg) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.9,.25,1)" });
     var r = stage.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * .35) window.scrollBy({ top: r.top - 90, behavior: "smooth" });
-    if (!gl) return finish(tile);
-    // lay the canvas over the tablet and aim the ribbon at the middle of its tool wall
+    if (!gl) { tiles.forEach(function (t, i) { setTimeout(function () { land(i); }, i * 60); }); return setTimeout(finale, N * 60 + 300); }
+    // lay the canvas over the tablet and aim the spiral at the middle of its tool wall
     setTimeout(function () {
       var wrapR = box.parentNode.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      holder.style.height = Math.max(440, g.height + 240) + "px";
       var top = g.top + g.height / 2 - wrapR.top - holder.offsetHeight / 2;
       box.style.top = top + "px";
       size();
       var cr = cv.getBoundingClientRect();
       tx = g.left + g.width / 2 - (cr.left + cr.width / 2); ty = (cr.top + cr.height / 2) - (g.top + g.height / 2);
+      spR = Math.min(g.width * .48, g.height * .62, 330);
       feeding = true; feedT = 0; start();
-      setTimeout(warp, 650);
-      setTimeout(function () { var s = stage.querySelector(".ks-screen"); if (s && s.animate) s.animate([{ boxShadow: "0 0 0 0 rgba(120,180,255,0)" }, { boxShadow: "0 0 60px 10px rgba(120,180,255,.55)" }, { boxShadow: "0 0 0 0 rgba(120,180,255,0)" }], { duration: 700 }); finish(tile); }, 1500);
+      setTimeout(warp, PA * 1000 - 150);
     }, 380);
+  }
+  function decode(jobs) {
+    var t0 = performance.now();
+    jobs.forEach(function (j) { if (j.el) j.txt = j.el.dataset.full || (j.el.dataset.full = j.el.textContent); });
+    (function dec(now) {
+      var el = now - t0, live = false;
+      jobs.forEach(function (j) {
+        if (!j.el) return;
+        var k = (el - j.t0) / 480; if (k >= 1) { if (j.el.textContent !== j.txt) j.el.textContent = j.txt; return; }
+        live = true; if (k < 0) return;
+        var n = Math.floor(j.txt.length * k), out = j.txt.slice(0, n);
+        for (var c = n; c < j.txt.length; c++) out += j.txt[c] === " " ? " " : GLY[(Math.random() * GLY.length) | 0];
+        j.el.textContent = out;
+      });
+      if (live) requestAnimationFrame(dec);
+    })(t0);
   }
   var GLY = "01<>/\\#$%&*+=?ABCDEFXYZ";
   function warp() {
@@ -88,7 +135,7 @@
   btn.addEventListener("click", function () { desk(null); });
   if (back) back.addEventListener("click", function () {
     var k = document.getElementById("kiosk");
-    function swap() { sec.classList.remove("tg-on", "tg-done"); btn.setAttribute("aria-expanded", "false"); box.style.top = ""; feedT = 0; size(); start(); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    function swap() { sec.classList.remove("tg-on", "tg-done"); btn.setAttribute("aria-expanded", "false"); box.style.top = ""; holder.style.height = ""; feedT = 0; size(); start(); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
     if (!k.animate) return swap();
     k.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "perspective(1600px) translate3d(0,40px,-260px) rotateX(-12deg) scale(.8)", filter: "blur(8px)" }], { duration: 450, easing: "cubic-bezier(.5,0,.75,0)" }).onfinish = swap;
   });
@@ -243,24 +290,26 @@
     o[1] = 95 * Math.sin(Math.PI * 2 * s * 1.15 + t * .35) - 10 + loop * 120 * (1 - Math.cos((s - .5) / .07 * 1.6)) * .5;
     o[2] = 320 * Math.cos(Math.PI * 2 * s * .8 + t * .28) - 160 + loop * 160;
   }
-  // feed: one sweep from off-screen left, arcing over, and diving into the tablet's screen
-  function feedPt(q, o) {
-    var w = W * .5 / fitNow, a = 1 - q, b = q;
-    var P0 = [-w * 1.5, -150, 260], P1 = [-w * .4, 420, 420], P2 = [tx - 40, ty + 260, 200], P3 = [tx, ty, -140];
-    for (var j = 0; j < 3; j++) o[j] = a * a * a * P0[j] + 3 * a * a * b * P1[j] + 3 * a * b * b * P2[j] + b * b * b * P3[j];
+  // spiral: a vortex of film over the tablet, converging into the middle of the tool wall
+  var spR = 300, RD = new Float32Array((M + 1) * 2);
+  function spiral(q, time, o, i) {
+    var th = q * 2.7 * Math.PI * 2 - time * 1.1, r = 26 + spR * Math.pow(1 - q, .85);
+    var cx = Math.cos(th), sy = Math.sin(th);
+    o[0] = tx + r * cx; o[1] = ty + r * sy * .92; o[2] = 120 - 260 * q;
+    RD[i * 2] = cx; RD[i * 2 + 1] = sy;
   }
-  var flow = 0, speed = .32, fitNow = 1;
+  var flow = 0, speed = .32, fitNow = 1, drainNow = 0;
   function buildRibbon(time) {
     var A = [0, 0, 0], F = [0, 0, 0];
-    var km = ease(clamp(feedT / .5)), shift = ease(clamp((feedT - .25) / 1.15));
+    var km = kmNow, shift = drainNow;
     for (var i = 0; i <= M; i++) {
       var s = i / M, z = Math.min(s, .9), w = 1;
       idle(s, time, A);
       if (km > 0) {
-        var q = s * .9 + shift * 1.02;
-        feedPt(Math.min(q, 1), F);
+        var q = s + shift * 1.02;
+        spiral(Math.min(q, 1), time, F, i);
         A[0] += (F[0] - A[0]) * km; A[1] += (F[1] - A[1]) * km; A[2] += (F[2] - A[2]) * km;
-        var inn = clamp((q - .86) / .14); w = 1 - inn * .75 * km;
+        var inn = clamp((q - .9) / .1); w = 1 - (.35 * q + inn * .4) * km;
         z = Math.max(z, q >= 1 ? 1 : .9 + inn * .1 * km);
       }
       C[i * 3] = A[0]; C[i * 3 + 1] = A[1]; C[i * 3 + 2] = A[2]; Z[i] = z; WD[i] = w;
@@ -272,6 +321,11 @@
       tx_ /= tl; ty_ /= tl; tz_ /= tl;
       if (i > 0) len += Math.hypot(C[i * 3] - C[i * 3 - 3], C[i * 3 + 1] - C[i * 3 - 2], C[i * 3 + 2] - C[i * 3 - 1]);
       var bx = -ty_ * tx_, by = 1 - ty_ * ty_, bz = -ty_ * tz_, bl = Math.hypot(bx, by, bz) || 1; bx /= bl; by /= bl; bz /= bl;
+      if (kmNow > 0) {
+        var kk = kmNow * kmNow; bx = bx * (1 - kk) + RD[i * 2] * kk; by = by * (1 - kk) + RD[i * 2 + 1] * kk; bz = bz * (1 - kk);
+        var dp = bx * tx_ + by * ty_ + bz * tz_; bx -= dp * tx_; by -= dp * ty_; bz -= dp * tz_;
+        bl = Math.hypot(bx, by, bz) || 1; bx /= bl; by /= bl; bz /= bl;
+      }
       var nx = ty_ * bz - tz_ * by, ny = tz_ * bx - tx_ * bz, nz = tx_ * by - ty_ * bx;
       // the film twists gently about its own length as it travels
       var tw = .6 * Math.sin(Math.PI * 2 * (i / M) * .7 + time * .5) * (1 - kmNow), cs = Math.cos(tw), sn = Math.sin(tw);
@@ -306,14 +360,17 @@
     var dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
     var time = now / 1000;
     if (feeding) feedT += dt;
-    var want = feeding ? 3.2 : hoverTool >= 0 ? .04 : .3; speed += (want - speed) * Math.min(1, dt * 4);
-    flow += speed * dt;
+    var want = feeding ? 1.2 : hoverTool >= 0 ? .04 : .3; speed += (want - speed) * Math.min(1, dt * 4);
+    var pb = clamp((feedT - PA) / PB);
+    if (feeding && feedT >= PA) { if (flowB0 === null) flowB0 = flow; flow = flowB0 + (N + .2) * ease(pb); }
+    else flow += speed * dt;
+    drainNow = feeding ? ease(clamp((feedT - PA - PB) / PC)) : 0;
     mx += (tmx - mx) * .05; my += (tmy - my) * .05;
     if (!W) size();
     gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
-    var fov = 30 * Math.PI / 180, D = (H / 2) / Math.tan(fov / 2), km = ease(clamp(feedT / .5));
+    var fov = 30 * Math.PI / 180, D = (H / 2) / Math.tan(fov / 2), km = feeding ? ease(clamp(feedT / PA)) : 0;
     var fit = Math.min(1, W / (W < 700 ? 900 : 1250), H / 600);
     fitNow = fit + (1 - fit) * km; kmNow = km;
     var boost = feeding ? Math.min(1, feedT / .4) : 0;
@@ -358,7 +415,13 @@
     gl.depthMask(true);
     MVP = mul(PR, world);
     if (px >= 0 && !feeding) pick();
-    if (feeding && feedT > 1.6) { feeding = false; }
+    if (feeding && feedT >= PA && feedT < PA + PB + .05) {
+      // every tool that slides into the middle of the spiral lands on the tablet
+      var cell = Math.floor(U[Math.round(M * .965)]);
+      if (lastCell === null) lastCell = cell;
+      while (lastCell > cell) { lastCell--; land(((lastCell + 1) % N + N) % N); }
+    }
+    if (feeding && feedT > PA + PB + PC) { feeding = false; finale(); }
     requestAnimationFrame(frame);
   }
   // which tool is under the cursor: nearest front-most point of the ribbon's centre line

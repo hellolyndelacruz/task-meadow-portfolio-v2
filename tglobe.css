@@ -90,3 +90,5 @@
   box-shadow: 0 0 22px 6px rgba(110, 200, 255, .75), 0 -40px 60px -20px rgba(110, 200, 255, .25); animation: tgScan .95s cubic-bezier(.45, 0, .2, 1) forwards; }
 @keyframes tgScan { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 .tg.feeding .tg-stage::before { display: none; }
+
+.ks-grid.feed-wait .ks-tile.landed { opacity: 1; }
