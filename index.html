@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="ticket.css?v=2">
   <link rel="stylesheet" href="brand.css?v=4">
   <link rel="stylesheet" href="perf.css?v=9">
-  <link rel="stylesheet" href="works.css?v=11">
+  <link rel="stylesheet" href="works.css?v=13">
   <link rel="stylesheet" href="typer.css?v=1">
   <link rel="stylesheet" href="meet.css?v=3">
 </head>
@@ -1050,6 +1050,7 @@
             <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
               <button type="button" data-set="buf" aria-pressed="true"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
               <button type="button" data-set="plan" aria-pressed="false"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
+              <button type="button" data-set="notion" aria-pressed="false"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
             </div>
             <div class="wk-bar">
               <span class="wk-gs sc-gs" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
@@ -1114,6 +1115,7 @@
             <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
               <button type="button" data-set="buf" aria-pressed="false"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
               <button type="button" data-set="plan" aria-pressed="true"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
+              <button type="button" data-set="notion" aria-pressed="false"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
             </div>
             <div class="wk-bar">
               <span class="wk-gs" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
@@ -1201,6 +1203,56 @@
               </ol>
             </div>
             <p class="wk-foot"><i class="fa-solid fa-circle-info"></i> A preview of weeks 1 and 2: published posts first, then what’s scheduled next.</p>
+          </div>
+          </div>
+          <div class="wk-set" data-set="notion" hidden>
+          <aside class="wk-brief">
+            <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
+            <h3>Build a monthly social media planner in Notion: the strategy on top, a content database below.</h3>
+            <ul class="wk-stats">
+              <li><b>4</b><small>Content types</small></li>
+              <li><b>4</b><small>Platforms</small></li>
+              <li><b>2</b><small>Checks per post</small></li>
+            </ul>
+            <p class="wk-sub">Strategy notes</p>
+            <ul class="nt-notes">
+              <li><b>Audience</b>Small business owners who need admin and client support</li>
+              <li><b>Content mix</b>VA tips, service offers, behind-the-scenes posts and engagement questions</li>
+              <li><b>December reminder</b>Turn the Christmas Day post into a holiday greeting and move the follow-up tips to December 30</li>
+            </ul>
+            <p class="wk-sub">How I worked</p>
+            <ol class="wk-steps">
+              <li><i class="fa-solid fa-compass"></i><span><b>Set the strategy</b>Wrote the audience, content mix and monthly reminders at the top of the page</span></li>
+              <li><i class="fa-solid fa-database"></i><span><b>Build the database</b>Category, platform, title, caption, graphic, hashtags, date and focus keyword for every post</span></li>
+              <li><i class="fa-solid fa-square-check"></i><span><b>Track progress</b>Two checkboxes per post: graphic created, content created</span></li>
+              <li><i class="fa-regular fa-copy"></i><span><b>Reuse</b>One section per month, duplicated for the next month</span></li>
+            </ol>
+          </aside>
+
+          <div class="wk-sheet">
+            <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
+              <button type="button" data-set="buf" aria-pressed="false"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
+              <button type="button" data-set="plan" aria-pressed="false"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
+              <button type="button" data-set="notion" aria-pressed="true"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
+            </div>
+            <div class="wk-bar">
+              <span class="wk-gs nt-gs" aria-hidden="true"><i class="fa-solid fa-n"></i></span>
+              <span class="wk-title"><b>Social Media Planner · December 2026</b><small>Notion · Content planner database</small></span>
+              <button type="button" class="wk-orig" data-src="assets/works/notion-planner.jpg" data-cap="My original Notion page: Social Media Planner, December 2026"><i class="fa-regular fa-image"></i><span>View original</span></button>
+            </div>
+            <div class="wk-scroll nt-wrap">
+              <p class="nt-h"><span>Month · December 2026</span>Content planner</p>
+              <table class="wk-table nt-table">
+                <thead><tr><th>Category</th><th>Platform</th><th>Title</th><th>Hashtags</th><th>Date</th><th>Focus keyword</th><th>Graphic</th><th>Content</th></tr></thead>
+                <tbody>
+                <tr style="--r:0"><td><span class="nt-cat nt-car">Carousel</span></td><td><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-fb">Facebook</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Meet Your Virtual Assistant</b><small>Hi, I’m Lyn! 👋 I help business…</small></td><td class="nt-tags">#LynVA #VirtualAssistant #AdminSupport #ClientSupport</td><td class="nt-date">Dec 4, 2026</td><td>Virtual assistant</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
+                <tr style="--r:1"><td><span class="nt-cat nt-reel">Reel</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-tt">TikTok</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> A Day in the Life of a Virtual Assistant</b><small>Coffee ready. Inbox open. Let’s…</small></td><td class="nt-tags">#VALife #DayInTheLife #VirtualAssistant #AdminSupport</td><td class="nt-date">Dec 5, 2026</td><td>Virtual assistant daily tasks</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
+                <tr style="--r:2"><td><span class="nt-cat nt-info">Infographic</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-pin">Pinterest</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> The Benefits of Hiring a Virtual Assistant</b><small>Your time is valuable—and daily…</small></td><td class="nt-tags">#VirtualAssistantServices #Delegation #BusinessSupport #SmallBusinessOwner</td><td class="nt-date">Dec 6, 2026</td><td>Benefits of having a virtual assistant</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
+                <tr style="--r:3"><td><span class="nt-cat nt-svc">Service offer</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Need Help Managing Your Business?</b><small>An extra pair of hands can make…</small></td><td class="nt-tags">#VirtualAssistantServices #CustomerSupport #AdministrativeSupport #LynVA</td><td class="nt-date">Dec 7, 2026</td><td>Need Help?</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wk-foot"><i class="fa-solid fa-circle-info"></i> The first week of December. Captions are shortened here, as in the Notion table view.</p>
           </div>
           </div>
         </div>

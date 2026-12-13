@@ -235,3 +235,27 @@
 .cp-ph small { font: 700 9.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .cp-sch { color: #fff; background: #5b3f8c; }
 @media (max-width: 700px) { .cp-ph { width: 72px; height: 88px; } }
+/* Notion content planner (dark, like the Notion page) */
+.nt-gs { background: #191919 !important; color: #fff !important; }
+.sc-pin { --c: #bd081c; }
+.nt-notes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.nt-notes li { padding: 8px 11px; border-radius: 8px; background: #4a2236; color: #f6e9ef; font-size: 12.5px; line-height: 1.45; }
+.nt-notes b { display: block; font: 700 10px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #f2a7c4; }
+.nt-wrap { background: #191919; color: #e9e6e1; padding: 16px 14px 10px; }
+.nt-h { margin: 0 0 12px; font: 800 20px/1.1 Fraunces, Georgia, serif; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.nt-h span { display: block; margin-bottom: 6px; font: 700 13px var(--f-body); letter-spacing: .04em; color: #e0457b; text-transform: uppercase; }
+.nt-table th { background: #191919 !important; color: #9b9a97 !important; border-bottom: 1px solid #2f2f2f !important; }
+.nt-table td { border-bottom: 1px solid #2f2f2f; color: #e9e6e1; font-size: 12.5px; vertical-align: top; }
+.nt-table td b { color: #fff; font-weight: 700; }
+.nt-table td small { color: #9b9a97; font-style: italic; margin-top: 3px; }
+.nt-table tbody tr:hover { background: #222 !important; }
+.nt-title i { color: #9b9a97; margin-right: 3px; }
+.nt-cat, .nt-pf { display: inline-block; margin: 0 4px 4px 0; padding: 2px 7px; border-radius: 4px; font: 600 11.5px var(--f-body); color: #fff; white-space: nowrap; }
+.nt-car { background: #8a3a3a; } .nt-reel { background: #7a3a52; } .nt-info { background: #2e6b45; } .nt-svc { background: #5d3f86; }
+.nt-ig { background: #7a3a52; } .nt-fb { background: #28456c; } .nt-tt { background: #373737; } .nt-pin { background: #8a4a1f; }
+.nt-tags { color: #cfcac2 !important; font-size: 12px !important; word-break: break-word; max-width: 190px; }
+.nt-date { white-space: nowrap; }
+.nt-ck { text-align: center; color: #2383e2; font-size: 16px; }
+.nt-table { min-width: 1020px; }
+.nt-title { min-width: 190px; }
+.nt-tags { min-width: 170px; }
