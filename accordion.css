@@ -84,3 +84,26 @@
 .cur-dot { position: fixed; left: 0; top: 0; z-index: 89; will-change: transform; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; pointer-events: none; background: var(--red); opacity: 0; transition: opacity .3s; }
 .cur-dot.on { opacity: 1; }
 @media (hover: none), (pointer: coarse) { .cur-spot, .cur-ring, .cur-dot { display: none; } }
+
+/* ---------- cursor, in the site's own language: a tiny Swiss-cross pointer, a season-tinted
+   ring that trails it, and over anything clickable the ring blooms into the season's emblem
+   (blossom, sun, leaf, snowflake, star) turning slowly ---------- */
+:root { --cur: #ef7fa3; --cur-g: "\f4d8"; }
+[data-theme="summer"] { --cur: #f2b01e; --cur-g: "\f185"; }
+[data-theme="autumn"] { --cur: #e2721b; --cur-g: "\f06c"; }
+[data-theme="winter"] { --cur: #5fa8e0; --cur-g: "\f2dc"; }
+[data-theme="dark"] { --cur: #ffd36b; --cur-g: "\f005"; }
+.cur-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 3px; background: #d52b1e; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); transition: opacity .3s, scale .25s; }
+.cur-dot::before, .cur-dot::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; translate: -50% -50%; }
+.cur-dot::before { width: 7px; height: 2px; } .cur-dot::after { width: 2px; height: 7px; }
+.cur-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid var(--cur); background: transparent;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cur) 14%, transparent), 0 0 18px color-mix(in srgb, var(--cur) 45%, transparent); }
+.cur-ring::after { content: var(--cur-g); position: absolute; inset: 0; display: grid; place-items: center; font: 900 20px/1 "Font Awesome 6 Free"; color: #fff;
+  opacity: 0; scale: .3; transition: opacity .25s, scale .35s cubic-bezier(.2, .8, .2, 1.4); text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.cur-ring.hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: #fff; border-style: dashed; background: color-mix(in srgb, var(--cur) 70%, transparent);
+  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--cur) 80%, transparent); animation: curSpin 6s linear infinite; }
+.cur-ring.hot::after { opacity: 1; scale: 1; }
+.cur-ring.hot ~ .cur-dot, body:has(.cur-ring.hot) .cur-dot { scale: 0; }
+@keyframes curSpin { to { rotate: 360deg; } }
+.cur-spot { background: radial-gradient(circle, color-mix(in srgb, var(--cur) 26%, transparent) 0, color-mix(in srgb, var(--cur) 12%, transparent) 18%, transparent 60%); }
+[data-theme="dark"] .cur-spot { background: radial-gradient(circle, rgba(255, 220, 140, .2) 0, rgba(255, 220, 140, .08) 22%, transparent 60%); }

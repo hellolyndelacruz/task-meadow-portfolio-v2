@@ -1,0 +1,85 @@
+/* =====================================================================
+   Lead Gen Menu · a chalet café chalkboard: a timber frame hung from a
+   carved signboard, chalk lettering on slate, hand-drawn borders, and a
+   red Swiss price tag pinned to the house favourite.
+   ===================================================================== */
+#rates .lgr.cb { position: relative; max-width: 1120px; margin: 40px auto 0; padding: 0; background: none; border: 0; box-shadow: none; }
+/* ropes + signboard */
+.cb-hang { position: relative; height: 34px; max-width: 520px; margin: -40px auto 0; }
+.cb-hang span { position: absolute; top: 0; width: 3px; height: 70px; background: repeating-linear-gradient(170deg, #8a6a44 0 4px, #6b4f31 4px 8px); border-radius: 2px; }
+.cb-hang span:first-child { left: 18%; transform: rotate(8deg); } .cb-hang span:last-child { right: 18%; transform: rotate(-8deg); }
+.cb-plank { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; width: max-content; max-width: 92%; margin: 0 auto -18px; padding: 12px 30px;
+  border-radius: 12px; font: 800 clamp(18px, 2.4vw, 24px) var(--f-display); letter-spacing: .04em; color: #fff4dc;
+  background: repeating-linear-gradient(92deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9a6a3f, #6e4526);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 14px 24px -12px rgba(0, 0, 0, .6); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.cb-plank small { font: 600 10.5px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd58a; text-shadow: none; }
+.cb-cross { width: 26px; height: 26px; flex: none; border-radius: 6px; background: #d52b1e; position: relative; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.cb-cross::before, .cb-cross::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; transform: translate(-50%, -50%); }
+.cb-cross::before { width: 15px; height: 4px; } .cb-cross::after { width: 4px; height: 15px; }
+
+/* the slate in its timber frame */
+.cb-board { position: relative; padding: 52px clamp(18px, 4vw, 46px) 30px; border-radius: 18px; color: #f3efe6;
+  border: 16px solid transparent;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") padding-box,
+    radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, .07), transparent 55%) padding-box,
+    radial-gradient(80% 60% at 75% 85%, rgba(255, 255, 255, .05), transparent 60%) padding-box,
+    linear-gradient(160deg, #2b3a33, #1d2924 60%, #18221e) padding-box,
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 3px, transparent 3px 11px) border-box,
+    linear-gradient(135deg, #a5754a, #6b4426 50%, #8e6039) border-box;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(0, 0, 0, .3), inset 0 0 60px rgba(0, 0, 0, .45); }
+.cb .lgr-head { margin-bottom: 30px; }
+.cb-kick { margin: 0 0 4px; font: 700 18px var(--f-hand); color: #ffd58a; letter-spacing: .04em; }
+.cb .lgr-head h3 { display: block; font: 700 clamp(32px, 4.6vw, 52px)/1.05 var(--f-hand); color: #fbf8f1; letter-spacing: .01em; text-shadow: 0 0 1px rgba(255, 255, 255, .7), 0 0 14px rgba(255, 255, 255, .12); }
+.cb .lgr-head .script { margin-top: 2px; color: #f7b6c8; font-size: 22px; }
+.cb .lgr-head::after { content: ""; display: block; width: 220px; height: 12px; margin: 10px auto 0; opacity: .75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 12'%3E%3Cpath d='M3 7 C40 2 70 11 110 6 S180 2 217 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='1 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* three dishes in chalk, split by chalk rules */
+.cb .lgr-grid { gap: 0; align-items: stretch; }
+.cb .lgr-card { padding: 18px clamp(14px, 2.4vw, 28px) 16px; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; transform: none; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.cb .lgr-card + .lgr-card { border-left: 2px dashed rgba(255, 255, 255, .22); }
+.cb .lgr-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: none; }
+.cb .lgr-ico { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 10px; font-size: 24px; color: #ffd58a;
+  border: 2px solid rgba(255, 255, 255, .7); border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; transition: transform .6s cubic-bezier(.2, .8, .2, 1.4); }
+.cb .lgr-card:hover .lgr-ico { transform: rotate(-12deg) scale(1.08); }
+.cb .lgr-treat { font-size: 27px; color: #f7b6c8; }
+.cb .lgr-card h4 { margin: 0 0 12px; font: 800 13px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.cb .lgr-price { position: relative; display: inline-block; margin: 0 0 18px; padding: 10px 22px 12px; border: 0; }
+.cb .lgr-price::before { content: ""; position: absolute; inset: 0; border: 2.5px solid rgba(255, 255, 255, .85); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; transform: rotate(-1.5deg); }
+.cb .lgr-price b { font: 800 clamp(28px, 3vw, 36px) var(--f-display); color: #fff; text-shadow: 0 0 1px rgba(255, 255, 255, .8), 0 0 16px rgba(255, 255, 255, .15); }
+.cb .lgr-price small { color: rgba(255, 255, 255, .7); font: 700 18px var(--f-hand); }
+.cb .lgr-card ul { gap: 10px; }
+.cb .lgr-card li { padding-left: 28px; color: rgba(243, 239, 230, .88); font-size: 14.5px; }
+.cb .lgr-card li b { color: #ffd58a; }
+.cb .lgr-card li::before { content: "✓"; font: 700 20px/1 var(--f-hand); top: 1px; color: #a8e08c; transform: rotate(-8deg); }
+
+/* the house favourite: framed in chalk, pinned with a red Swiss tag */
+.cb .lgr-card.is-fav { background: none; transform: none; box-shadow: none; }
+.cb .lgr-card.is-fav::before { content: ""; position: absolute; inset: -6px 8px; pointer-events: none; border: 2px solid rgba(255, 213, 138, .75);
+  border-radius: 225px 20px 255px 18px / 18px 255px 20px 225px; background: rgba(255, 213, 138, .05); }
+.cb .lgr-card.is-fav .lgr-treat { color: #ffd58a; }
+.cb .lgr-card.is-fav h4, .cb .lgr-card.is-fav .lgr-price b { color: #fff; }
+.cb .lgr-card.is-fav li::before { color: #ffd58a; }
+.cb .lgr-badge { top: -26px; left: auto; right: 18px; transform: rotate(8deg); padding: 7px 14px 7px 22px; border-radius: 6px 14px 14px 6px; font: 800 11.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: linear-gradient(180deg, #e0392b, #b8241a); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .6); transform-origin: 10% 50%; animation: cbTag 4s ease-in-out infinite; }
+.cb .lgr-badge::before { content: ""; position: absolute; left: 7px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #1d2924; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+.cb .lgr-badge i { margin-right: 4px; }
+@keyframes cbTag { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(3deg); } }
+
+.cb .lgr-note { margin-top: 26px; font: 700 17px var(--f-hand); color: rgba(255, 255, 255, .62); }
+/* chalk stick + eraser on the ledge */
+.cb-chalk, .cb-eraser { position: absolute; bottom: -22px; z-index: 2; border-radius: 3px; }
+.cb-chalk { right: 22%; width: 46px; height: 9px; background: linear-gradient(#fff, #ddd8cc); box-shadow: 0 3px 4px rgba(0, 0, 0, .35); transform: rotate(-4deg); }
+.cb-eraser { right: 10%; width: 70px; height: 18px; bottom: -26px; background: linear-gradient(#3b4a6b 0 55%, #e8e2d3 55%); box-shadow: 0 4px 6px rgba(0, 0, 0, .35); transform: rotate(3deg); }
+
+@media (max-width: 860px) {
+  .cb .lgr-card + .lgr-card { border-left: 0; border-top: 2px dashed rgba(255, 255, 255, .22); padding-top: 30px; }
+  .cb .lgr-card.is-fav { margin: 18px 0; }
+  .cb-board { border-width: 12px; padding-top: 44px; }
+  .cb-plank small { display: none; }
+}
+#rates .lgr.cb::before, #rates .lgr.cb::after { display: none; }
+.cb .lgr-price b { font-size: clamp(24px, 2.5vw, 32px); white-space: nowrap; }
+.cb .lgr-price small { white-space: nowrap; }
+.cb .lgr-price { padding: 10px 18px 12px; }
