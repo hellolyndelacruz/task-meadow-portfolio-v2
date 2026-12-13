@@ -42,3 +42,17 @@
     });
   });
 })();
+// "View original": open the real screenshot of the work in a lightbox
+(function () {
+  var lb = document.getElementById("wkLb"); if (!lb || !lb.showModal) return;
+  var img = document.getElementById("wkLbImg"), cap = document.getElementById("wkLbCap"), body = lb.querySelector(".wk-lb-body");
+  document.querySelectorAll(".wk-orig").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.dataset.src; img.alt = b.dataset.cap; cap.textContent = b.dataset.cap;
+      body.classList.remove("zoom"); lb.showModal();
+    });
+  });
+  img.addEventListener("click", function () { body.classList.toggle("zoom"); });
+  lb.querySelector(".wk-lb-x").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+})();
