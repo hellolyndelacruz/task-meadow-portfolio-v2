@@ -183,3 +183,41 @@
   .hx-card .hx-name { white-space: normal; font-size: 32px; }
   .hx-card .ss-kick { font-size: 10px; }
 }
+
+/* ---------- departures board: frosted smoked glass over the season photo ---------- */
+.ss .hx-dep { --dr: rgba(255, 255, 255, .07); --dh: rgba(255, 255, 255, .16); --dg: var(--acc); --dw: #fff; --dm: rgba(255, 255, 255, .66);
+  --don: #7dffb0; --dline: rgba(255, 255, 255, .16); --dacc: var(--acc);
+  overflow: hidden; color: #fff; border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .04) 42%, rgba(10, 16, 24, .2)), rgba(12, 18, 26, .26);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 -18px 40px -24px rgba(255, 255, 255, .18); }
+/* hanging rods sit outside the card, so drop them now that it clips */
+.ss .hx-dep::before { content: ""; left: -60%; top: 0; bottom: 0; right: auto; width: 45%; height: auto; border-radius: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16) 45%, rgba(255, 255, 255, .03) 55%, transparent);
+  transform: skewX(-12deg); animation: depSheen 7s 1.5s ease-in-out infinite; }
+.ss .hx-dep::after { content: ""; left: 0; right: 0; top: 0; width: auto; height: 1px; border-radius: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent); }
+@keyframes depSheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.ss .hx-dep > * { position: relative; z-index: 1; }
+.ss .hx-dep .dep-head { border-bottom-color: var(--dline); }
+.ss .hx-dep .dep-title b { text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
+.ss .hx-dep .dep-ico { box-shadow: 0 8px 18px -6px rgba(214, 49, 42, .8), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.ss .hx-dep .dep-clock { color: var(--acc-ink); background: var(--acc); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4) inset, 0 8px 20px -8px var(--acc); text-shadow: none; }
+.ss .hx-dep .dep-list a { border: 1px solid rgba(255, 255, 255, .14); background: var(--dr);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); transition: background .3s, border-color .3s, transform .3s, box-shadow .3s; }
+.ss .hx-dep .dep-list a:hover { background: var(--dh); border-color: rgba(255, 255, 255, .32); transform: translateX(4px); }
+.ss .hx-dep .dep-list a.on { background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 30%, transparent), rgba(255, 255, 255, .08));
+  border-color: color-mix(in srgb, var(--acc) 70%, transparent); box-shadow: 0 0 24px -6px color-mix(in srgb, var(--acc) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.ss .hx-dep .dep-time { color: #fff; }
+.ss .hx-dep .dep-time span:not(.c) { background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0 50%, rgba(255, 255, 255, .1) 50% 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 2px 6px -2px rgba(0, 0, 0, .4); }
+.ss .hx-dep .dep-time span:not(.c)::after { background: rgba(0, 0, 0, .35); }
+.ss .hx-dep .dep-list a.on .dep-time { color: var(--acc); }
+.ss .hx-dep .dep-dest b { text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
+.ss .hx-dep .dep-dest b i { color: var(--acc); }
+.ss .hx-dep .dep-list a.on .dep-st { color: var(--acc); }
+.ss .hx-dep .dep-pl { color: #fff; background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .24); }
+.ss .hx-dep .dep-list a.on .dep-pl { background: var(--acc); color: var(--acc-ink); border-color: transparent; }
+.ss .hx-dep .dep-foot { background: rgba(0, 0, 0, .28); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .12); }
+.ss .hx-dep #depTicker { color: var(--acc); }
+.ss .hx-dep.in .dep-list a.gone { opacity: .6; }
