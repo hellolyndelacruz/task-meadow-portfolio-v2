@@ -251,3 +251,5 @@
 .rcm-q::before, .rcm-q::after { content: ""; width: 34px; height: 1.5px; background: var(--gold); }
 .rcm-text { margin: 0; font: italic 500 14px/1.6 var(--f-display); color: #333d47; }
 @media (max-width: 1000px) { .rcms { grid-template-columns: minmax(0, 340px); gap: 28px; } }
+
+#rates .lgr { margin-top: 0; }
