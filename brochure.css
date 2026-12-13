@@ -8,7 +8,7 @@
 .svx::after { content: "Task Meadow by Lyn  ·  Admin & Virtual Support  ·  Brochure 2026"; position: absolute; left: 0; right: 0; bottom: 18px; text-align: center;
   font: 600 10.5px var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); opacity: .55; white-space: pre; }
 
-.svx .svx-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; perspective: 1800px; padding: 10px 6px 4px;
+.svx .svx-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; row-gap: 24px; perspective: 1800px; padding: 10px 6px 4px;
   filter: drop-shadow(0 26px 30px rgba(40, 50, 30, .22)); }
 
 /* ---------- a panel ---------- */
@@ -22,6 +22,8 @@
 .svx.in .svx-row:nth-child(even) { --tilt: -2.5deg; }
 .svx .svx-row:first-child { border-radius: 14px 0 0 14px; }
 .svx .svx-row:last-child { border-radius: 0 14px 14px 0; border-bottom: 0; }
+.svx .svx-row:nth-child(3n+1) { border-radius: 14px 0 0 14px; box-shadow: none; }
+.svx .svx-row:nth-child(3n) { border-radius: 0 14px 14px 0; }
 /* crease shading: alternate panels catch / lose the light like a zig-zag fold */
 .svx .svx-row::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,.06), transparent 18%, transparent 82%, rgba(0,0,0,.05)); }
@@ -75,9 +77,8 @@
 /* ---------- tablet: 2 x 2 spread ---------- */
 @media (max-width: 1100px) {
   .svx .svx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
-  .svx .svx-row:nth-child(1) { border-radius: 14px 0 0 14px; } .svx .svx-row:nth-child(2) { border-radius: 0 14px 14px 0; }
-  .svx .svx-row:nth-child(3) { border-radius: 14px 0 0 14px; } .svx .svx-row:nth-child(4) { border-radius: 0 14px 14px 0; }
-  .svx .svx-row:nth-child(3) { box-shadow: none; }
+  .svx .svx-row:nth-child(n) { border-radius: 0 14px 14px 0; box-shadow: inset 1px 0 0 rgba(0,0,0,.08); }
+  .svx .svx-row:nth-child(odd) { border-radius: 14px 0 0 14px; box-shadow: none; }
   .svx .svx-tags { grid-column: auto; grid-row: auto; }
 }
 /* ---------- phone: panels stacked, unfolding downward ---------- */
