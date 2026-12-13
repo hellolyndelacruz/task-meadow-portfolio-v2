@@ -44,3 +44,32 @@
   .meet-copy { position: relative; left: auto; top: auto; width: auto; padding: 22px 22px 30px; }
   .meet-tag { display: none; }
 }
+
+/* ---- before and after: pencil sketch over the photo, split by a draggable divider ---- */
+.meet-frame { --split: 100%; }
+.meet-sketch { position: absolute; inset: 0; z-index: 2; background: #f1ece0; color: #2b2925;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0); -webkit-clip-path: inset(0 calc(100% - var(--split)) 0 0); pointer-events: none; }
+.meet-sketch .meet-kick { color: #a0702a; }
+.meet-sketch .meet-line { color: #2b2925; font-style: italic; }
+.meet-sketch .meet-btn { color: #2b2925; border-color: rgba(43,41,37,.55); }
+.meet-sketch .meet-tag { color: rgba(43,41,37,.6); }
+.meet-sketch::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px rgba(120,100,70,.18); }
+.meet-div { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split); width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; outline: none; }
+.meet-div::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(255,255,255,.9);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 0 18px rgba(0,0,0,.35); }
+.meet-knob { position: absolute; left: 50%; top: var(--knob-y, 50%); width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: #1a1a1a; background: #fff;
+  box-shadow: 0 8px 22px -6px rgba(0,0,0,.55), 0 0 0 5px rgba(255,255,255,.22); transition: transform .25s; }
+.meet-div:hover .meet-knob, .meet-div:focus-visible .meet-knob, .meet-div.drag .meet-knob { transform: scale(1.1); }
+.meet-div:focus-visible .meet-knob { box-shadow: 0 0 0 3px #c9a45a, 0 8px 22px -6px rgba(0,0,0,.55); }
+.meet-lbl { position: absolute; top: var(--knob-y, 50%); margin-top: -12px; padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+  font: 700 9px/1 "IBM Plex Mono", monospace; letter-spacing: .24em; text-transform: uppercase; pointer-events: none; transition: opacity .3s; }
+.meet-lbl-l { right: 50px; color: #2b2925; background: rgba(241,236,224,.92); }
+.meet-lbl-r { left: 50px; color: #eae6dd; background: rgba(10,10,10,.7); }
+.meet-frame.ba-hint .meet-knob { animation: meetNudge 2.2s ease-in-out infinite; }
+@keyframes meetNudge { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-8px); } 60% { transform: translateX(8px); } }
+@media (max-width: 760px) {
+  .meet-frame { --knob-y: 30%; }
+  .meet-lbl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .meet-frame.ba-hint .meet-knob { animation: none; } }
