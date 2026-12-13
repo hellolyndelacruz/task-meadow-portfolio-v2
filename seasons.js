@@ -34,7 +34,8 @@
     var c = CFG[mode], p = { c: c.colors[(Math.random() * c.colors.length) | 0], x: rnd(0, W), ph: rnd(0, 6.28), rot: rnd(0, 6.28), wx: 0, wy: 0, life: Infinity };
     if (mode === "spring") { p.s = rnd(5, 9); p.vy = rnd(22, 42); p.vx = rnd(8, 22); p.sw = rnd(14, 30); p.vr = rnd(-1.4, 1.4); }
     else if (mode === "autumn") { p.s = rnd(8, 14); p.vy = rnd(30, 55); p.vx = rnd(-6, 14); p.sw = rnd(20, 45); p.vr = rnd(-2, 2); }
-    else if (mode === "winter") { p.s = rnd(1.2, 3.6); p.vy = rnd(18, 48); p.vx = rnd(-6, 6); p.sw = rnd(6, 18); p.vr = 0; }
+    else if (mode === "winter") { p.s = rnd(1.2, 3.6); p.vy = rnd(18, 48); p.vx = rnd(-6, 6); p.sw = rnd(6, 18); p.vr = 0;
+      if (Math.random() < .4) { p.cr = true; p.s = rnd(4.5, 9); p.vy = rnd(16, 34); p.vr = rnd(-.9, .9); } }
     else if (mode === "dark") { p.s = rnd(1.6, 2.8); p.vy = rnd(-6, 6); p.vx = rnd(-6, 6); p.sw = rnd(10, 22); p.vr = 0; p.tw = rnd(2, 4); }
     else { p.s = rnd(1.5, 3.2); p.vy = -rnd(6, 16); p.vx = rnd(-4, 4); p.sw = rnd(8, 20); p.vr = 0; p.tw = rnd(1, 3); }
     p.y = top ? (p.vy > 0 ? -20 : H + 20) : rnd(0, H);
@@ -51,7 +52,18 @@
     ctx.moveTo(0, -s); ctx.quadraticCurveTo(s * .9, -s * .2, 0, s); ctx.quadraticCurveTo(-s * .9, -s * .2, 0, -s); ctx.fill();
     ctx.strokeStyle = "rgba(80,40,10,.35)"; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -s * .8); ctx.lineTo(0, s * 1.15); ctx.stroke();
   }
+  function crystal(c, r) { // six-armed snowflake with little side branches
+    c.beginPath();
+    for (var a = 0; a < 6; a++) {
+      var ca = Math.cos(a * 1.0472), sa = Math.sin(a * 1.0472), bx = ca * r * .55, by = sa * r * .55, b = r * .3;
+      c.moveTo(0, 0); c.lineTo(ca * r, sa * r);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 + .7) * b, by + Math.sin(a * 1.0472 + .7) * b);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 - .7) * b, by + Math.sin(a * 1.0472 - .7) * b);
+    }
+    c.stroke();
+  }
   function flake(p) {
+    if (p.cr) { ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.lineCap = "round"; crystal(ctx, p.s); ctx.strokeStyle = "rgba(120,160,200,.35)"; ctx.lineWidth = .6; crystal(ctx, p.s * .98); return; }
     ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.strokeStyle = "rgba(100,140,180,.35)"; ctx.lineWidth = .8;
     ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); ctx.stroke();
   }

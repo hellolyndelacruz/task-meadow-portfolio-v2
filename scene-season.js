@@ -68,7 +68,7 @@
   function target() { var k = KIND[cur()]; var base = k === "snow" ? 150 : k === "fly" ? 46 : k === "pollen" ? 60 : 70; return Math.round(base * Math.min(1, W / 1200 + .3)); }
   function make(k, x, y, burst) {
     var p = { k: k, x: x, y: y, z: rand(.45, 1.25), rot: rand(0, 6.28), vr: rand(-.04, .04), ph: rand(0, 6.28), life: burst ? rand(160, 260) : Infinity };
-    if (k === "snow") { p.vx = rand(-.3, .3); p.vy = rand(.4, 1.1) * p.z; p.r = rand(1.2, 3.6) * p.z; }
+    if (k === "snow") { p.vx = rand(-.3, .3); p.vy = rand(.4, 1.1) * p.z; p.r = rand(1.2, 3.6) * p.z; if (Math.random() < .4) { p.cr = true; p.r = rand(5, 10) * p.z; p.vr = rand(-.025, .025); } }
     else if (k === "petal") { p.vx = rand(.2, .9); p.vy = rand(.35, .9) * p.z; p.r = rand(5, 8.5) * p.z; p.c = ["#ffc4d6", "#ffd9e4", "#f7a1bd", "#fff0f4"][Math.floor(rand(0, 4))]; }
     else if (k === "leaf") { p.vx = rand(.3, 1.1); p.vy = rand(.6, 1.3) * p.z; p.r = rand(7, 12) * p.z; p.c = ["#e2721b", "#c9431c", "#f0a830", "#a83a1a", "#d98b2b"][Math.floor(rand(0, 5))]; }
     else if (k === "pollen") { p.vx = rand(-.15, .35); p.vy = rand(-.35, .1); p.r = rand(1.2, 3) * p.z; }
@@ -91,6 +91,11 @@
   }
   function drawOne(p, t) {
     var a = p.life === Infinity ? 1 : Math.min(1, p.life / 60);
+    if (p.k === "snow" && p.cr) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = (.6 + .4 * Math.min(1, p.z)) * a;
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.lineCap = "round"; crystal(ctx, p.r); ctx.restore();
+      return;
+    }
     if (p.k === "snow") {
       ctx.globalAlpha = (.55 + .45 * Math.min(1, p.z)) * a;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();
@@ -119,6 +124,16 @@
     if (p.k === "leaf") { ctx.strokeStyle = "rgba(90,30,10,.45)"; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -p.r * .9); ctx.lineTo(0, p.r * 1.25); ctx.stroke(); }
     ctx.restore();
   }
+  function crystal(c, r) { // six-armed snowflake with little side branches
+    c.beginPath();
+    for (var a = 0; a < 6; a++) {
+      var ca = Math.cos(a * 1.0472), sa = Math.sin(a * 1.0472), bx = ca * r * .55, by = sa * r * .55, b = r * .3;
+      c.moveTo(0, 0); c.lineTo(ca * r, sa * r);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 + .7) * b, by + Math.sin(a * 1.0472 + .7) * b);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 - .7) * b, by + Math.sin(a * 1.0472 - .7) * b);
+    }
+    c.stroke();
+  }
   function draw() {
     var t = performance.now();
     ctx.clearRect(0, 0, W, H);
@@ -144,7 +159,7 @@
           p.vr += (Math.random() - .5) * f * .06; // swirl
         }
       }
-      if (p.k === "snow") { p.vx += (breeze * .02 + Math.sin(now / 900 + p.ph) * .01) * dt; p.vy += (1 * p.z - p.vy) * .02 * dt; p.vx *= .985; }
+      if (p.k === "snow") { p.rot += p.vr * dt; p.vx += (breeze * .02 + Math.sin(now / 900 + p.ph) * .01) * dt; p.vy += (1 * p.z - p.vy) * .02 * dt; p.vx *= .985; }
       else if (p.k === "petal" || p.k === "leaf") {
         var fall = (p.k === "leaf" ? 1.15 : .75) * p.z;
         p.vx += ((breeze + .35) * .03 + Math.sin(now / 700 + p.ph) * .03) * dt; p.vy += (fall - p.vy) * .025 * dt; p.vx *= .98;
