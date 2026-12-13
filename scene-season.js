@@ -88,7 +88,7 @@
     '<path class="ss-h2" d="M0 470 C120 430 260 450 400 440 C560 428 700 470 860 450 C1000 434 1100 460 1200 450 L1200 600 L0 600Z"/>' +
     '<g class="ss-smalls">' + smallTrees + '</g>' +
     // chalet on the hill
-    '<g class="ss-chalet" transform="translate(300 400)"><g class="ss-smoke"><circle cx="46" cy="-10" r="7"/><circle cx="46" cy="-10" r="7"/><circle cx="46" cy="-10" r="7"/></g>' +
+    '<g class="ss-chalet" transform="translate(585 392)"><g class="ss-smoke"><circle cx="46" cy="-10" r="7"/><circle cx="46" cy="-10" r="7"/><circle cx="46" cy="-10" r="7"/></g>' +
     '<rect class="ss-roof" x="42" y="-6" width="9" height="18"/><rect class="ss-wall" x="0" y="10" width="72" height="44"/>' +
     '<path class="ss-roof" d="M-10 14 L36 -18 L82 14 L74 16 L36 -10 L-2 16Z"/><path class="ss-roofsnow" d="M-10 12 L36 -20 L82 12 L74 11 L36 -14 L-2 11Z"/>' +
     '<rect class="ss-win" x="10" y="18" width="13" height="12" rx="2"/><rect class="ss-win" x="49" y="18" width="13" height="12" rx="2"/>' +
