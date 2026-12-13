@@ -24,3 +24,21 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
   });
 })();
+// tabs between the sample works
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".wk-tabs [role=tab]")); if (!tabs.length) return;
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = x === t, p = document.getElementById(x.getAttribute("aria-controls"));
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        if (!p) return;
+        p.hidden = !on;
+        if (on) { p.classList.add("in"); p.classList.remove("wk-show"); void p.offsetWidth; p.classList.add("wk-show");
+          // replay the entrance animation of the rows or posts
+          p.querySelectorAll(".sc-post, .wk-table tbody tr").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+        }
+      });
+    });
+  });
+})();
