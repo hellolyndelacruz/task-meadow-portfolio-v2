@@ -335,3 +335,9 @@
 .ab-ready-list .rw-bat, .ab-ready-list .rw-clk, .ab-ready-list .rw-lap { display: grid; }
 .ab-ready-list .rw-meter { display: block; }
 @media (max-width: 560px) { .ab-ready .rw-go { position: static; margin: -6px 0 12px; } }
+/* LAN port with blinking link/activity lights */
+.ab-ready-list .rw-lan { display: grid; font-size: 17px; }
+.rw-lan b { position: absolute; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+.rw-lan b:nth-of-type(1) { left: 7px; }
+.rw-lan b:nth-of-type(2) { right: 7px; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: rwAct .5s steps(2, start) infinite; }
+@keyframes rwAct { 50% { opacity: .15; } }
