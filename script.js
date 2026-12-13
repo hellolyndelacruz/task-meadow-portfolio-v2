@@ -257,10 +257,19 @@
     }
     function open() { place(); pop.classList.add("open"); btn.setAttribute("aria-expanded", "true"); var c = pop.querySelector('[aria-checked="true"]'); if (c) c.focus(); }
     function close(focusBtn) { if (!pop.classList.contains("open")) return; pop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
+    var px = 0, py = 0;
+    document.addEventListener("pointerdown", function (e) { px = e.clientX; py = e.clientY; }, true);
     function set(t) {
-      root.setAttribute("data-theme", t);
-      try { localStorage.setItem("swiss-theme", t); } catch (e) {}
-      sync();
+      if (t === root.getAttribute("data-theme")) return;
+      function apply() { root.setAttribute("data-theme", t); try { localStorage.setItem("swiss-theme", t); } catch (e) {} sync(); }
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || calm) { apply(); return; }
+      if (!px && !py) { var b = btn.getBoundingClientRect(); px = b.left + b.width / 2; py = b.top + b.height / 2; }
+      var x = px, y = py, rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(apply).ready.then(function () {
+        root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+          { duration: 900, easing: "cubic-bezier(.6,.05,.25,1)", pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () {});
     }
     btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "tpick");
     btn.addEventListener("click", function (e) { e.stopPropagation(); if (pop.classList.contains("open")) close(); else open(); });
