@@ -23,10 +23,10 @@
 
   // ---------- cursor spotlight + trailing ring ----------
   if (!fine || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  var spot = document.createElement("div"), ring = document.createElement("div");
-  spot.className = "cur-spot"; ring.className = "cur-ring";
+  var spot = document.createElement("div"), ring = document.createElement("div"), dot = document.createElement("div");
+  spot.className = "cur-spot"; ring.className = "cur-ring"; dot.className = "cur-dot"; dot.setAttribute("aria-hidden", "true");
   spot.setAttribute("aria-hidden", "true"); ring.setAttribute("aria-hidden", "true");
-  document.body.appendChild(spot); document.body.appendChild(ring);
+  document.body.appendChild(spot); document.body.appendChild(ring); document.body.appendChild(dot);
   var mx = -999, my = -999, rx = -999, ry = -999, raf = 0;
   var HOT = "a, button, [role='button'], .iac-p, input, textarea, select, label";
   function tick() {
@@ -39,9 +39,10 @@
     if (e.pointerType !== "mouse") return;
     if (rx < -900) { rx = e.clientX; ry = e.clientY; }
     mx = e.clientX; my = e.clientY;
-    spot.classList.add("on"); ring.classList.add("on");
+    dot.style.transform = "translate(" + mx + "px," + my + "px)";
+    spot.classList.add("on"); ring.classList.add("on"); dot.classList.add("on");
     ring.classList.toggle("hot", !!(e.target.closest && e.target.closest(HOT)));
     if (!raf) raf = requestAnimationFrame(tick);
   }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", function () { spot.classList.remove("on"); ring.classList.remove("on"); });
+  document.documentElement.addEventListener("mouseleave", function () { spot.classList.remove("on"); ring.classList.remove("on"); dot.classList.remove("on"); });
 })();

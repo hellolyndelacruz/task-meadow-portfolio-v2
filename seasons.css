@@ -130,3 +130,14 @@
 /* ---------- page-wide season change: a painted brush reveal from where you clicked ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 2; }
+
+/* ---------- as the hero: fills the first screen ---------- */
+#seasons .ss { height: 100vh; height: 100svh; min-height: 620px; max-height: 1000px; }
+.ss-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.ss-ghost { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+[data-theme="dark"] .ss-ghost { background: rgba(255, 255, 255, .12); color: #f4efd8; border-color: rgba(255, 255, 255, .4); }
+.ss-copy > :first-child { margin-top: auto; }
+.ss-pills { margin-top: 26px; }
+.ss-copy { padding-bottom: clamp(30px, 7vh, 70px); }
+@media (min-width: 761px) { .ss::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--sky2) 55%, transparent) 0%, color-mix(in srgb, var(--sky2) 25%, transparent) 32%, transparent 50%); } }
+[data-theme="dark"] .ss::before { background: linear-gradient(90deg, rgba(10, 23, 38, .55), rgba(10, 23, 38, .2) 35%, transparent 52%); }

@@ -70,15 +70,23 @@
 @media (prefers-reduced-motion: reduce) { .iac-p, .iac-bg, .iac-body, .iac-strip, .iac-tags li { transition-duration: .01s !important; } }
 
 /* ---------- site-wide cursor spotlight ---------- */
+/* two layers: a warm glow that tints what is under it, and a light that lifts it */
 .cur-spot { position: fixed; inset: 0; z-index: 88; pointer-events: none; opacity: 0; transition: opacity .5s;
-  background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%);
+  background:
+    radial-gradient(140px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 55%, transparent), transparent 70%),
+    radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 30%, transparent), transparent 70%);
   mix-blend-mode: multiply; }
-[data-theme="dark"] .cur-spot { background: radial-gradient(560px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 236, 170, .09), transparent 60%); mix-blend-mode: screen; }
+.cur-spot::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, .55), transparent 65%); mix-blend-mode: soft-light; }
+[data-theme="dark"] .cur-spot { background: radial-gradient(480px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 230, 150, .22), transparent 62%); mix-blend-mode: screen; }
+[data-theme="dark"] .cur-spot::after { background: radial-gradient(150px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 240, 190, .28), transparent 70%); mix-blend-mode: screen; }
 .cur-spot.on { opacity: 1; }
-/* a soft ring that trails the pointer */
-.cur-ring { position: fixed; left: 0; top: 0; z-index: 89; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
-  border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent);
+/* a ring that trails the pointer, and a dot that sits right on it */
+.cur-ring { position: fixed; left: 0; top: 0; z-index: 89; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; pointer-events: none;
+  border: 2.5px solid var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 55%, transparent);
   opacity: 0; transition: opacity .3s, width .25s, height .25s, margin .25s, background .25s, border-color .25s; }
 .cur-ring.on { opacity: 1; }
-.cur-ring.hot { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--gold); }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cur-spot, .cur-ring { display: none; } }
+.cur-ring.hot { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: color-mix(in srgb, var(--gold) 26%, transparent); border-color: var(--red); }
+.cur-dot { position: fixed; left: 0; top: 0; z-index: 89; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; pointer-events: none; background: var(--red); opacity: 0; transition: opacity .3s; }
+.cur-dot.on { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cur-spot, .cur-ring, .cur-dot { display: none; } }
