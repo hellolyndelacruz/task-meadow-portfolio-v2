@@ -253,3 +253,27 @@
 @media (max-width: 1000px) { .rcms { grid-template-columns: minmax(0, 340px); gap: 28px; } }
 
 #rates .lgr { margin-top: 0; }
+
+/* About bento: no dead space. Education and Training side by side, readiness as one compact spec strip */
+.ab-bento { grid-auto-flow: dense; gap: 16px; }
+.ab-edu, .ab-train { padding: 22px 24px; display: flex; flex-direction: column; }
+.ab-train .ab-tags { margin-bottom: 14px; }
+.ab-train .ab-link { margin-top: auto; }
+.ab-edu ul { gap: 12px; }
+.ab-ready { padding: 20px 24px; }
+.ab-ready h4 { margin-bottom: 14px; }
+.ab-ready-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.ab-ready-list li { flex-direction: column; gap: 8px; padding: 4px 18px; border-left: 1px dashed var(--line); }
+.ab-ready-list li:first-child { padding-left: 0; border-left: 0; }
+.ab-ready-list b { font-size: 14.5px; }
+.ab-ready-list small { font-size: 12.5px; }
+@media (max-width: 1100px) {
+  .ab-ready-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
+  .ab-ready-list li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .ab-ready-list { grid-template-columns: 1fr; }
+  .ab-ready-list li { flex-direction: row; padding: 0; border-left: 0; }
+}
+.ab-train .ab-tags { gap: 7px; }
+.ab-train .ab-tags li { padding: 6px 11px; font-size: 12.5px; }
