@@ -6,7 +6,7 @@
   var svx = document.querySelector(".svx"), list = svx && svx.querySelector(".svx-list");
   if (!list || !window.matchMedia) return;
   var rows = Array.prototype.slice.call(list.querySelectorAll(":scope > .svx-row"));
-  if (rows.length < 2) return;
+  if (rows.length < 2 || rows.length > 4) return; // accordion is built for up to 4 panels; more use the CSS grid
   var mq = matchMedia("(min-width: 1101px)"), root = null, seen = false, io = null;
 
   function open() { seen = true; svx.classList.add("fld-open"); }
