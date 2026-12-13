@@ -4,32 +4,58 @@
   var cards = Array.prototype.slice.call(rail.querySelectorAll(".cert")); if (!cards.length) return;
   var n = cards.length, pad = function (x) { return (x < 10 ? "0" : "") + x; };
 
-  // ---- rail controls ----
+  // ---- the stack: one big card in front, the next ones blurred behind ----
+  rail.classList.add("cg-stack");
+  var order = cards.map(function (c, i) { return i; }), busy = false;
   var nav = document.createElement("div"); nav.className = "cg-nav";
-  nav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificates"><i class="fa-solid fa-arrow-left"></i></button><span class="cg-dots" aria-hidden="true">' +
-    cards.map(function () { return "<i></i>"; }).join("") + '</span><button type="button" class="cg-next" aria-label="Next certificates"><i class="fa-solid fa-arrow-right"></i></button>';
+  nav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificate"><i class="fa-solid fa-arrow-rotate-left"></i></button><span class="cg-count" aria-live="polite"></span><span class="cg-dots" aria-hidden="true">' +
+    cards.map(function () { return "<i></i>"; }).join("") + '</span><button type="button" class="cg-next" aria-label="Next certificate"><i class="fa-solid fa-arrow-left"></i></button>';
   rail.parentNode.insertBefore(nav, rail.nextSibling);
-  var dots = nav.querySelectorAll(".cg-dots i"), prev = nav.querySelector(".cg-prev"), next = nav.querySelector(".cg-next");
-  function step() { return cards[0].getBoundingClientRect().width + 22; }
-  function sync() {
-    var i = Math.round(rail.scrollLeft / step());
-    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === Math.min(i, n - 1)); });
-    prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+  var dots = nav.querySelectorAll(".cg-dots i"), count = nav.querySelector(".cg-count");
+  function paint() {
+    order.forEach(function (ci, pos) {
+      var c = cards[ci]; c.style.setProperty("--pos", Math.min(pos, 4)); c.style.zIndex = n - pos;
+      c.classList.toggle("is-top", pos === 0); c.setAttribute("aria-hidden", pos ? "true" : "false");
+      c.tabIndex = pos ? -1 : 0;
+    });
+    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === order[0]); });
+    count.textContent = pad(order[0] + 1) + " / " + pad(n);
   }
-  prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: "smooth" }); });
-  next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: "smooth" }); });
-  rail.addEventListener("scroll", function () { requestAnimationFrame(sync); }, { passive: true });
-  window.addEventListener("resize", sync); sync();
+  function next() {
+    if (busy) return; busy = true;
+    var top = cards[order[0]]; top.classList.add("fly-l");
+    setTimeout(function () {
+      order.push(order.shift()); top.classList.add("no-anim"); top.classList.remove("fly-l"); paint();
+      void top.offsetWidth; top.classList.remove("no-anim"); busy = false;
+    }, 420);
+  }
+  function prev() {
+    if (busy) return; busy = true;
+    order.unshift(order.pop()); var c = cards[order[0]];
+    c.classList.add("no-anim", "fly-l"); paint(); void c.offsetWidth;
+    c.classList.remove("no-anim", "fly-l"); setTimeout(function () { busy = false; }, 450);
+  }
+  nav.querySelector(".cg-next").addEventListener("click", next);
+  nav.querySelector(".cg-prev").addEventListener("click", prev);
+  rail.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") next(); if (e.key === "ArrowRight") prev(); });
+  paint();
 
-  // drag to scroll with a mouse; a real drag does not open the gallery
-  var down = false, sx = 0, sl = 0, moved = 0;
-  rail.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; });
-  window.addEventListener("pointermove", function (e) {
-    if (!down) return; var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
-    if (moved > 6) { rail.classList.add("dragging"); rail.scrollLeft = sl - dx; }
+  // drag or swipe the front card: left = next, right = back
+  var sx = null, sy = 0, dx = 0, moved = 0, dragEl = null;
+  rail.addEventListener("pointerdown", function (e) {
+    var c = e.target.closest(".cert"); if (!c || !c.classList.contains("is-top") || busy) return;
+    sx = e.clientX; sy = e.clientY; dx = 0; moved = 0; dragEl = c; c.classList.add("dragging");
   });
-  window.addEventListener("pointerup", function () { if (!down) return; down = false; setTimeout(function () { rail.classList.remove("dragging"); }, 0);
-    if (moved > 6) { var i = Math.round(rail.scrollLeft / step()); rail.scrollTo({ left: i * step(), behavior: "smooth" }); } });
+  window.addEventListener("pointermove", function (e) {
+    if (sx === null) return; dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+    if (Math.abs(dx) > Math.abs(e.clientY - sy) || moved > 8) { dragEl.style.setProperty("--dx", dx + "px"); dragEl.style.setProperty("--rot", (dx * .05) + "deg"); }
+  });
+  window.addEventListener("pointerup", function () {
+    if (sx === null) return; var c = dragEl; sx = null; dragEl = null; c.classList.remove("dragging");
+    c.style.removeProperty("--dx"); c.style.removeProperty("--rot");
+    if (dx < -90) { c.style.setProperty("--dx", dx + "px"); next(); setTimeout(function () { c.style.removeProperty("--dx"); }, 450); } else if (dx > 90) prev();
+  });
+  window.addEventListener("pointercancel", function () { if (dragEl) { dragEl.classList.remove("dragging"); dragEl.style.removeProperty("--dx"); dragEl.style.removeProperty("--rot"); } sx = null; dragEl = null; });
 
   // ---- lightbox ----
   var data = cards.map(function (c) {
@@ -86,8 +112,9 @@
 
   cards.forEach(function (c, i) {
     c.addEventListener("click", function (e) {
-      if (moved > 6) { moved = 0; e.preventDefault(); return; }
       e.preventDefault();
+      if (moved > 8) { moved = 0; return; }
+      if (!c.classList.contains("is-top")) { next(); return; }
       track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });
