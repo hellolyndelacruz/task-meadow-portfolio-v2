@@ -113,3 +113,27 @@
 .wk-lb-body.zoom img { width: 200%; max-width: none; cursor: zoom-out; }
 .wk-lb-hint { margin: 0; padding: 8px 16px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--line); }
 @media (max-width: 600px) { .wk-orig span { display: none; } }
+
+/* ---------- content creation sample: Instagram carousel viewer ---------- */
+.ct-gs { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+.ct-stage { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; padding: 18px; align-items: start; }
+.ct-car { position: relative; overflow: hidden; border-radius: 16px; background: #10161d; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .6); aspect-ratio: 922 / 1015; }
+.ct-track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.ct-track img { flex: none; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.ct-nav { position: absolute; top: 50%; width: 38px; height: 38px; margin-top: -19px; border: 0; border-radius: 50%; color: #1c2630; background: rgba(255, 255, 255, .88);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .3); cursor: pointer; transition: transform .2s, opacity .2s; }
+.ct-nav:hover { transform: scale(1.08); }
+.ct-nav:disabled { opacity: 0; pointer-events: none; }
+.ct-prev { left: 10px; } .ct-next { right: 10px; }
+.ct-num { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; font: 700 12px var(--f-body); color: #fff; background: rgba(0, 0, 0, .55); }
+.ct-dots { display: flex; gap: 8px; margin-bottom: 14px; }
+.ct-dots button { width: 46px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 9px; overflow: hidden; cursor: pointer; background: #10161d; opacity: .55; transition: opacity .25s, border-color .25s, transform .25s; }
+.ct-dots button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct-dots button[aria-current="true"] { opacity: 1; border-color: var(--green); transform: translateY(-3px); }
+.ct-cap { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.ct-cap b { margin-right: 4px; }
+.ct-series { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-series li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; font: 700 12px var(--f-body); color: var(--ink);
+  background: color-mix(in srgb, var(--green) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--green) 25%, transparent); }
+.ct-series i { color: var(--green); }
+@media (max-width: 1100px) { .ct-stage { grid-template-columns: 1fr; } .ct-car { max-width: 440px; } }

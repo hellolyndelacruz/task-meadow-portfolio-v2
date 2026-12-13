@@ -56,3 +56,27 @@
   lb.querySelector(".wk-lb-x").addEventListener("click", function () { lb.close(); });
   lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
 })();
+// content creation: the Instagram carousel (arrows, thumbnails, swipe, keys)
+(function () {
+  var track = document.getElementById("ctTrack"); if (!track) return;
+  var imgs = track.querySelectorAll("img"), n = imgs.length, i = 0;
+  var car = track.parentNode, prev = car.querySelector(".ct-prev"), next = car.querySelector(".ct-next"), num = document.getElementById("ctNum"), dots = document.getElementById("ctDots");
+  imgs.forEach(function (im, k) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Slide " + (k + 1));
+    b.innerHTML = '<img src="' + im.getAttribute("src") + '" alt="">'; b.addEventListener("click", function () { go(k); }); dots.appendChild(b);
+  });
+  function go(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    track.style.transform = "translateX(" + (-100 * i) + "%)";
+    num.textContent = (i + 1) + "/" + n; prev.disabled = i === 0; next.disabled = i === n - 1;
+    dots.querySelectorAll("button").forEach(function (b, k2) { b.setAttribute("aria-current", k2 === i ? "true" : "false"); });
+  }
+  prev.addEventListener("click", function () { go(i - 1); });
+  next.addEventListener("click", function () { go(i + 1); });
+  car.tabIndex = 0;
+  car.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
+  var x0 = null;
+  car.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+  car.addEventListener("pointerup", function (e) { if (x0 === null) return; var d = e.clientX - x0; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); x0 = null; });
+  go(0);
+})();
