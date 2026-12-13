@@ -80,3 +80,9 @@
   car.addEventListener("pointerup", function (e) { if (x0 === null) return; var d = e.clientX - x0; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); x0 = null; });
   go(0);
 })();
+// calendar management: live world clocks
+(function () {
+  var els = document.querySelectorAll(".gc-clocks [data-tz]"); if (!els.length) return;
+  function tick() { els.forEach(function (b) { try { b.textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: b.dataset.tz }); } catch (e) {} }); }
+  tick(); setInterval(tick, 30000);
+})();
