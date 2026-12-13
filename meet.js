@@ -1,4 +1,4 @@
-// Meet Lyn: before and after. Drag the divider (or use the arrow keys) to wipe from the pencil sketch to the photo.
+// Meet Lyn: before and after. Drag the divider (or use the arrow keys) to wipe from the graphite drawing to the photo.
 (function () {
   var frame = document.querySelector(".lynfilm .meet-frame"), bar = frame && frame.querySelector(".meet-div");
   if (!frame || !bar) return;
@@ -18,18 +18,18 @@
   }
   function stop() { touched = true; cancelAnimationFrame(anim); frame.classList.remove("ba-hint"); }
 
-  // first time it scrolls into view: the sketch wipes away to reveal the photo, then the divider rests mid-way
+  // first time it scrolls into view: the drawing wipes away to reveal the photo, then the divider rests mid-way
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   set(reduce ? 50 : 100);
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting || es[0].intersectionRatio < .45) return;
+      if (!es[0].isIntersecting) return;
       io.disconnect();
       setTimeout(function () {
         if (touched) return;
         tween(8, 1700, function () { if (!touched) tween(50, 1100, function () { if (!touched) frame.classList.add("ba-hint"); }); });
       }, 900);
-    }, { threshold: [0, .45] });
+    }, { threshold: .3 });
     io.observe(frame);
   } else set(50);
 
