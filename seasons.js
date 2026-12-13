@@ -21,6 +21,7 @@
     winter: { n: 70, colors: ["#ffffff"] },
     dark: { n: 26, colors: ["#ffe98a", "#fff2b0", "#d8ff9a"] }
   };
+  if (document.documentElement.classList.contains("lite")) Object.keys(CFG).forEach(function (k) { CFG[k].n = Math.ceil(CFG[k].n * .4); });
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   function resize() {

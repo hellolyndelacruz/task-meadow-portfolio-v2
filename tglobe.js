@@ -132,12 +132,14 @@
   btn.addEventListener("click", function () { desk(null); });
   if (back) back.addEventListener("click", function () {
     var k = document.getElementById("kiosk");
-    function swap() { sec.classList.remove("tg-on", "tg-done"); btn.setAttribute("aria-expanded", "false"); box.style.top = ""; holder.style.height = ""; feedT = 0; size(); start(); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    function swap() { sec.classList.remove("tg-on", "tg-done"); btn.setAttribute("aria-expanded", "false"); box.style.top = ""; holder.style.height = ""; feedT = 0; if (gl) { size(); start(); } box.scrollIntoView({ behavior: "smooth", block: "center" }); }
     if (!k.animate) return swap();
     k.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "perspective(1600px) translate3d(0,40px,-260px) rotateX(-12deg) scale(.8)", filter: "blur(8px)" }], { duration: 450, easing: "cubic-bezier(.5,0,.75,0)" }).onfinish = swap;
   });
 
-  var gl = cv && (cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true }) || cv.getContext("experimental-webgl"));
+  var LITE = document.documentElement.classList.contains("lite");
+  if (LITE && hint) hint.textContent = "Tap to open every tool I use, sorted by pocket.";
+  var gl = !LITE && cv && (cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true }) || cv.getContext("experimental-webgl"));
   if (!gl) { box.classList.add("nogl"); return; }
 
   // ---------- matrices (column-major) ----------

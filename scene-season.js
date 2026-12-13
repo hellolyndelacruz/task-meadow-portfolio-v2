@@ -65,7 +65,7 @@
   }
   function rand(a, b) { return a + Math.random() * (b - a); }
   var KIND = { spring: "petal", summer: "pollen", autumn: "leaf", winter: "snow", dark: "fly" };
-  function target() { var k = KIND[cur()]; var base = k === "snow" ? 150 : k === "fly" ? 46 : k === "pollen" ? 60 : 70; return Math.round(base * Math.min(1, W / 1200 + .3)); }
+  function target() { var k = KIND[cur()]; var base = k === "snow" ? 150 : k === "fly" ? 46 : k === "pollen" ? 60 : 70; return Math.round(base * Math.min(1, W / 1200 + .3) * (document.documentElement.classList.contains("lite") ? .45 : 1)); }
   function make(k, x, y, burst) {
     var p = { k: k, x: x, y: y, z: rand(.45, 1.25), rot: rand(0, 6.28), vr: rand(-.04, .04), ph: rand(0, 6.28), life: burst ? rand(160, 260) : Infinity };
     if (k === "snow") { p.vx = rand(-.3, .3); p.vy = rand(.4, 1.1) * p.z; p.r = rand(1.2, 3.6) * p.z; if (Math.random() < .4) { p.cr = true; p.r = rand(5, 10) * p.z; p.vr = rand(-.025, .025); } }

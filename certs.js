@@ -4,58 +4,54 @@
   var cards = Array.prototype.slice.call(rail.querySelectorAll(".cert")); if (!cards.length) return;
   var n = cards.length, pad = function (x) { return (x < 10 ? "0" : "") + x; };
 
-  // ---- the stack: one big card in front, the next ones blurred behind ----
+  // ---- coverflow: the centre card raised in front, its neighbours blurred on each side ----
   rail.classList.add("cg-stack");
-  var order = cards.map(function (c, i) { return i; }), busy = false;
-  var nav = document.createElement("div"); nav.className = "cg-nav";
-  nav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificate"><i class="fa-solid fa-arrow-rotate-left"></i></button><span class="cg-count" aria-live="polite"></span><span class="cg-dots" aria-hidden="true">' +
-    cards.map(function () { return "<i></i>"; }).join("") + '</span><button type="button" class="cg-next" aria-label="Next certificate"><i class="fa-solid fa-arrow-left"></i></button>';
-  rail.parentNode.insertBefore(nav, rail.nextSibling);
-  var dots = nav.querySelectorAll(".cg-dots i"), count = nav.querySelector(".cg-count");
-  function paint() {
-    order.forEach(function (ci, pos) {
-      var c = cards[ci]; c.style.setProperty("--pos", Math.min(pos, 4)); c.style.zIndex = n - pos;
-      c.classList.toggle("is-top", pos === 0); c.setAttribute("aria-hidden", pos ? "true" : "false");
-      c.tabIndex = pos ? -1 : 0;
+  var cfCur = 0, cfBusy = false, cfTouched = false;
+  var cfNav = document.createElement("div"); cfNav.className = "cg-nav";
+  cfNav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificate"><i class="fa-solid fa-arrow-right"></i></button>' +
+    '<span class="cg-mid"><span class="cg-count" aria-live="polite"></span><span class="cg-dots" aria-hidden="true">' + cards.map(function () { return "<i></i>"; }).join("") + '</span></span>' +
+    '<button type="button" class="cg-next" aria-label="Next certificate"><i class="fa-solid fa-arrow-left"></i></button>';
+  rail.parentNode.insertBefore(cfNav, rail.nextSibling);
+  var cfHintEl = document.createElement("div"); cfHintEl.className = "cg-swipe"; cfHintEl.setAttribute("aria-hidden", "true");
+  cfHintEl.innerHTML = '<span class="cg-hand"><i class="fa-regular fa-hand-pointer"></i></span><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-left"></i><b>Swipe</b>';
+  rail.appendChild(cfHintEl);
+  var cfDots = cfNav.querySelectorAll(".cg-dots i"), cfCount = cfNav.querySelector(".cg-count");
+  var cfPOS = { 0: "p0", 1: "pR", "-1": "pL", 2: "pHR", "-2": "pHL" };
+  function cfPaint() {
+    cards.forEach(function (c, i) {
+      var d = (i - cfCur + n) % n, pos = d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : d <= n / 2 ? 2 : -2;
+      c.classList.remove("p0", "pR", "pL", "pHR", "pHL"); c.classList.add(cfPOS[pos]);
+      c.classList.toggle("is-top", pos === 0); c.setAttribute("aria-hidden", pos ? "true" : "false"); c.tabIndex = pos ? -1 : 0;
     });
-    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === order[0]); });
-    count.textContent = pad(order[0] + 1) + " / " + pad(n);
+    Array.prototype.forEach.call(cfDots, function (d, k) { d.classList.toggle("on", k === cfCur); });
+    cfCount.textContent = pad(cfCur + 1) + " / " + pad(n);
   }
-  function next() {
-    if (busy) return; busy = true;
-    var top = cards[order[0]]; top.classList.add("fly-l");
-    setTimeout(function () {
-      order.push(order.shift()); top.classList.add("no-anim"); top.classList.remove("fly-l"); paint();
-      void top.offsetWidth; top.classList.remove("no-anim"); busy = false;
-    }, 420);
-  }
-  function prev() {
-    if (busy) return; busy = true;
-    order.unshift(order.pop()); var c = cards[order[0]];
-    c.classList.add("no-anim", "fly-l"); paint(); void c.offsetWidth;
-    c.classList.remove("no-anim", "fly-l"); setTimeout(function () { busy = false; }, 450);
-  }
-  nav.querySelector(".cg-next").addEventListener("click", next);
-  nav.querySelector(".cg-prev").addEventListener("click", prev);
-  rail.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") next(); if (e.key === "ArrowRight") prev(); });
-  paint();
+  function cfSeen() { if (!cfTouched) { cfTouched = true; cfHintEl.classList.add("gone"); } }
+  function cfGo(i) { if (cfBusy) return; cfBusy = true; cfCur = (i + n) % n; cfPaint(); cfSeen(); setTimeout(function () { cfBusy = false; }, 460); }
+  function cfNext() { cfGo(cfCur + 1); }
+  function cfPrev() { cfGo(cfCur - 1); }
+  cfNav.querySelector(".cg-next").addEventListener("click", cfNext);
+  cfNav.querySelector(".cg-prev").addEventListener("click", cfPrev);
+  rail.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") cfNext(); if (e.key === "ArrowRight") cfPrev(); });
+  cfPaint();
 
-  // drag or swipe the front card: left = next, right = back
-  var sx = null, sy = 0, dx = 0, moved = 0, dragEl = null;
+  // drag or swipe the centre card: left = next, right = back
+  var cfSx = null, cfSy = 0, cfDx = 0, cfMoved = 0, cfDragEl = null, cfHoriz = false;
   rail.addEventListener("pointerdown", function (e) {
-    var c = e.target.closest(".cert"); if (!c || !c.classList.contains("is-top") || busy) return;
-    sx = e.clientX; sy = e.clientY; dx = 0; moved = 0; dragEl = c; c.classList.add("dragging");
+    var c = e.target.closest(".cert"); if (!c || !c.classList.contains("is-top") || cfBusy) return;
+    cfSx = e.clientX; cfSy = e.clientY; cfDx = 0; cfMoved = 0; cfHoriz = false; cfDragEl = c; c.classList.add("dragging");
   });
   window.addEventListener("pointermove", function (e) {
-    if (sx === null) return; dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
-    if (Math.abs(dx) > Math.abs(e.clientY - sy) || moved > 8) { dragEl.style.setProperty("--dx", dx + "px"); dragEl.style.setProperty("--rot", (dx * .05) + "deg"); }
-  });
-  window.addEventListener("pointerup", function () {
-    if (sx === null) return; var c = dragEl; sx = null; dragEl = null; c.classList.remove("dragging");
+    if (cfSx === null) return; cfDx = e.clientX - cfSx; cfMoved = Math.max(cfMoved, Math.abs(cfDx));
+    if (!cfHoriz && Math.abs(cfDx) > 8 && Math.abs(cfDx) > Math.abs(e.clientY - cfSy)) cfHoriz = true;
+    if (cfHoriz) { cfDragEl.style.setProperty("--dx", cfDx + "px"); cfDragEl.style.setProperty("--rot", (cfDx * .04) + "deg"); }
+  }, { passive: true });
+  function cfEnd() {
+    if (cfSx === null) return; var c = cfDragEl; cfSx = null; cfDragEl = null; c.classList.remove("dragging");
     c.style.removeProperty("--dx"); c.style.removeProperty("--rot");
-    if (dx < -90) { c.style.setProperty("--dx", dx + "px"); next(); setTimeout(function () { c.style.removeProperty("--dx"); }, 450); } else if (dx > 90) prev();
-  });
-  window.addEventListener("pointercancel", function () { if (dragEl) { dragEl.classList.remove("dragging"); dragEl.style.removeProperty("--dx"); dragEl.style.removeProperty("--rot"); } sx = null; dragEl = null; });
+    if (cfHoriz && cfDx < -60) cfNext(); else if (cfHoriz && cfDx > 60) cfPrev();
+  }
+  window.addEventListener("pointerup", cfEnd); window.addEventListener("pointercancel", cfEnd);
 
   // ---- lightbox ----
   var data = cards.map(function (c) {
@@ -113,8 +109,9 @@
   cards.forEach(function (c, i) {
     c.addEventListener("click", function (e) {
       e.preventDefault();
-      if (moved > 8) { moved = 0; return; }
-      if (!c.classList.contains("is-top")) { next(); return; }
+      if (cfMoved > 8) { cfMoved = 0; return; }
+      if (c.classList.contains("pR")) { cfNext(); return; }
+      if (!c.classList.contains("is-top")) { cfPrev(); return; }
       track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });

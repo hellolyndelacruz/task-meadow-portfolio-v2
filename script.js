@@ -219,7 +219,7 @@
     }
 
     var ok3D = false;
-    try { if (window.THREE && window.WebGLRenderingContext) { start3D(); ok3D = true; } } catch (e) { ok3D = false; }
+    try { if (window.THREE && window.WebGLRenderingContext && !document.documentElement.classList.contains("lite")) { start3D(); ok3D = true; } } catch (e) { ok3D = false; }
     if (!ok3D) { try { start2D(); } catch (e) {} begin(); }
   })();
 

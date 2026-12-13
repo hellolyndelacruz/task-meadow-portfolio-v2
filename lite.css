@@ -1,0 +1,16 @@
+/* Lite mode (phones, tablets, touch screens): same content, lighter effects, smooth scrolling */
+html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lite .cur-spot, html.lite .cur-ring, html.lite .cur-dot { display: none !important; }
+html.lite #intro, html.lite .photo-bg, html.lite .banner-photo { background-attachment: scroll !important; }
+/* glass surfaces get a solid tint instead of a live blur */
+html.lite #certificates .cg-stack > .cert { background: linear-gradient(160deg, rgba(40,58,72,.82), rgba(20,32,44,.86)) !important; }
+html.lite #certificates .cg-stack > .cert.pL, html.lite #certificates .cg-stack > .cert.pR { filter: brightness(.7) saturate(.8); opacity: .65; }
+html.lite .cg-nav button { background: rgba(15,22,30,.6); }
+html.lite .cg-nav .cg-next { background: rgba(255,255,255,.92); }
+html.lite .cgl::backdrop { background: rgba(12,20,28,.86); }
+html.lite .cgl-panel { background: #f6efdd; }
+html.lite .tg-open, html.lite .tg-back { background: rgba(14,20,28,.78); }
+html.lite .ss .hx-dep { background: rgba(10,16,24,.86) !important; }
+/* tools: no reel, the button opens the tablet straight away */
+html.lite #tools .tg-backrow { display: none; }
+html.lite #tools .tg-open { margin-top: 8px; }
