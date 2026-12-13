@@ -1,0 +1,84 @@
+/* =====================================================================
+   The Task Meadow · services image accordion + cursor spotlight
+   ===================================================================== */
+
+/* ---------- image accordion (desktop: horizontal, phone: vertical) ---------- */
+.iac { display: flex; gap: 10px; height: 470px; margin-top: 8px; }
+.iac-p { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 20px; cursor: pointer; isolation: isolate; outline: none;
+  box-shadow: 0 16px 30px -20px rgba(0, 0, 0, .55); transition: flex-grow .7s cubic-bezier(.6, .05, .25, 1), box-shadow .4s, transform .4s; }
+.iac-p.on { flex-grow: 4.2; cursor: default; box-shadow: 0 26px 46px -22px rgba(0, 0, 0, .6); }
+.iac-p:focus-visible { box-shadow: 0 0 0 3px var(--gold), 0 26px 46px -22px rgba(0, 0, 0, .6); }
+.iac-p:not(.on):hover { transform: translateY(-4px); }
+
+.iac-bg { position: absolute; inset: 0; z-index: -1; background: var(--img) center / cover no-repeat; transform: scale(1.12); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter .7s; filter: saturate(.85); }
+.iac-bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, transparent), color-mix(in srgb, var(--c) 78%, #000 10%) 62%, color-mix(in srgb, var(--c) 92%, #000 25%)); transition: opacity .7s; }
+.iac-p.on .iac-bg { transform: scale(1); filter: saturate(1.05); }
+.iac-p.on .iac-bg::after { opacity: .92; }
+/* spotlight that follows the cursor inside a panel */
+.iac-p::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--px, 50%) var(--py, 50%), rgba(255, 255, 255, .22), transparent 60%); }
+.iac-p:hover::before { opacity: 1; }
+
+/* collapsed strip: number, icon and a vertical title */
+.iac-strip { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 22px 0 24px; gap: 14px; color: #fff; transition: opacity .35s; }
+.iac-p.on .iac-strip { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.iac-p:not(.on) .iac-strip { transition-delay: .35s; }
+.iac-num { font: 800 30px/1 var(--f-display); text-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.iac-ico, .iac-body .iac-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 16px; color: var(--c); background: rgba(255, 255, 255, .94); box-shadow: 0 6px 14px rgba(0, 0, 0, .2); }
+.iac-vt { margin-top: auto; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 17px var(--f-display); letter-spacing: .01em; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); max-height: 300px; overflow: hidden; text-overflow: ellipsis; }
+
+/* open panel content */
+.iac-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px 28px 24px; color: #fff; width: 100%; min-width: 380px;
+  opacity: 0; transform: translateY(18px); transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.iac-p.on .iac-body { opacity: 1; transform: none; pointer-events: auto; transition-delay: .35s; }
+.iac-big { position: absolute; right: 22px; top: -150px; font: 800 120px/1 var(--f-display); color: rgba(255, 255, 255, .22); letter-spacing: -.02em; }
+.iac-treat { margin: 0 0 2px; font: 700 22px var(--f-hand); color: #ffe7a6; }
+.iac-body h4 { margin: 0 0 8px; font-size: clamp(22px, 2.2vw, 28px); color: #fff; line-height: 1.15; text-shadow: 0 2px 14px rgba(0, 0, 0, .3); }
+.iac-desc { margin: 0 0 14px; max-width: 440px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .9); }
+.iac-inc { margin: 0 0 8px; font: 600 10.5px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+.iac-tags { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.iac-tags li { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.iac-p.on .iac-tags li { opacity: 1; transform: none; }
+.iac-p.on .iac-tags li:nth-child(1) { transition-delay: .5s; } .iac-p.on .iac-tags li:nth-child(2) { transition-delay: .58s; } .iac-p.on .iac-tags li:nth-child(3) { transition-delay: .66s; }
+.iac-go { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px; text-decoration: none; color: var(--c); background: #fff; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .5); transition: gap .25s, transform .25s; }
+.iac-go:hover { gap: 14px; transform: translateY(-2px); }
+
+/* the brochure footer line is not needed under the accordion */
+.svx:has(.iac)::after { display: none; }
+.svx:has(.iac) { padding-bottom: 32px; }
+
+@media (max-width: 1000px) {
+  .iac { height: 440px; gap: 8px; }
+  .iac-body { min-width: 320px; padding: 22px 20px 20px; }
+  .iac-vt { font-size: 15px; }
+}
+/* phone: vertical accordion */
+@media (max-width: 760px) {
+  .iac { flex-direction: column; height: auto; gap: 8px; }
+  .iac-p { flex: none; height: 66px; transition: height .6s cubic-bezier(.6, .05, .25, 1), box-shadow .4s; }
+  .iac-p.on { height: 400px; }
+  .iac-p:not(.on):hover { transform: none; }
+  .iac-strip { flex-direction: row; padding: 0 16px; gap: 12px; }
+  .iac-num { font-size: 24px; }
+  .iac-ico { width: 34px; height: 34px; font-size: 14px; }
+  .iac-vt { writing-mode: horizontal-tb; transform: none; margin: 0; font-size: 16px; max-height: none; }
+  .iac-body { min-width: 0; padding: 20px 18px 18px; }
+  .iac-big { font-size: 84px; top: -100px; right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .iac-p, .iac-bg, .iac-body, .iac-strip, .iac-tags li { transition-duration: .01s !important; } }
+
+/* ---------- site-wide cursor spotlight ---------- */
+.cur-spot { position: fixed; inset: 0; z-index: 88; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%);
+  mix-blend-mode: multiply; }
+[data-theme="dark"] .cur-spot { background: radial-gradient(560px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 236, 170, .09), transparent 60%); mix-blend-mode: screen; }
+.cur-spot.on { opacity: 1; }
+/* a soft ring that trails the pointer */
+.cur-ring { position: fixed; left: 0; top: 0; z-index: 89; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent);
+  opacity: 0; transition: opacity .3s, width .25s, height .25s, margin .25s, background .25s, border-color .25s; }
+.cur-ring.on { opacity: 1; }
+.cur-ring.hot { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--gold); }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cur-spot, .cur-ring { display: none; } }

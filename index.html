@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="xpbook.css?v=6">
   <link rel="stylesheet" href="themes.css?v=6">
   <link rel="stylesheet" href="seasons.css?v=1">
+  <link rel="stylesheet" href="accordion.css?v=1">
   <link rel="stylesheet" href="mobile.css?v=7" media="(max-width: 760px)">
   <link rel="stylesheet" href="stats.css?v=2">
   <link rel="stylesheet" href="planner.css?v=10">
@@ -331,60 +332,90 @@
               <div>
                 <p class="svx-kick"><span></span> What I bring to the table</p>
                 <h3>How I can support <em>your business</em></h3>
-                <p class="svx-sub">Six services packed in my picnic basket, each one tied to the strengths I bring.</p>
+                <p class="svx-sub">Six services packed in my picnic basket. Hover or tap a panel to open it.</p>
               </div>
               <div class="svx-count"><b>06</b><small>core<br>services</small></div>
             </div>
-            <ol class="svx-list">
-              <li class="svx-row" style="--i:0;--c:var(--sv1)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">01</span>
-                <span class="svx-ico"><i class="fa-regular fa-folder-open"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Admin Fondue</p><h4>Admin &amp; Records Support</h4><p class="svx-desc">Organized files, clean spreadsheets, and records you can trust.</p></div>
-                <ul class="svx-tags"><li>Data Entry</li><li>Spreadsheets</li><li>Document Updates</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about Admin and Records Support"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-              <li class="svx-row" style="--i:1;--c:var(--sv2)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">02</span>
-                <span class="svx-ico"><i class="fa-regular fa-envelope"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Inbox Rösti</p><h4>Email &amp; Client Communication</h4><p class="svx-desc">Timely, friendly replies that keep your clients informed.</p></div>
-                <ul class="svx-tags"><li>Email &amp; Chat Replies</li><li>Inquiries</li><li>Follow-ups</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about Email and Client Communication"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-              <li class="svx-row" style="--i:2;--c:var(--sv4)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">03</span>
-                <span class="svx-ico"><i class="fa-regular fa-circle-check"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Quality Raclette</p><h4>Data Quality &amp; Review</h4><p class="svx-desc">Careful checks that catch errors before they cost you.</p></div>
-                <ul class="svx-tags"><li>Accuracy Checks</li><li>Image Annotation</li><li>Consistency Reviews</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about Data Quality and Review"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-              <li class="svx-row" style="--i:3;--c:var(--sv3)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">04</span>
-                <span class="svx-ico"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Helpdesk Birchermüesli</p><h4>Technical Support &amp; Troubleshooting</h4><p class="svx-desc">First-level help with app errors, logins, account access and connectivity.</p></div>
-                <ul class="svx-tags"><li>App Troubleshooting</li><li>Login &amp; Access</li><li>Escalations</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about Technical Support and Troubleshooting"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-              <li class="svx-row" style="--i:4;--c:var(--sv2)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">05</span>
-                <span class="svx-ico"><i class="fa-solid fa-cart-shopping"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Store Fondue Bourguignonne</p><h4>eCommerce Customer Support</h4><p class="svx-desc">Order, refund and delivery help that keeps your shoppers happy, trained on eCommerce tools and service standards.</p></div>
-                <ul class="svx-tags"><li>Order Tracking</li><li>Refunds &amp; Returns</li><li>Customer Service Standards</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about eCommerce Customer Support"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-              <li class="svx-row" style="--i:5;--c:var(--sv1)">
-                <span class="svx-fill" aria-hidden="true"></span>
-                <span class="svx-num" aria-hidden="true">06</span>
-                <span class="svx-ico"><i class="fa-solid fa-magnifying-glass-dollar"></i></span>
-                <div class="svx-main"><p class="svx-treat">The Lead Gen Läckerli</p><h4>Lead Generation</h4><p class="svx-desc">Researched, verified leads organized in clean spreadsheets, ready for your outreach.</p></div>
-                <ul class="svx-tags"><li>Lead Research</li><li>Data Verification</li><li>CRM &amp; Spreadsheets</li></ul>
-                <a class="svx-go" href="#contact" aria-label="Ask about Lead Generation"><i class="fa-solid fa-arrow-right"></i></a>
-              </li>
-            </ol>
+            <div class="iac" role="list" aria-label="Services">
+              <article class="iac-p on" style="--c:var(--sv1);--img:url('assets/swiss/lauter.jpg')" tabindex="0" aria-expanded="true">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">01</span><span class="iac-ico"><i class="fa-regular fa-folder-open"></i></span><span class="iac-vt">Admin &amp; Records Support</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">01</span>
+                  <p class="iac-treat">The Admin Fondue</p>
+                  <h4>Admin &amp; Records Support</h4>
+                  <p class="iac-desc">Organized files, clean spreadsheets, and records you can trust.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>Data Entry</li><li>Spreadsheets</li><li>Document Updates</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about Admin and Records Support">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="iac-p" style="--c:var(--sv2);--img:url('assets/swiss/oeschinen.jpg')" tabindex="0" aria-expanded="false">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">02</span><span class="iac-ico"><i class="fa-regular fa-envelope"></i></span><span class="iac-vt">Email &amp; Client Communication</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">02</span>
+                  <p class="iac-treat">The Inbox Rösti</p>
+                  <h4>Email &amp; Client Communication</h4>
+                  <p class="iac-desc">Timely, friendly replies that keep your clients informed.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>Email &amp; Chat Replies</li><li>Inquiries</li><li>Follow-ups</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about Email and Client Communication">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="iac-p" style="--c:var(--sv4);--img:url('assets/swiss/iseltwald.jpg')" tabindex="0" aria-expanded="false">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">03</span><span class="iac-ico"><i class="fa-regular fa-circle-check"></i></span><span class="iac-vt">Data Quality &amp; Review</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">03</span>
+                  <p class="iac-treat">The Quality Raclette</p>
+                  <h4>Data Quality &amp; Review</h4>
+                  <p class="iac-desc">Careful checks that catch errors before they cost you.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>Accuracy Checks</li><li>Image Annotation</li><li>Consistency Reviews</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about Data Quality and Review">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="iac-p" style="--c:var(--sv3);--img:url('assets/swiss/bachalp.jpg')" tabindex="0" aria-expanded="false">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">04</span><span class="iac-ico"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="iac-vt">Technical Support &amp; Troubleshooting</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">04</span>
+                  <p class="iac-treat">The Helpdesk Birchermüesli</p>
+                  <h4>Technical Support &amp; Troubleshooting</h4>
+                  <p class="iac-desc">First-level help with app errors, logins, account access and connectivity.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>App Troubleshooting</li><li>Login &amp; Access</li><li>Escalations</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about Technical Support and Troubleshooting">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="iac-p" style="--c:var(--sv2);--img:url('assets/swiss/lucerne.jpg')" tabindex="0" aria-expanded="false">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">05</span><span class="iac-ico"><i class="fa-solid fa-cart-shopping"></i></span><span class="iac-vt">eCommerce Customer Support</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">05</span>
+                  <p class="iac-treat">The Store Fondue Bourguignonne</p>
+                  <h4>eCommerce Customer Support</h4>
+                  <p class="iac-desc">Order, refund and delivery help that keeps your shoppers happy, trained on eCommerce tools and service standards.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>Order Tracking</li><li>Refunds &amp; Returns</li><li>Customer Service Standards</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about eCommerce Customer Support">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="iac-p" style="--c:var(--sv1);--img:url('assets/swiss/matterhorn.jpg')" tabindex="0" aria-expanded="false">
+                <span class="iac-bg" aria-hidden="true"></span>
+                <div class="iac-strip" aria-hidden="true"><span class="iac-num">06</span><span class="iac-ico"><i class="fa-solid fa-magnifying-glass-dollar"></i></span><span class="iac-vt">Lead Generation</span></div>
+                <div class="iac-body">
+                  <span class="iac-big" aria-hidden="true">06</span>
+                  <p class="iac-treat">The Lead Gen Läckerli</p>
+                  <h4>Lead Generation</h4>
+                  <p class="iac-desc">Researched, verified leads organized in clean spreadsheets, ready for your outreach.</p>
+                  <p class="iac-inc">What’s included</p>
+                  <ul class="iac-tags"><li>Lead Research</li><li>Data Verification</li><li>CRM &amp; Spreadsheets</li></ul>
+                  <a class="iac-go" href="#contact" aria-label="Ask about Lead Generation">Ask about this <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
           </div>
 
           <div class="strengths reveal" id="strengths">
@@ -1162,6 +1193,7 @@
   <script src="assets/globe-dots.js?v=11"></script>
   <script src="script.js?v=62"></script>
   <script src="seasons.js?v=2"></script>
+  <script src="accordion.js?v=1"></script>
   <script src="enhance.js?v=5"></script>
   <script src="polish.js?v=7"></script>
   <script src="booking.js?v=3"></script>
