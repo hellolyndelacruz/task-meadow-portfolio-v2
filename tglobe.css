@@ -73,3 +73,20 @@
 #tools .ks-tile { --z: 0px; will-change: auto; transform: translate3d(0, var(--y), 0); }
 #tools .ks-grid.filtering .ks-tile { --z: 0px; --s: 1; }
 #tools .ks-grid.filtering .ks-tile.hit { --z: 0px; --s: 1; --y: -3px; }
+
+/* ---------- hi-tech reel: dark band behind the neon film, a warp portal in the tablet, scan line ---------- */
+.tg-stage::before { content: ""; position: absolute; left: 0; right: 0; top: 18%; bottom: 18%; pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 50%, rgba(6, 12, 24, .55), rgba(6, 12, 24, .2) 60%, transparent 80%); filter: blur(6px); }
+#tools .ks-panel { position: relative; overflow: hidden; }
+.tg-warp { position: absolute; z-index: 4; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle, rgba(225, 248, 255, .95) 0 2.5%, rgba(110, 200, 255, .5) 9%, transparent 30%),
+    repeating-conic-gradient(from 0deg, rgba(120, 210, 255, 0) 0 6deg, rgba(140, 220, 255, .7) 6.6deg 7.2deg, rgba(120, 210, 255, 0) 7.8deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 0 8%, rgba(0, 0, 0, .9) 20%, transparent 62%); mask: radial-gradient(circle, #000 0 8%, rgba(0, 0, 0, .9) 20%, transparent 62%);
+  animation: tgWarp 1.3s cubic-bezier(.3, 0, .2, 1) forwards; }
+@keyframes tgWarp { 0% { opacity: 0; transform: scale(.05) rotate(0deg); } 22% { opacity: 1; } 65% { opacity: 1; transform: scale(1) rotate(50deg); } 100% { opacity: 0; transform: scale(1.7) rotate(80deg); } }
+.tg-scan { position: absolute; left: 0; right: 0; top: 0; z-index: 5; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #7fd8ff 15%, #fff 50%, #7fd8ff 85%, transparent);
+  box-shadow: 0 0 22px 6px rgba(110, 200, 255, .75), 0 -40px 60px -20px rgba(110, 200, 255, .25); animation: tgScan .95s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes tgScan { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.tg.feeding .tg-stage::before { display: none; }
