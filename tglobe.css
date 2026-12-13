@@ -1,68 +1,30 @@
 /* =====================================================================
-   Tools · one long film ribbon of tools around a spinning globe.
-   Loose loop first; click and it winds tight around the Earth, chip by chip.
-   "View all tools" swaps the globe for the tool desk (tablet).
+   Tools · a seamless 3D film ribbon (WebGL, tglobe.js) flowing around a lit,
+   spinning Earth. Click: the ribbon winds around the globe. "View all tools"
+   swaps the globe for the tool desk (tablet).
    ===================================================================== */
-.tg { position: relative; margin: 6px auto 10px; max-width: 1080px; text-align: center; animation: tgIn .8s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes tgIn { from { opacity: 0; transform: scale(.8); } }
-.tg-stage { position: relative; height: 620px; perspective: 1700px; perspective-origin: 50% 40%; cursor: pointer; }
-.tg-fit, .tg-world, .tg-spin, .tg-chip { transform-style: preserve-3d; }
-.tg-fit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-.tg-world { position: absolute; left: 0; top: 0; transform: rotateX(-12deg) rotateZ(-10deg); }
-
-/* the globe */
-.tg-globe { position: absolute; left: -190px; top: -190px; width: 380px; height: 380px; border-radius: 50%;
-  transform: rotateZ(10deg) rotateX(12deg);
-  background: #1d4f7a url("assets/earth-2k.jpg") 0 50% / auto 100% repeat-x;
-  box-shadow: inset -46px -30px 90px rgba(0, 10, 30, .75), inset 18px 14px 50px rgba(255, 255, 255, .25),
-    0 0 0 1px rgba(255, 255, 255, .25), 0 0 70px rgba(120, 190, 255, .45), 0 50px 90px -30px rgba(0, 0, 0, .6); }
-.tg.live .tg-globe { animation: tgEarth 60s linear infinite; }
-.tg-globe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .35), transparent 38%), radial-gradient(circle at 50% 50%, transparent 60%, rgba(140, 200, 255, .35) 100%); }
-[data-theme="dark"] .tg-globe { background-image: url("assets/earth-night-2k.jpg"); box-shadow: inset -46px -30px 90px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .15), 0 0 80px rgba(255, 210, 120, .3), 0 50px 90px -30px rgba(0, 0, 0, .7); }
-@keyframes tgEarth { to { background-position: -760px 50%; } }
-
-/* the ribbon */
-.tg-spin { position: absolute; left: 0; top: 0; animation: tgSpin 70s linear infinite; animation-play-state: paused; }
-.tg.live .tg-spin { animation-play-state: running; }
-.tg.wrapped .tg-spin { animation-duration: 40s; }
-.tg.live .tg-stage:hover .tg-spin { animation-play-state: paused; }
-@keyframes tgSpin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
-
-.tg-chip { position: absolute; left: calc(var(--w) / -2); top: -32px; width: var(--w); height: 64px;
-  transform: var(--loose);
-  transition: transform 1.5s cubic-bezier(.65, 0, .25, 1) var(--dl); }
-.tg.wrapped .tg-chip { transform: var(--tight); }
-.tg.wrapped .tg-chip:hover .tg-f { box-shadow: 0 0 0 2px var(--ring, var(--c)), 0 0 26px var(--ring, var(--c)); background-color: #343c4b; }
-.tg-f, .tg-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.tg-f { display: flex; align-items: center; gap: 9px; padding: 0 12px; text-align: left; color: #fff;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, .85) 2.2px, transparent 2.8px) 6px 4px / 14px 8px repeat-x,
-    radial-gradient(circle, rgba(255, 255, 255, .85) 2.2px, transparent 2.8px) 6px calc(100% - 4px) / 14px 8px repeat-x,
-    linear-gradient(180deg, #1a1d24, #262b35 50%, #1a1d24);
-  border-left: 1px solid rgba(255, 255, 255, .08); transition: box-shadow .3s, background-color .3s; }
-.tg-f .kt-ico { width: 32px; height: 32px; border-radius: 9px; }
-.tg-f .kt-ico svg { width: 18px; height: 18px; }
-.tg-f .kt-ico img { width: 26px; height: 26px; object-fit: contain; }
-.tg-f b { display: block; font: 700 12.5px/1.15 var(--f-display, inherit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(var(--w) - 70px); }
-.tg-f small { display: block; font-size: 9.5px; opacity: .6; letter-spacing: .08em; text-transform: uppercase; }
-.tg-b { transform: rotateY(180deg);
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, .35) 2.2px, transparent 2.8px) 6px 4px / 14px 8px repeat-x,
-    radial-gradient(circle, rgba(255, 255, 255, .35) 2.2px, transparent 2.8px) 6px calc(100% - 4px) / 14px 8px repeat-x,
-    linear-gradient(180deg, #111318, #191c23 50%, #111318); }
+.tg { position: relative; margin: 0 auto 10px; text-align: center; animation: tgIn .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes tgIn { from { opacity: 0; transform: scale(.86); } }
+/* the stage bleeds to the page edges so the ribbon can travel through it */
+.tg-stage { position: relative; height: 640px; width: 100vw; margin-left: calc(50% - 50vw); cursor: grab; }
+.tg-stage.on-tool { cursor: pointer; }
+.tg-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(120, 190, 255, .45) 0 34%, rgba(120, 190, 255, .12) 48%, transparent 66%); }
+[data-theme="dark"] .tg-stage::before { background: radial-gradient(circle, rgba(255, 214, 130, .3) 0 34%, rgba(255, 214, 130, .08) 48%, transparent 66%); }
+.tg-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tg.nogl .tg-stage { display: none; }
 
 .tg-open, .tg-back { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5);
   font: 700 15px var(--f-display, inherit); color: #fff; background: rgba(14, 20, 28, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); transition: background .3s, transform .3s; }
-.tg-open { margin-top: -8px; }
+.tg-open { margin-top: -18px; }
 .tg-open:hover, .tg-back:hover { background: rgba(14, 20, 28, .75); transform: translateY(-2px); }
 .tg-open i { font-size: 18px; }
-.tg-hint { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .85); text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.tg-hint { min-height: 1.4em; margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
 
 /* globe leaves, tablet takes its place */
 .tg.leaving { animation: tgOut .65s cubic-bezier(.5, 0, .75, 0) forwards; }
-@keyframes tgOut { to { opacity: 0; transform: scale(.55) translateY(-40px); filter: blur(6px); } }
+@keyframes tgOut { to { opacity: 0; transform: scale(.5) translateY(-40px); filter: blur(8px); } }
 #tools.tg-on .tg { display: none; }
 #tools:not(.tg-on) #kioskStage, #tools:not(.tg-on) .tg-backrow { display: none; }
 #tools.tg-on #kioskStage { animation: tgDesk 1s cubic-bezier(.2, .8, .2, 1) both; }
@@ -70,8 +32,9 @@
 .tg-backrow { text-align: center; margin-top: 4px; }
 .ks-tile.tg-pick::before { content: ""; position: absolute; inset: -4px; border-radius: 16px; pointer-events: none; border: 2px solid var(--ring, var(--c)); animation: tgPick 1.4s ease-out 3; }
 @keyframes tgPick { 0% { opacity: 1; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.12); } }
+#tools { overflow-x: clip; }
 
 @media (max-width: 760px) {
-  .tg-stage { height: 380px; }
-  .tg-fit { transform: scale(.5); }
+  .tg-stage { height: 440px; }
+  .tg-stage::before { width: 320px; height: 320px; margin: -160px 0 0 -160px; }
 }
