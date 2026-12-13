@@ -86,7 +86,7 @@
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
       // the cursor is the wind
-      if (ptr.on) {
+      if (false && ptr.on) { // pointer push turned off: nothing moves on hover
         var dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
         if (d2 < R * R) {
           var d = Math.sqrt(d2) || 1, f = 1 - d / R;
@@ -129,7 +129,7 @@
     if (ptr.on) { var sp = Math.max(1, now - ptr.t) / 16.7; ptr.vx = (e.clientX - ptr.x) / sp; ptr.vy = (e.clientY - ptr.y) / sp; }
     ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; ptr.t = now;
     var speed = Math.abs(ptr.vx) + Math.abs(ptr.vy);
-    if (speed > 16 && !heroOn && mode !== "dark") toss(ptr.x, ptr.y, Math.min(3, Math.floor(speed / 14)), ptr.vx * .03, ptr.vy * .03);
+    if (false && speed > 16 && !heroOn && mode !== "dark") toss(ptr.x, ptr.y, Math.min(3, Math.floor(speed / 14)), ptr.vx * .03, ptr.vy * .03);
   }, { passive: true });
   document.documentElement.addEventListener("mouseleave", function () { ptr.on = false; ptr.x = ptr.y = -9999; });
   document.addEventListener("pointerdown", function (e) {

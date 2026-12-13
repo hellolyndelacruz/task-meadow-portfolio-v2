@@ -1,5 +1,5 @@
 /* "Meet Lyn": a black and white film still between the dream and the contact form */
-.meet { position: relative; display: block !important; background: #0a0a0a; padding: 0; margin: 0; border-radius: 0 !important; overflow: hidden; isolation: isolate; }
+.meet { position: relative; display: block !important; background: #0a0a0a !important; padding: 0; margin: 0; border-radius: 0 !important; overflow: hidden; isolation: isolate; }
 .meet-holes { display: block; height: 26px; background:
   radial-gradient(closest-side, transparent 0, transparent 0) ,
   repeating-linear-gradient(90deg, transparent 0 14px, #d9d3c4 14px 30px, transparent 30px 44px) 0 50% / 100% 12px no-repeat, #0b0b0b;
