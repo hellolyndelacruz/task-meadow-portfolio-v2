@@ -181,3 +181,25 @@
   font-size:.82rem;line-height:1.45;color:#4a4560}
 .wk-ai i{color:#7c5cd6;margin-top:.15rem}
 .wk-ai b{color:#3b2f6b}
+
+/* two lead lists inside the Lead Generation tab */
+.wk-set { display: contents; }
+.wk-set[hidden] { display: none; }
+.wk-sheets { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.wk-sheets button { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0;
+  font: 700 12.5px var(--f-body); color: var(--ink-2); background: transparent; cursor: pointer; transition: background .2s, color .2s; margin-bottom: -1px; }
+.wk-sheets button small { font: 600 10px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.wk-sheets button:hover { color: var(--ink); background: color-mix(in srgb, var(--green) 6%, transparent); }
+.wk-sheets button[aria-pressed="true"] { color: var(--green); background: var(--card); border-color: var(--line); box-shadow: inset 0 3px 0 var(--green); }
+.wk-tools { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; }
+.wk-tools li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font: 700 12px var(--f-body); color: var(--ink); }
+.wk-tl-ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.wk-tl-ico img { width: 100%; height: 100%; object-fit: cover; }
+.wk-tl-ico.pad img { width: 70%; height: 70%; object-fit: contain; }
+.wk-tl-ico.li { background: #0a66c2; color: #fff; font-size: 11px; }
+.wk-yr { display: inline-block; padding: 3px 9px; border-radius: 999px; font: 700 12px var(--f-mono); color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.wk-ct .wk-mail { display: block; font: 600 12px var(--f-mono); color: var(--ink); margin-bottom: 4px; }
+.wk-oks { display: flex; flex-wrap: wrap; gap: 4px; }
+.wk-ok { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px; font: 700 10.5px var(--f-body); color: #2f6b45; background: rgba(63,122,82,.12); }
+.wk-ok i { font-size: 9px; }
+.wk-ok.no { color: var(--ink-2); background: rgba(0,0,0,.05); }

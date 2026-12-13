@@ -1,8 +1,8 @@
-// Sample Work: filter the lead sheet by company size
-(function () {
-  var box = document.querySelector(".wk-filter"); if (!box) return;
-  var rows = Array.prototype.slice.call(document.querySelectorAll(".wk-table tbody tr"));
-  var count = document.getElementById("wkCount");
+// Sample Work: filter each lead sheet (by company size, or by year founded)
+document.querySelectorAll(".wk-filter").forEach(function (box) {
+  var sheet = box.closest(".wk-sheet");
+  var rows = Array.prototype.slice.call(sheet.querySelectorAll(".wk-table tbody tr"));
+  var count = sheet.querySelector(".wk-count b");
   box.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var f = b.dataset.f, n = 0;
@@ -13,6 +13,18 @@
       if (on) { r.style.setProperty("--r", n); n++; r.classList.remove("wk-in"); void r.offsetWidth; r.classList.add("wk-in"); }
     });
     if (count) count.textContent = n;
+  });
+});
+// switch between the two lead lists, like the sheet tabs in Google Sheets
+(function () {
+  var sets = Array.prototype.slice.call(document.querySelectorAll("#wkLead .wk-set")); if (sets.length < 2) return;
+  document.querySelectorAll("#wkLead .wk-sheets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sets.forEach(function (s) {
+        var on = s.dataset.set === b.dataset.set; s.hidden = !on;
+        if (on) s.querySelectorAll(".wk-table tbody tr").forEach(function (r) { r.classList.remove("wk-in"); void r.offsetWidth; r.classList.add("wk-in"); });
+      });
+    });
   });
 })();
 // copy the Boolean search string

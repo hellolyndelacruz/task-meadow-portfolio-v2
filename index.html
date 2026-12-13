@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="ticket.css?v=2">
   <link rel="stylesheet" href="brand.css?v=4">
   <link rel="stylesheet" href="perf.css?v=9">
-  <link rel="stylesheet" href="works.css?v=8">
+  <link rel="stylesheet" href="works.css?v=9">
   <link rel="stylesheet" href="typer.css?v=1">
 </head>
 <body>
@@ -882,6 +882,7 @@
         </div>
 
         <div class="wk reveal" id="wkLead" role="tabpanel" aria-labelledby="wkTab1">
+          <div class="wk-set" data-set="usa">
           <aside class="wk-brief">
             <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
             <h3>Find US business owners, founders &amp; CEOs, then verify and organize every lead.</h3>
@@ -902,6 +903,10 @@
           </aside>
 
           <div class="wk-sheet">
+            <div class="wk-sheets" role="group" aria-label="Choose a lead list">
+              <button type="button" data-set="usa" aria-pressed="true"><i class="fa-brands fa-linkedin-in"></i> USA Business Owners <small>Boolean Search</small></button>
+              <button type="button" data-set="bi" aria-pressed="false"><i class="fa-solid fa-rocket"></i> StartUp Companies <small>Built In</small></button>
+            </div>
             <div class="wk-bar">
               <span class="wk-gs" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
               <span class="wk-title"><b>Sample Lead Gen – USA Business Owners</b><small>Google Sheets · Boolean Search</small></span>
@@ -934,6 +939,76 @@
               </table>
             </div>
             <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> Public business info only, gathered from LinkedIn and company websites.</p>
+          </div>
+          </div>
+          <div class="wk-set" data-set="bi" hidden>
+          <aside class="wk-brief">
+            <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
+            <h3>Find young startups and their founders, then complete each lead with verified contact details.</h3>
+            <ul class="wk-stats">
+              <li><b>18</b><small>Startup leads</small></li>
+              <li><b>10</b><small>Data fields each</small></li>
+              <li><b>6</b><small>Lead gen tools</small></li>
+            </ul>
+            <p class="wk-sub">Tools I used</p>
+            <ul class="wk-tools">
+              <li><span class="wk-tl-ico pad"><img src="assets/tools/builtin.png" alt="" width="22" height="22" loading="lazy"></span>Built In</li>
+              <li><span class="wk-tl-ico"><img src="assets/tools/apollo.png" alt="" width="22" height="22" loading="lazy"></span>Apollo.io</li>
+              <li><span class="wk-tl-ico"><img src="assets/tools/snov.png" alt="" width="22" height="22" loading="lazy"></span>Snov.io</li>
+              <li><span class="wk-tl-ico pad"><img src="assets/tools/contactout.png" alt="" width="22" height="22" loading="lazy"></span>ContactOut</li>
+              <li><span class="wk-tl-ico pad"><img src="assets/tools/rocketreach.png" alt="" width="22" height="22" loading="lazy"></span>RocketReach</li>
+              <li><span class="wk-tl-ico li"><i class="fa-brands fa-linkedin-in"></i></span>LinkedIn</li>
+            </ul>
+            <p class="wk-sub">How I worked</p>
+            <ol class="wk-steps">
+              <li><i class="fa-solid fa-rocket"></i><span><b>Find</b>Browsed Built In for startups founded 2021 or later, with the website and founding year</span></li>
+              <li><i class="fa-solid fa-user-tie"></i><span><b>Match</b>Found each founder or CEO and confirmed the role on LinkedIn</span></li>
+              <li><i class="fa-solid fa-envelope-circle-check"></i><span><b>Enrich</b>Pulled work emails and phone numbers with Apollo.io, Snov.io, ContactOut and RocketReach</span></li>
+              <li><i class="fa-solid fa-table"></i><span><b>Deliver</b>Logged every lead in Google Sheets with the date found and the LinkedIn link</span></li>
+            </ol>
+          </aside>
+
+          <div class="wk-sheet">
+            <div class="wk-sheets" role="group" aria-label="Choose a lead list">
+              <button type="button" data-set="usa" aria-pressed="false"><i class="fa-brands fa-linkedin-in"></i> USA Business Owners <small>Boolean Search</small></button>
+              <button type="button" data-set="bi" aria-pressed="true"><i class="fa-solid fa-rocket"></i> StartUp Companies <small>Built In</small></button>
+            </div>
+            <div class="wk-bar">
+              <span class="wk-gs" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
+              <span class="wk-title"><b>Sample Lead Gen – StartUp Companies</b><small>Google Sheets · Built In · Dec 2–3, 2026</small></span>
+              <button type="button" class="wk-orig" data-src="assets/works/leadgen-startups.png" data-cap="My original Google Sheet: StartUp Companies (emails and phone numbers hidden for privacy)"><i class="fa-regular fa-image"></i><span>View original</span></button>
+            </div>
+            <div class="wk-filter" role="group" aria-label="Filter by year founded">
+              <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="2021" aria-pressed="false">2021</button><button type="button" data-f="2022" aria-pressed="false">2022</button><button type="button" data-f="2023" aria-pressed="false">2023</button><button type="button" data-f="new" aria-pressed="false">2024–25</button>
+              <span class="wk-count" aria-live="polite"><b>18</b> leads</span>
+            </div>
+            <div class="wk-scroll">
+              <table class="wk-table">
+                <thead><tr><th>#</th><th>Name &amp; title</th><th>Company</th><th>Founded</th><th>Contact found</th><th>LinkedIn</th></tr></thead>
+                <tbody>
+                <tr data-t="2023" style="--r:0"><td class="wk-n">1</td><td class="wk-name"><b>Greg Portnoy</b><small>CEO &amp; Co-Founder</small></td><td><b>Euler Software Inc.</b><a href="https://eulerhq.com/" target="_blank" rel="noopener">eulerhq.com</a></td><td><span class="wk-yr">2023</span></td><td class="wk-ct"><span class="wk-mail">g•••@eulerapp.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/gregportnoy/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Greg Portnoy"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2022" style="--r:1"><td class="wk-n">2</td><td class="wk-name"><b>Johan Andersson</b><small>Co-founder &amp; President</small></td><td><b>Adoreal</b><a href="https://adoreal.com/" target="_blank" rel="noopener">adoreal.com</a></td><td><span class="wk-yr">2022</span></td><td class="wk-ct"><span class="wk-mail">j•••@adoreal.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/johanandersson-/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Johan Andersson"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:2"><td class="wk-n">3</td><td class="wk-name"><b>Kim Petty</b><small>CEO &amp; Co-Founder</small></td><td><b>Onward</b><a href="https://onwardrides.com/" target="_blank" rel="noopener">onwardrides.com</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">k•••@gmail.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/petty/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Kim Petty"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="new" style="--r:3"><td class="wk-n">4</td><td class="wk-name"><b>Reid Valfer</b><small>CEO &amp; Co-Founder</small></td><td><b>Softsnow</b><a href="https://softsnow.ai/" target="_blank" rel="noopener">softsnow.ai</a></td><td><span class="wk-yr">2025</span></td><td class="wk-ct"><span class="wk-mail">r•••@gmail.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/reid-valfer-88ba279/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Reid Valfer"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2022" style="--r:4"><td class="wk-n">5</td><td class="wk-name"><b>Aviram Hassan</b><small>CEO &amp; Co-Founder</small></td><td><b>Metalbear</b><a href="https://metalbear.com/" target="_blank" rel="noopener">metalbear.com</a></td><td><span class="wk-yr">2022</span></td><td class="wk-ct"><span class="wk-mail">a•••@metalbear.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/aviram-hassan/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Aviram Hassan"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2022" style="--r:5"><td class="wk-n">6</td><td class="wk-name"><b>Billy Gouveia</b><small>CEO &amp; Co-Founder</small></td><td><b>Surefire Cyber</b><a href="https://surefirecyber.com/" target="_blank" rel="noopener">surefirecyber.com</a></td><td><span class="wk-yr">2022</span></td><td class="wk-ct"><span class="wk-mail">b•••@surefirecyber.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/gouveia/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Billy Gouveia"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="new" style="--r:6"><td class="wk-n">7</td><td class="wk-name"><b>Andre Hamra</b><small>Founder</small></td><td><b>Refer Services, Inc.</b><a href="https://liarefer.com/" target="_blank" rel="noopener">liarefer.com</a></td><td><span class="wk-yr">2024</span></td><td class="wk-ct"><span class="wk-mail">a•••@gmail.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/andrehamra/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Andre Hamra"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="new" style="--r:7"><td class="wk-n">8</td><td class="wk-name"><b>Gates Maus</b><small>Founder &amp; CEO</small></td><td><b>Arvor Insurance, Inc.</b><a href="https://arvorinsurance.com/" target="_blank" rel="noopener">arvorinsurance.com</a></td><td><span class="wk-yr">2025</span></td><td class="wk-ct"><span class="wk-mail">g•••@arvorinsurance.com</span><span class="wk-oks"><span class="wk-ok no"><i class="fa-solid fa-minus"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/gates-maus/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Gates Maus"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2023" style="--r:8"><td class="wk-n">9</td><td class="wk-name"><b>Furman Haynes</b><small>Co-Founder</small></td><td><b>Work Here</b><a href="https://workhero.pro/" target="_blank" rel="noopener">workhero.pro</a></td><td><span class="wk-yr">2023</span></td><td class="wk-ct"><span class="wk-mail">f•••@workhero.pro</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/furmanhaynes/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Furman Haynes"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="new" style="--r:9"><td class="wk-n">10</td><td class="wk-name"><b>Sai Dhanak</b><small>CEO &amp; Co-Founder</small></td><td><b>Deduction</b><a href="https://deduction.com/" target="_blank" rel="noopener">deduction.com</a></td><td><span class="wk-yr">2024</span></td><td class="wk-ct"><span class="wk-mail">s•••@deduction.com</span><span class="wk-oks"><span class="wk-ok no"><i class="fa-solid fa-minus"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/saayuj/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Sai Dhanak"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:10"><td class="wk-n">11</td><td class="wk-name"><b>Theo Voss</b><small>CEO &amp; Co-Founder</small></td><td><b>Inter.link</b><a href="https://inter.link/" target="_blank" rel="noopener">inter.link</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">t•••@inter.link</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/theovoss/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Theo Voss"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:11"><td class="wk-n">12</td><td class="wk-name"><b>Ali Khatami</b><small>CEO &amp; Co-Founder</small></td><td><b>Wizdaa</b><a href="https://wizdaa.com/" target="_blank" rel="noopener">wizdaa.com</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">a•••@wizdaa.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/ali-khatami-91458921a/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Ali Khatami"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:12"><td class="wk-n">13</td><td class="wk-name"><b>Sushanta Dep</b><small>CEO &amp; Co-Founder</small></td><td><b>GoCharting</b><a href="https://gocharting.com/" target="_blank" rel="noopener">gocharting.com</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">s•••@gocharting.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/sushanta-deb-13288b224/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Sushanta Dep"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2023" style="--r:13"><td class="wk-n">14</td><td class="wk-name"><b>M Sanjayan</b><small>CEO &amp; Co-Founder</small></td><td><b>The New York Climate Exchange</b><a href="https://nyce.org/" target="_blank" rel="noopener">nyce.org</a></td><td><span class="wk-yr">2023</span></td><td class="wk-ct"><span class="wk-mail">m•••@nyclimateexchange.org</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/m-sanjayan/" target="_blank" rel="noopener" aria-label="LinkedIn profile of M Sanjayan"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2023" style="--r:14"><td class="wk-n">15</td><td class="wk-name"><b>Flaviu R.</b><small>CEO &amp; Co-Founder</small></td><td><b>Runware</b><a href="https://runware.ai/" target="_blank" rel="noopener">runware.ai</a></td><td><span class="wk-yr">2023</span></td><td class="wk-ct"><span class="wk-mail">f•••@runware.ai</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/flaviur/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Flaviu R."><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:15"><td class="wk-n">16</td><td class="wk-name"><b>Hayden Colbert</b><small>CEO &amp; Co-Founder</small></td><td><b>Loancrate</b><a href="https://loancrate.com/" target="_blank" rel="noopener">loancrate.com</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">h•••@loancrate.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/haydencolbert/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Hayden Colbert"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2023" style="--r:16"><td class="wk-n">17</td><td class="wk-name"><b>Tony Yang</b><small>CEO &amp; Co-Founder</small></td><td><b>Synthetivfi</b><a href="https://syntheticfi.com/" target="_blank" rel="noopener">syntheticfi.com</a></td><td><span class="wk-yr">2023</span></td><td class="wk-ct"><span class="wk-mail">t•••@syntheticfi.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/yucheng-tony-yang/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Tony Yang"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                <tr data-t="2021" style="--r:17"><td class="wk-n">18</td><td class="wk-name"><b>Ian Kalin</b><small>CEO &amp; Co-Founder</small></td><td><b>TurbineOne</b><a href="https://turbineone.com/" target="_blank" rel="noopener">turbineone.com</a></td><td><span class="wk-yr">2021</span></td><td class="wk-ct"><span class="wk-mail">i•••@turbineone.com</span><span class="wk-oks"><span class="wk-ok"><i class="fa-solid fa-check"></i>Company no.</span><span class="wk-ok"><i class="fa-solid fa-check"></i>Direct no.</span></span></td><td><a class="wk-li" href="https://www.linkedin.com/in/iankalin/" target="_blank" rel="noopener" aria-label="LinkedIn profile of Ian Kalin"><i class="fa-brands fa-linkedin-in"></i></a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> Emails are masked and phone numbers hidden here for privacy. The full sheet has them all.</p>
+          </div>
           </div>
         </div>
 
@@ -1422,6 +1497,6 @@
   <script src="summit.js?v=3"></script>
   <script src="xpbook.js?v=7"></script>
   <script src="fold.js?v=3"></script>
-  <script src="works.js?v=6"></script>
+  <script src="works.js?v=7"></script>
 </body>
 </html>
