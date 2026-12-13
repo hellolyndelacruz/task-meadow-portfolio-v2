@@ -6,11 +6,8 @@
 .tg { position: relative; margin: 0 auto 10px; text-align: center; animation: tgIn .9s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes tgIn { from { opacity: 0; transform: scale(.86); } }
 /* the stage bleeds to the page edges so the ribbon can travel through it */
-.tg-stage { position: relative; height: 640px; width: 100vw; margin-left: calc(50% - 50vw); cursor: grab; }
+.tg-stage { position: relative; height: 440px; width: 100vw; margin-left: calc(50% - 50vw); cursor: grab; }
 .tg-stage.on-tool { cursor: pointer; }
-.tg-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(120, 190, 255, .45) 0 34%, rgba(120, 190, 255, .12) 48%, transparent 66%); }
-[data-theme="dark"] .tg-stage::before { background: radial-gradient(circle, rgba(255, 214, 130, .3) 0 34%, rgba(255, 214, 130, .08) 48%, transparent 66%); }
 .tg-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tg.nogl .tg-stage { display: none; }
 
@@ -27,7 +24,12 @@
 .tg.leaving .tg-stage { opacity: 0; filter: blur(14px) brightness(1.6); transition: opacity .45s ease .28s, filter .45s ease .28s; }
 .tg.leaving .tg-open, .tg.leaving .tg-hint { opacity: 0; transform: translateY(24px); }
 .tg.leaving { pointer-events: none; }
-#tools.tg-on .tg { display: none; }
+#tools.tg-done .tg { display: none; }
+#tools .wrap { position: relative; }
+/* while the reel feeds into the tablet the canvas floats over it */
+.tg.feeding { position: absolute; left: 0; right: 0; z-index: 6; margin: 0; pointer-events: none; animation: none; }
+.tg.feeding .tg-open, .tg.feeding .tg-hint { display: none; }
+.ks-grid.feed-wait .ks-tile { opacity: 0; }
 #tools:not(.tg-on) #kioskStage, #tools:not(.tg-on) .tg-backrow { display: none; }
 .tg-backrow { text-align: center; margin-top: 4px; }
 .ks-tile.tg-pick::before { content: ""; position: absolute; inset: -4px; border-radius: 16px; pointer-events: none; border: 2px solid var(--ring, var(--c)); animation: tgPick 1.4s ease-out 3; }
@@ -36,7 +38,6 @@
 
 @media (max-width: 760px) {
   .tg-stage { height: 440px; }
-  .tg-stage::before { width: 320px; height: 320px; margin: -160px 0 0 -160px; }
 }
 
 /* =====================================================================
