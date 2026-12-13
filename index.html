@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="enhance.css?v=5">
   <link rel="stylesheet" href="scene.css?v=4">
   <link rel="stylesheet" href="trail.css?v=4">
-  <link rel="stylesheet" href="polish.css?v=5">
+  <link rel="stylesheet" href="polish.css?v=6">
   <link rel="stylesheet" href="bold.css?v=5">
   <link rel="stylesheet" href="summit.css?v=2">
   <link rel="stylesheet" href="intro.css?v=2">
@@ -956,48 +956,40 @@
           <p class="lead on-gingham">Words from the managers and team leaders I’ve worked with.</p>
         </header>
 
-        <div class="pv-bar reveal" id="pvBar">
-          <div class="pv-toggle" role="group" aria-label="How to view the letters">
-            <button type="button" class="on" data-v="deck" aria-pressed="true"><i class="fa-solid fa-layer-group"></i> Shuffle deck</button>
-            <button type="button" data-v="spread" aria-pressed="false"><i class="fa-solid fa-table-columns"></i> View all</button>
-          </div>
-        </div>
-        <div class="passes deck" id="passes">
-          <article class="pass reveal" style="--i:0">
-            <div class="pass-top"><span><i class="fa-solid fa-envelope-open-text"></i> Reference</span><span class="cls">UASS</span></div>
-            <div class="pass-body">
-              <h3 class="rec-quote">An invaluable asset to team operations</h3>
-              <p class="rec-text">Lyn has been an essential Subject Matter Expert and Team POC on our account. Her ability to audit complex cases, lead insightful huddles, and guide teammates through process updates consistently raised our team’s performance and accuracy standards.</p>
+        <div class="rcms">
+          <article class="rcm reveal" style="--i:0;--bg:url('assets/swiss/lauter.jpg')">
+            <span class="rcm-pill"><i class="fa-solid fa-star"></i> Recommendation</span>
+            <div class="rcm-glass">
+              <span class="rcm-av" data-i="B"><img src="assets/rec/bill-badilla.jpg" alt="Bill Badilla" loading="lazy" onerror="this.remove()"></span>
+              <h3>Bill Badilla</h3>
+              <p class="rcm-role">Operations Manager, UASS</p>
+              <span class="rcm-q" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+              <p class="rcm-text">Lyn has been an essential Subject Matter Expert and Team POC on our account. Her ability to audit complex cases, lead insightful huddles, and guide teammates through process updates consistently raised our team’s performance and accuracy standards.</p>
             </div>
-            <div class="pass-stub"><span class="rec-who"><span class="rec-av" style="--c:#2f6fae">B</span><span><b>Bill Badilla</b><small>Universal Access and Systems Solutions · Operations Manager</small></span></span><span class="barcode" aria-hidden="true"></span></div>
           </article>
 
-          <article class="pass featured reveal" style="--i:1">
-            <span class="ribbon">Team favorite</span>
-            <div class="pass-top"><span><i class="fa-solid fa-envelope-open-text"></i> Reference</span><span class="cls">EMAPTA</span></div>
-            <div class="pass-body">
-              <h3 class="rec-quote">Exceptional dedication to customer satisfaction</h3>
-              <p class="rec-text">Lyn approaches every customer interaction with clarity, empathy, and efficiency. Whether handling high-volume chats or real-time delivery escalations, she delivers top-tier support that elevates the overall customer experience.</p>
+          <article class="rcm reveal" style="--i:1;--bg:url('assets/swiss/oeschinen.jpg')">
+            <span class="rcm-pill"><i class="fa-solid fa-star"></i> Recommendation</span>
+            <div class="rcm-glass">
+              <span class="rcm-av" data-i="J"><img src="assets/rec/jolina-chavenia.jpg" alt="Jolina Chavenia" loading="lazy" onerror="this.remove()"></span>
+              <h3>Jolina Chavenia</h3>
+              <p class="rcm-role">Team Leader, EMAPTA</p>
+              <span class="rcm-q" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+              <p class="rcm-text">Lyn approaches every customer interaction with clarity, empathy, and efficiency. Whether handling high-volume chats or real-time delivery escalations, she delivers top-tier support that elevates the overall customer experience.</p>
             </div>
-            <div class="pass-stub"><span class="rec-who"><span class="rec-av" style="--c:#d52b1e">J</span><span><b>Jolina Chavenia</b><small>EMAPTA · Team Leader</small></span></span><span class="barcode" aria-hidden="true"></span></div>
           </article>
 
-          <article class="pass reveal" style="--i:2">
-            <div class="pass-top"><span><i class="fa-solid fa-envelope-open-text"></i> Reference</span><span class="cls">TaskUs</span></div>
-            <div class="pass-body">
-              <h3 class="rec-quote">Reliable, detail-oriented, and highly adaptable</h3>
-              <p class="rec-text">Lyn consistently exceeds quality targets through her strong attention to detail and proactive communication. She handles fast-paced environments with ease and is someone you can always rely on to keep operations running smoothly.</p>
+          <article class="rcm reveal" style="--i:2;--bg:url('assets/swiss/matterhorn.jpg')">
+            <span class="rcm-pill"><i class="fa-solid fa-star"></i> Recommendation</span>
+            <div class="rcm-glass">
+              <span class="rcm-av" data-i="R"><img src="assets/rec/rommel-cenzon.jpg" alt="Rommel Cenzon" loading="lazy" onerror="this.remove()"></span>
+              <h3>Rommel Cenzon</h3>
+              <p class="rcm-role">Team Leader, TaskUs</p>
+              <span class="rcm-q" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+              <p class="rcm-text">Lyn consistently exceeds quality targets through her strong attention to detail and proactive communication. She handles fast-paced environments with ease and is someone you can always rely on to keep operations running smoothly.</p>
             </div>
-            <div class="pass-stub"><span class="rec-who"><span class="rec-av" style="--c:#3d7a52">R</span><span><b>Rommel Cenzon</b><small>TaskUs · Team Leader</small></span></span><span class="barcode" aria-hidden="true"></span></div>
           </article>
         </div>
-        <div class="pv-nav" id="pvNav">
-          <button type="button" class="pv-btn" data-go="-1" aria-label="Previous letter"><i class="fa-solid fa-chevron-left"></i></button>
-          <span class="pv-dots"><i class="on"></i><i></i><i></i></span>
-          <button type="button" class="pv-shuffle" data-go="shuffle"><i class="fa-solid fa-shuffle"></i> Shuffle</button>
-          <button type="button" class="pv-btn" data-go="1" aria-label="Next letter"><i class="fa-solid fa-chevron-right"></i></button>
-        </div>
-        <p class="fine reveal">Swipe, tap the top letter, or use the arrows to read the next one.</p>
       </div>
     </section>
 

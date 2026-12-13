@@ -234,3 +234,20 @@
 .lgr-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px; font: 700 12px var(--f-mono); letter-spacing: .04em; white-space: nowrap; color: #1d2733; background: var(--gold); }
 .lgr-note { margin: 22px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 860px) { .lgr-grid { grid-template-columns: 1fr; gap: 26px; } .lgr-card.is-fav { transform: none; } .lgr { padding: 28px 18px 20px; } }
+
+/* Recommendation cards (photo + frosted glass) */
+.rcms { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: 60px; margin-top: 10px; }
+.rcm { position: relative; min-height: 395px; padding: 12px; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: #6b8a72 var(--bg) center / cover no-repeat; box-shadow: 0 18px 36px -22px rgba(0,0,0,.45); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.rcm:hover { transform: translateY(-6px); box-shadow: 0 26px 44px -22px rgba(0,0,0,.5); }
+.rcm-pill { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 700 9.5px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(40,48,56,.45); border: 1px solid rgba(255,255,255,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rcm-pill i { font-size: 8px; }
+.rcm-glass { position: relative; margin-top: 82px; padding: 42px 20px 26px; border-radius: 16px; text-align: center; background: rgba(250,248,242,.84); border: 1px solid rgba(255,255,255,.7); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); flex: 1; }
+.rcm-av { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.25); background: var(--green-d); display: grid; place-items: center; }
+.rcm-av::before { content: attr(data-i); font: 800 26px var(--f-display); color: #fff; grid-area: 1 / 1; }
+.rcm-av img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; position: relative; }
+.rcm h3 { margin: 0; font-size: 18px; color: #1d2733; }
+.rcm-role { margin: 4px 0 8px; font: 600 10.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--green-d); }
+.rcm-q { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+.rcm-q::before, .rcm-q::after { content: ""; width: 34px; height: 1.5px; background: var(--gold); }
+.rcm-text { margin: 0; font: italic 500 14px/1.6 var(--f-display); color: #333d47; }
+@media (max-width: 1000px) { .rcms { grid-template-columns: minmax(0, 340px); gap: 28px; } }
