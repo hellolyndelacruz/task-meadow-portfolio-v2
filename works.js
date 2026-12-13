@@ -15,18 +15,18 @@ document.querySelectorAll(".wk-filter").forEach(function (box) {
     if (count) count.textContent = n;
   });
 });
-// switch between the two lead lists, like the sheet tabs in Google Sheets
-(function () {
-  var sets = Array.prototype.slice.call(document.querySelectorAll("#wkLead .wk-set")); if (sets.length < 2) return;
-  document.querySelectorAll("#wkLead .wk-sheets button").forEach(function (b) {
+// switch between the sheets inside a sample (lead lists, social media samples), like sheet tabs in Google Sheets
+document.querySelectorAll(".wk").forEach(function (panel) {
+  var sets = Array.prototype.slice.call(panel.querySelectorAll(".wk-set")); if (sets.length < 2) return;
+  panel.querySelectorAll(".wk-sheets button").forEach(function (b) {
     b.addEventListener("click", function () {
       sets.forEach(function (s) {
         var on = s.dataset.set === b.dataset.set; s.hidden = !on;
-        if (on) s.querySelectorAll(".wk-table tbody tr").forEach(function (r) { r.classList.remove("wk-in"); void r.offsetWidth; r.classList.add("wk-in"); });
+        if (on) s.querySelectorAll(".wk-table tbody tr, .sc-post, .cp-post").forEach(function (r) { r.style.animation = "none"; void r.offsetWidth; r.style.animation = ""; r.classList.remove("wk-in"); void r.offsetWidth; r.classList.add("wk-in"); });
       });
     });
   });
-})();
+});
 // copy the Boolean search string
 (function () {
   var b = document.querySelector(".wk-copy"); if (!b) return;

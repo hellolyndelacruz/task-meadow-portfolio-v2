@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="ticket.css?v=2">
   <link rel="stylesheet" href="brand.css?v=4">
   <link rel="stylesheet" href="perf.css?v=9">
-  <link rel="stylesheet" href="works.css?v=9">
+  <link rel="stylesheet" href="works.css?v=11">
   <link rel="stylesheet" href="typer.css?v=1">
   <link rel="stylesheet" href="meet.css?v=3">
 </head>
@@ -1022,6 +1022,7 @@
         </div>
 
         <div class="wk wk-social reveal" id="wkSocial" role="tabpanel" aria-labelledby="wkTab2" hidden>
+          <div class="wk-set" data-set="buf">
           <aside class="wk-brief">
             <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
             <h3>Plan and schedule weeks of content across three channels in Buffer.</h3>
@@ -1046,6 +1047,10 @@
           </aside>
 
           <div class="wk-sheet">
+            <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
+              <button type="button" data-set="buf" aria-pressed="true"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
+              <button type="button" data-set="plan" aria-pressed="false"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
+            </div>
             <div class="wk-bar">
               <span class="wk-gs sc-gs" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
               <span class="wk-title"><b>Publishing calendar · Nov 29 – Dec 19, 2026</b><small>Buffer · Month view · Manila time</small></span>
@@ -1078,6 +1083,125 @@
               </div>
             </div>
             <p class="wk-foot"><i class="fa-brands fa-buffer"></i> Scheduled in Buffer for my own pages: Task Meadow by Lyn on Facebook and Instagram, and my LinkedIn.</p>
+          </div>
+          </div>
+          <div class="wk-set" data-set="plan" hidden>
+          <aside class="wk-brief">
+            <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
+            <h3>Plan two weeks of on-brand posts for four channels, then track each one from idea to published.</h3>
+            <ul class="wk-stats">
+              <li><b>2</b><small>Weeks planned</small></li>
+              <li><b>4</b><small>Channels</small></li>
+              <li><b>3</b><small>Post formats</small></li>
+            </ul>
+            <p class="wk-sub">Channels</p>
+            <ul class="wk-ch">
+              <li class="sc-li"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</li>
+              <li class="sc-fb"><i class="fa-brands fa-facebook-f"></i> Facebook</li>
+              <li class="sc-ig"><i class="fa-brands fa-instagram"></i> Instagram</li>
+              <li class="sc-tt"><i class="fa-brands fa-tiktok"></i> TikTok</li>
+            </ul>
+            <p class="wk-sub">How I worked</p>
+            <ol class="wk-steps">
+              <li><i class="fa-regular fa-calendar"></i><span><b>Plan</b>Set the channel, day, date and time for every post across two weeks</span></li>
+              <li><i class="fa-solid fa-pen-nib"></i><span><b>Write</b>Captions that end with a question or a clear call to action, plus hashtags</span></li>
+              <li><i class="fa-solid fa-photo-film"></i><span><b>Create</b>Matched each post with a single image, a carousel or a short video</span></li>
+              <li><i class="fa-solid fa-list-check"></i><span><b>Track</b>Status, approval and the link to the live post, all in one sheet</span></li>
+            </ol>
+          </aside>
+
+          <div class="wk-sheet">
+            <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
+              <button type="button" data-set="buf" aria-pressed="false"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
+              <button type="button" data-set="plan" aria-pressed="true"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
+            </div>
+            <div class="wk-bar">
+              <span class="wk-gs" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
+              <span class="wk-title"><b>2-Week Content Plan · Task Meadow by Lyn</b><small>Google Sheets · Weeks 1–2 preview</small></span>
+              <button type="button" class="wk-orig" data-src="assets/works/content-plan.png" data-cap="My original Google Sheet: 2-Week Content Plan, Task Meadow by Lyn"><i class="fa-regular fa-image"></i><span>View original</span></button>
+            </div>
+            <div class="wk-scroll cp-scroll">
+              <p class="cp-week">Week 1</p>
+              <ol class="cp-list">
+                <li class="cp-post" style="--r:0">
+                  <img class="cp-thumb" src="assets/works/plan-1.jpg" alt="Tasks handled. Dreams in progress. quote card" width="93" height="113" loading="lazy">
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Sat</b> Nov 21 · 2:00 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span><span class="cp-ch cp-ig"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span></div>
+                    <p class="cp-cap">This is my promise to every client. 👜<br>You focus on the big dreams. I’ll handle the tasks that keep them moving.<br>Quick question: if you could hand off ONE task today, what would it be? 👉</p>
+                    <p class="cp-tags">#TasksHandled #VALife #SmallBusiness #VirtualAssistant</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Product update</span><span class="cp-vis">Single image</span><span class="cp-st cp-pub"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Published</span><span class="cp-st cp-ok"><i class="fa-solid fa-stamp" aria-hidden="true"></i>Approved</span></div>
+                </li>
+                <li class="cp-post" style="--r:1">
+                  <img class="cp-thumb" src="assets/works/plan-2.jpg" alt="Meet your Virtual Assistant carousel cover" width="93" height="113" loading="lazy">
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Wed</b> Nov 25 · 23:15 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span><span class="cp-ch cp-ig"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span></div>
+                    <p class="cp-cap">Grüezi! 👋 I’m Lyn, the Virtual Assistant behind Task Meadow. 8+ years in support and operations taught me one thing: when the small tasks are handled, big dreams get room to grow. 🌿<br>I help business owners with inbox, calendar, records and client follow-ups, so you can focus on the work you love to do.<br>Tasks handled. Dreams in progress. ✨ Swipe to meet me!</p>
+                    <p class="cp-tags">#virtualassistant #taskmeadow #VAforhire #remotework #smallbusinesssupport #filipinoVA</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Product update</span><span class="cp-vis">Carousel</span><span class="cp-st cp-pub"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Published</span><span class="cp-st cp-ok"><i class="fa-solid fa-stamp" aria-hidden="true"></i>Approved</span></div>
+                </li>
+                <li class="cp-post" style="--r:2">
+                  <img class="cp-thumb" src="assets/works/plan-3.jpg" alt="5 signs it’s time to hire a VA checklist" width="93" height="113" loading="lazy">
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Thu</b> Nov 26 · 9:00 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span></div>
+                    <p class="cp-cap">5 signs it’s time to hire a Virtual Assistant:<br>1. Your inbox controls your day.<br>2. Client follow-ups slip through the cracks.<br>3. Your calendar is a puzzle you solve every morning.<br>4. Records and data entry eat your evenings.<br>5. You haven’t worked ON your business in weeks.<br>If 2 or more sound familiar, let’s talk. I offer a free 30-minute intro call.</p>
+                    <p class="cp-tags">#virtualassistant #productivity #businessowner #delegation #adminsupport</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Educational</span><span class="cp-vis">Single image</span><span class="cp-st cp-pub"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Published</span><span class="cp-st cp-ok"><i class="fa-solid fa-stamp" aria-hidden="true"></i>Approved</span></div>
+                </li>
+                <li class="cp-post" style="--r:3">
+                  <img class="cp-thumb" src="assets/works/plan-4.jpg" alt="Who’s sending your appointment reminders? carousel cover" width="93" height="113" loading="lazy">
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Thu</b> Nov 26 · 10:00 GMT</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span></div>
+                    <p class="cp-cap">Clinic owners, quick question: who’s handling your appointment reminders right now?<br>If the answer is “me, at 10pm,” that’s exactly the kind of work I help with.<br>I recently finished my Medical VA training and I’m HIPAA-trained, so I can take care of scheduling, patient messages and EMR updates while you focus on your patients.<br>Happy to answer any questions in the comments or DMs.</p>
+                    <p class="cp-tags">#medicalVA #healthcareadmin #virtualassistant</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Educational</span><span class="cp-vis">Carousel</span><span class="cp-st cp-pub"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Published</span><span class="cp-st cp-ok"><i class="fa-solid fa-stamp" aria-hidden="true"></i>Approved</span></div>
+                </li>
+                <li class="cp-post" style="--r:4">
+                  <img class="cp-thumb" src="assets/works/plan-5.jpg" alt="Gmail labels video cover" width="93" height="113" loading="lazy">
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Fri</b> Nov 27 · 12:00 GMT</span><span class="cp-ch cp-tt"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</span></div>
+                    <p class="cp-cap">Inbox stressing you out? Try this 3-label system in Gmail 📥<br>🔴 Action: reply today<br>🟡 Waiting: follow up later<br>🟢 Reference: keep for records<br>Save this for your next inbox clean-up!</p>
+                    <p class="cp-tags">#inboxzero #gmailtips #productivitytips #virtualassistant #organization</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Educational</span><span class="cp-vis">Video</span><span class="cp-st cp-pub"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Published</span><span class="cp-st cp-ok"><i class="fa-solid fa-stamp" aria-hidden="true"></i>Approved</span></div>
+                </li>
+              </ol>
+              <p class="cp-week">Week 2</p>
+              <ol class="cp-list">
+                <li class="cp-post" style="--r:5">
+                  <span class="cp-thumb cp-ph" aria-hidden="true"><i class="fa-regular fa-image"></i><small>Single image</small></span>
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Mon</b> Nov 30 · 16:00 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span><span class="cp-ch cp-ig"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span></div>
+                    <p class="cp-cap">8+ years in customer support taught me what I love most: helping people feel taken care of.<br>Replying to the message nobody picked up. Fixing the schedule before it became a problem. Following up so someone didn’t have to.<br>That’s why I started Task Meadow. I’m just getting started as a VA, but the heart is the same, now for small business owners.<br>Admin piling up? My inbox is open.<br>📷 Photo: Hermann Hammer / Wikimedia Commons, CC BY-SA 4.0, cropped.</p>
+                    <p class="cp-tags">#TaskMeadow #VirtualAssistant #CustomerSupport #AdminSupport #SmallBusiness</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Personal story</span><span class="cp-vis">Single image</span><span class="cp-st cp-sch"><i class="fa-regular fa-clock" aria-hidden="true"></i>Scheduled</span></div>
+                </li>
+                <li class="cp-post" style="--r:6">
+                  <span class="cp-thumb cp-ph" aria-hidden="true"><i class="fa-regular fa-image"></i><small>Single image</small></span>
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Mon</b> Nov 30 · 20:30 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span><span class="cp-ch cp-ig"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span></div>
+                    <p class="cp-cap">Dear November,<br>Thank you for being the month I stopped waiting to feel “ready” and just started.<br>Thank you for the late nights learning new tools, setting up systems, and building Task Meadow one small step at a time. Nobody saw most of it, but I did. And I’m proud of it.<br>Thank you for the small wins I almost didn’t notice: the first finished portfolio piece, the first post I was nervous to share, the skills that felt hard in week one and easy by week four.<br>And thank you for the tired days too. They taught me that rest isn’t quitting. It’s how we keep going. Just like these vineyards in Lavaux after the harvest. 🍇</p>
+                    <p class="cp-tags">#TaskMeadow #EndOfMonth #SmallWins #Gratitude #VirtualAssistant #SwissDream</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Motivational quote</span><span class="cp-vis">Single image</span><span class="cp-st cp-sch"><i class="fa-regular fa-clock" aria-hidden="true"></i>Scheduled</span></div>
+                </li>
+                <li class="cp-post" style="--r:7">
+                  <span class="cp-thumb cp-ph" aria-hidden="true"><i class="fa-regular fa-images"></i><small>Carousel</small></span>
+                  <div class="cp-main">
+                    <div class="cp-meta"><span class="cp-when"><b>Tue</b> Dec 1 · 10:00 GMT</span><span class="cp-ch cp-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</span><span class="cp-ch cp-fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</span><span class="cp-ch cp-ig"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span><span class="cp-ch cp-tt"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</span></div>
+                    <p class="cp-cap">Hello, December.<br>I’ve always wanted to see Switzerland. It’s one of those dreams I keep in a little corner of my heart, and on long workdays, it’s what keeps me going. So this month I’m sending myself “postcards” from the places I hope to visit someday.<br>First stop: Lucerne. ⛰️<br>The Chapel Bridge has stood over the river since the 1300s. In 1993, a fire burned most of it down… and they rebuilt it, plank by plank. It’s still standing today.<br>That reminds me that strong things are built slowly. Businesses, careers, dreams. Ours too. 🤍<br>What’s one dream you’re slowly building right now? I’d love to hear it. 👇</p>
+                    <p class="cp-tags">#postcardsfrommyswissdream #lucerne #switzerland #filipinoVA #taskmeadow</p>
+                  </div>
+                  <div class="cp-side"><span class="cp-type">Educational</span><span class="cp-vis">Carousel</span><span class="cp-st cp-sch"><i class="fa-regular fa-clock" aria-hidden="true"></i>Scheduled</span></div>
+                </li>
+              </ol>
+            </div>
+            <p class="wk-foot"><i class="fa-solid fa-circle-info"></i> A preview of weeks 1 and 2: published posts first, then what’s scheduled next.</p>
+          </div>
           </div>
         </div>
         <div class="wk wk-content reveal" id="wkContent" role="tabpanel" aria-labelledby="wkTab3" hidden>
@@ -1522,6 +1646,6 @@
   <script src="summit.js?v=3"></script>
   <script src="xpbook.js?v=7"></script>
   <script src="fold.js?v=3"></script>
-  <script src="works.js?v=7"></script>
+  <script src="works.js?v=8"></script>
 </body>
 </html>
