@@ -12,7 +12,7 @@
   var k = 0, html = "";
   RINGS.forEach(function (R) {
     var w = Math.floor(2 * Math.PI * R.r / R.n) + 1;
-    html += '<div class="tg-ring' + (R.rev ? " rev" : "") + '" style="transform:translateY(' + R.y + 'px)"><div class="tg-spin" style="--dur:' + R.dur + 's">';
+    html += '<div class="tg-ring' + (R.rev ? " rev" : "") + '" style="translate:0 ' + R.y + 'px;--wd:' + (7 + Math.abs(R.y) / 30) + 's"><div class="tg-spin" style="--dur:' + R.dur + 's">';
     for (var i = 0; i < R.n && k < tiles.length; i++, k++) {
       var t = tiles[k], ico = t.querySelector(".kt-ico"), name = t.querySelector(".kt-txt b").textContent;
       var pocket = (document.querySelector('.ks-cat[data-f="' + t.dataset.cat + '"] b') || {}).textContent || "";

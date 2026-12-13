@@ -88,7 +88,6 @@
   .ss-sub { font-size: 15px; }
   .ss-pills button { padding: 8px 11px; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .ss-ph.on { animation: none; } .ss-photos { transform: none; } }
 
 /* ---------- page-wide season change: a painted brush reveal from where you clicked ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -72,4 +72,10 @@
   #tools.tg-on .tg-stage { height: 340px; }
   .tg-fit { transform: scale(.52); }
 }
-@media (prefers-reduced-motion: reduce) { .tg-spin, .tg.live .tg-globe { animation: none !important; } }
+
+/* living motion: each ribbon wobbles on its own axis like a band of film in the air, the whole globe floats */
+.tg.live .tg-ring { animation: tgWob var(--wd, 8s) ease-in-out infinite; }
+.tg.live .tg-ring.rev { animation-direction: alternate-reverse; }
+@keyframes tgWob { 0%, 100% { rotate: 1 0 .4 -4deg; } 50% { rotate: 1 0 .4 4deg; } }
+.tg.live .tg-fit { animation: tgFloat 9s ease-in-out infinite; }
+@keyframes tgFloat { 0%, 100% { translate: 0 -8px; } 50% { translate: 0 8px; } }

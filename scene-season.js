@@ -17,7 +17,7 @@
     dark: { word: "starlight", place: "Lucerne at night", img: "assets/swiss/season-night.jpg" }
   };
   function cur() { var t = root.getAttribute("data-theme"); return INFO[t] ? t : "spring"; }
-  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = false; // animations always play (site owner)
 
   // ---------- photo layers ----------
   var photos = document.createElement("div");

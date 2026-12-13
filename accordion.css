@@ -67,7 +67,7 @@
   .iac-body { min-width: 0; padding: 20px 18px 18px; }
   .iac-big { font-size: 84px; top: -100px; right: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .iac-p, .iac-bg, .iac-body, .iac-strip, .iac-tags li { transition-duration: .01s !important; } }
+
 
 /* ---------- site-wide cursor spotlight ---------- */
 /* two layers: a warm glow that tints what is under it, and a light that lifts it */
@@ -89,4 +89,4 @@
 .cur-ring.hot { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: color-mix(in srgb, var(--gold) 26%, transparent); border-color: var(--red); }
 .cur-dot { position: fixed; left: 0; top: 0; z-index: 89; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; pointer-events: none; background: var(--red); opacity: 0; transition: opacity .3s; }
 .cur-dot.on { opacity: 1; }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cur-spot, .cur-ring, .cur-dot { display: none; } }
+@media (hover: none), (pointer: coarse) { .cur-spot, .cur-ring, .cur-dot { display: none; } }

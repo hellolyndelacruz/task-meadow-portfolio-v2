@@ -22,7 +22,7 @@
   });
 
   // ---------- cursor spotlight + trailing ring ----------
-  if (!fine || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  if (!fine) return; // motion always on (site owner)
   var spot = document.createElement("div"), ring = document.createElement("div"), dot = document.createElement("div");
   spot.className = "cur-spot"; ring.className = "cur-ring"; dot.className = "cur-dot"; dot.setAttribute("aria-hidden", "true");
   spot.setAttribute("aria-hidden", "true"); ring.setAttribute("aria-hidden", "true");

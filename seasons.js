@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var root = document.documentElement, KEY = "swiss-fx";
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; // animations always play (site owner)
   function enabled() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v ? v === "on" : !reduce; }
 
   var cv = document.createElement("canvas"); cv.id = "seasonFx"; cv.setAttribute("aria-hidden", "true");

@@ -273,7 +273,7 @@
     function set(t) {
       if (t === root.getAttribute("data-theme")) return;
       function apply() { root.setAttribute("data-theme", t); try { localStorage.setItem("swiss-theme", t); } catch (e) {} sync(); }
-      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var calm = false; // animations always play (site owner)
       if (!document.startViewTransition || calm) { apply(); return; }
       if (!px && !py) { var b = btn.getBoundingClientRect(); px = b.left + b.width / 2; py = b.top + b.height / 2; }
       var x = px, y = py, rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
