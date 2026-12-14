@@ -1,0 +1,40 @@
+/* ---------- Certificates: round 3D carousel ----------
+   the cards stand in a circle on a glowing turntable, seen from a little above so the whole ring reads as round.
+   It drifts slowly on its own, eases to a stop with the nearest card in front on hover, and glides to any card
+   picked with the buttons or dots. Every frame only changes transform and opacity, so it stays on the GPU. */
+#certificates .certs.cg-ring { perspective: 1600px; perspective-origin: 50% -14%; transform-style: preserve-3d; padding-bottom: 34px !important; touch-action: pan-y; }
+#certificates .certs.cg-ring > .cert.cert {
+  transition: box-shadow .5s, border-color .5s !important; animation: none !important; filter: none !important; pointer-events: auto; z-index: auto !important;
+  backface-visibility: visible !important; -webkit-backface-visibility: visible !important; will-change: transform, opacity; width: min(360px, 66vw) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: linear-gradient(160deg, rgba(40,58,78,.92), rgba(22,34,48,.94)) !important; }
+#certificates .certs.cg-ring > .cert.p0 { background: linear-gradient(160deg, rgba(58,80,104,.95), rgba(26,40,56,.96)) !important;
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.35), 0 0 46px -6px rgba(150,200,255,.35) !important; }
+#certificates .certs.cg-ring > .cert::after { display: none !important; }
+#certificates .certs.cg-ring > .cert:not(.p0) * { pointer-events: none; }
+#certificates .certs.cg-ring > .cert.p0 { cursor: grab; }
+#certificates .certs.cg-ring.spinning > .cert { cursor: grabbing; }
+/* the fan's own motion is off here: the ring does the moving */
+#certificates .certs.cg-ring > .cert .cert-img, #certificates .certs.cg-ring > .cert .cert-img::before,
+#certificates .certs.cg-ring > .cert .cert-body > * { animation: none !important; }
+#certificates .certs.cg-ring > .cert .cert-img { transform: none !important; }
+#certificates .certs.cg-ring > .cert:not(.p0) .cert-seal { opacity: 0 !important; }
+#certificates .certs.cg-ring .cert-spark { display: none; }
+#certificates .certs.cg-ring .cg-swipe { z-index: 50; }
+
+/* the turntable: a round glowing floor with a rim of ticks, turning with the ring */
+.cg-floor { position: absolute; left: 50%; top: 0; width: var(--fd, 1100px); height: var(--fd, 1100px); margin-left: calc(var(--fd, 1100px) / -2); margin-top: calc(var(--fd, 1100px) / -2);
+  border-radius: 50%; pointer-events: none; will-change: transform; backface-visibility: hidden;
+  background:
+    radial-gradient(circle, rgba(170,215,255,.26) 0, rgba(140,190,255,.12) 34%, rgba(120,170,240,.05) 58%, transparent 70%),
+    radial-gradient(circle, transparent 0 calc(50% - 7px), rgba(255,255,255,.55) calc(50% - 6px), rgba(255,255,255,.55) calc(50% - 5px), transparent calc(50% - 4px)),
+    radial-gradient(circle, transparent 0 calc(42% - 1px), rgba(255,255,255,.22) 42%, transparent calc(42% + 1px)); }
+.cg-floor::before { content: ""; position: absolute; inset: 2%; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,255,255,.5) 0 .35deg, transparent .35deg 5deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 16px), #000 calc(50% - 15px) calc(50% - 4px), transparent calc(50% - 3px));
+  mask: radial-gradient(circle, transparent 0 calc(50% - 16px), #000 calc(50% - 15px) calc(50% - 4px), transparent calc(50% - 3px)); }
+.cg-floor::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,255,255,.9) 0 1deg, transparent 1deg 60deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 22px), #000 calc(50% - 21px) calc(50% - 2px), transparent calc(50% - 1px));
+  mask: radial-gradient(circle, transparent 0 calc(50% - 22px), #000 calc(50% - 21px) calc(50% - 2px), transparent calc(50% - 1px)); }
+@media (max-width: 760px) { #certificates .certs.cg-ring { padding-bottom: 24px !important; perspective: 1100px; } }

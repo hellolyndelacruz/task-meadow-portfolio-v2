@@ -1,0 +1,67 @@
+/* ---------- Contact: airport-terminal world clock wall ----------
+   a graphite sign beam hung from two steel rods, an airport-yellow header, a row of steel wall clocks with amber
+   departure-board times under them, and a note that turns the visitor's 9-to-5 into Manila time. */
+.tzw { position: relative; max-width: 1080px; margin: 64px auto 34px; padding-top: 0; }
+/* hanging rods */
+.tzw::before, .tzw::after { content: ""; position: absolute; top: -64px; width: 8px; height: 66px; border-radius: 3px;
+  background: linear-gradient(90deg, #5d666f, #dfe4e9 40%, #9aa3ac 60%, #4b535b); box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.tzw::before { left: 14%; } .tzw::after { right: 14%; }
+.tzw-beam { position: relative; border-radius: 16px; overflow: hidden; color: #fff;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #353d46, #232a31 55%, #1b2127);
+  box-shadow: 0 34px 60px -30px rgba(0,0,0,.75), 0 12px 24px -16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.4); }
+/* mounting plates where the rods meet the beam */
+.tzw-beam::before, .tzw-beam::after { content: ""; position: absolute; top: 6px; width: 26px; height: 10px; margin-left: -9px; border-radius: 3px; z-index: 2;
+  background: radial-gradient(circle at 5px 5px, #c9d0d6 1.5px, transparent 2px), radial-gradient(circle at 21px 5px, #c9d0d6 1.5px, transparent 2px), linear-gradient(#4d565f, #2d343b); }
+.tzw-beam::before { left: calc(14% + 4px); } .tzw-beam::after { left: calc(86% - 4px); }
+
+.tzw-head { display: flex; align-items: center; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tzw-pict { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; background: #ffcc1f; color: #15191e; font-size: 22px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); }
+.tzw-head h3 { margin: 0; font: 800 clamp(18px, 2.2vw, 26px)/1.15 var(--f-display); color: #fff; letter-spacing: .005em; }
+.tzw-head h3 span { color: #ffcc1f; }
+.tzw-head small { display: block; margin-top: 3px; font: 700 11px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #9aa7b5; }
+.tzw-live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; font: 700 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: #7fe0a6; background: rgba(47,179,106,.12); border: 1px solid rgba(47,179,106,.35); white-space: nowrap; }
+.tzw-live i { width: 7px; height: 7px; border-radius: 50%; background: #2fb36a; animation: wcPing 1.6s ease-out infinite; }
+
+.tzw-clocks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 22px 20px 18px; }
+.tzw .wc { flex-direction: column !important; align-items: center; gap: 12px; text-align: center !important; width: auto; animation: none;
+  opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .7s cubic-bezier(.2,1.2,.4,1); transition-delay: calc(var(--k, 0) * .1s); }
+.tzw.on .wc { opacity: 1; transform: none; }
+.tzw .wc svg { width: clamp(84px, 10vw, 128px); filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+/* plates: little departure-board panels with amber times */
+.tzw .wc-plate { min-width: 0; width: 100%; max-width: 168px; align-items: center; padding: 8px 8px 9px !important; border-radius: 9px;
+  background: linear-gradient(180deg, #11161b, #0b0f13) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.6) !important; }
+.tzw .wc-plate b { font: 700 10.5px var(--f-mono); letter-spacing: .14em; color: #c9d3de; white-space: nowrap; }
+.tzw .wc-z { display: inline !important; color: #7c8a99; }
+.tzw .wc-dt { font: 700 17px/1.15 var(--f-mono); color: #ffb547; text-shadow: 0 0 8px rgba(255,170,60,.45); letter-spacing: .02em; }
+.tzw .wc-wd { display: inline !important; color: #c98a35; }
+.tzw .wc-plate em { display: inline-flex; font: 700 11px var(--f-body); color: #7fe0a6; }
+.tzw .wc-plate em i { width: 6px; height: 6px; }
+.tzw .wc-you .wc-plate { border-color: rgba(47,179,106,.6) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 0 3px rgba(47,179,106,.18) !important; }
+.tzw .wc-you .wc-plate b { color: #7fe0a6; }
+.tzw .wc-lyn .wc-plate b { color: #ffcc1f; }
+
+.tzw-note { display: flex; align-items: center; gap: 12px; margin: 0; padding: 13px 24px 15px; font: 600 15px/1.45 var(--f-body); color: #dbe3ec;
+  background: rgba(0,0,0,.22); border-top: 1px solid rgba(255,255,255,.07); }
+.tzw-note > i { flex: none; color: #ffcc1f; font-size: 16px; }
+.tzw-note b { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .tzw { margin-top: 54px; }
+  .tzw::before { left: 10%; } .tzw::after { right: 10%; } .tzw-beam::before { left: calc(10% + 4px); } .tzw-beam::after { left: calc(90% - 4px); }
+  .tzw-head { flex-wrap: wrap; padding: 16px 16px 12px; gap: 10px 12px; }
+  .tzw-pict { width: 38px; height: 38px; font-size: 18px; }
+  .tzw-live { margin-left: 0; }
+  .tzw-clocks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 8px; padding: 18px 12px 14px; }
+  .tzw .wc { grid-column: span 2; }
+  .tzw .wc:nth-child(4) { grid-column: 2 / span 2; }
+  .tzw .wc svg { width: 82px; }
+  .tzw .wc-plate { padding: 6px 4px 7px !important; }
+  .tzw .wc-plate b { font-size: 9px; letter-spacing: .06em; }
+  .tzw .wc-z { display: none !important; }
+  .tzw .wc-dt { font-size: 13px; }
+  .tzw .wc-wd { display: none !important; }
+  .tzw-note { padding: 12px 16px 14px; font-size: 14px; }
+}

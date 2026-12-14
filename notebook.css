@@ -1,0 +1,64 @@
+/* =====================================================================
+   Experience book as a spiral notebook: metal wire coils through punched
+   holes, paper grain, ruled lines with a margin, a perforated tear line,
+   a gutter shadow at the binding and a chipboard back cover under the
+   page stack. Sits on top of xpbook.css.
+   ===================================================================== */
+
+/* left: the notebook's front cover, folded back (linen-textured card) */
+.xb .tl-co-card { border-radius: 9px 3px 3px 9px; border-color: color-mix(in srgb, var(--line) 80%, #000 6%);
+  background-color: var(--card);
+  background-image:
+    linear-gradient(90deg, transparent 80%, rgba(0,0,0,.05) 93%, rgba(0,0,0,.13)),
+    linear-gradient(180deg, rgba(255,255,255,.35), transparent 30%, rgba(0,0,0,.03)),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.012%20.35%27%20numOctaves%3D%273%27%20seed%3D%274%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%200%200%200%200%20.27%200%200%200%200%20.22%200%200%200%20.07%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%200%200%200%200%20.3%200%200%200%200%20.25%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  background-size: auto, auto, 220px 220px, 160px 160px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6),
+    -2px 2px 0 -1px var(--card), -3px 3px 0 -1px var(--line), -5px 5px 0 -2px var(--card), -6px 6px 0 -2px var(--line),
+    -8px 8px 0 -3px #8f8577, -9px 9px 0 -3px #6f675b,
+    -18px 30px 44px -28px rgba(30,40,20,.55); }
+
+/* right: ruled page with grain, a thicker header rule, red margin, perforation, stacked pages + chipboard */
+.xb .tl-roles { border-radius: 3px 9px 9px 3px;
+  background-color: color-mix(in srgb, var(--paper, var(--card)) 94%, #f3e9d2);
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,.07) 2.2%, rgba(0,0,0,.02) 6%, transparent 11%, transparent 90%, rgba(0,0,0,.035)),
+    radial-gradient(circle 1.1px, rgba(60,55,45,.42) 95%, transparent),
+    linear-gradient(90deg, transparent 69px, color-mix(in srgb, #e05a5a 60%, transparent) 69px 70.5px, transparent 70.5px 73px, color-mix(in srgb, #e05a5a 38%, transparent) 73px 74px, transparent 74px),
+    linear-gradient(180deg, transparent 43px, color-mix(in srgb, #5b8ec9 45%, transparent) 43px 45px, transparent 45px),
+    repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, #5b8ec9 24%, transparent) 27px 28px),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%200%200%200%200%20.3%200%200%200%200%20.25%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  background-size: auto, 3px 7px, auto, auto, 100% 28px, 160px 160px;
+  background-position: 0 0, 26px 0, 0 0, 0 0, 0 73px, 0 0;
+  background-repeat: no-repeat, repeat-y, no-repeat, no-repeat, repeat, repeat;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7),
+    2px 2px 0 -1px #fbf8f1, 3px 3px 0 -1px rgba(0,0,0,.14), 5px 5px 0 -2px #f7f3ea, 6px 6px 0 -2px rgba(0,0,0,.14),
+    8px 8px 0 -3px #f3eee3, 9px 9px 0 -3px rgba(0,0,0,.14), 11px 11px 0 -4px #8f8577, 12px 12px 0 -4px #6f675b,
+    20px 32px 46px -30px rgba(30,40,20,.55); }
+.xb .tl-roles .tl-card { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 16px -12px rgba(0,0,0,.35); }
+
+/* the spiral */
+.xb .tl-co::after { content: ""; position: absolute; z-index: 5; pointer-events: none;
+  right: -25px; left: auto; top: 12px; bottom: 12px; width: 50px; height: auto;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2750%27%20height%3D%2717%27%20viewBox%3D%270%200%2050%2017%27%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%27m%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27%2F%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23d9dde2%27%2F%3E%3Cstop%20offset%3D%27.7%27%20stop-color%3D%27%238f959d%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234d535b%27%2F%3E%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%27h%27%20cx%3D%27.5%27%20cy%3D%27.4%27%20r%3D%27.6%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230d1014%27%2F%3E%3Cstop%20offset%3D%27.75%27%20stop-color%3D%27%231d2229%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233a3f46%27%2F%3E%3C%2FradialGradient%3E%20%3Cfilter%20id%3D%27b%27%20x%3D%27-20%25%27%20y%3D%27-40%25%27%20width%3D%27140%25%27%20height%3D%27180%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%27.9%27%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Cg%20fill%3D%27url(%23h)%27%3E%3Cellipse%20cx%3D%2711%27%20cy%3D%2710.2%27%20rx%3D%273.1%27%20ry%3D%273.3%27%2F%3E%3Cellipse%20cx%3D%2739%27%20cy%3D%2710.2%27%20rx%3D%273.1%27%20ry%3D%273.3%27%2F%3E%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.7%27%3E%3Cpath%20d%3D%27M8.2%2011.6%20A3.1%203.3%200%200%200%2013.8%2011.6%27%2F%3E%3Cpath%20d%3D%27M36.2%2011.6%20A3.1%203.3%200%200%200%2041.8%2011.6%27%2F%3E%3C%2Fg%3E%20%3Cg%20stroke%3D%27%235b6169%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M9.6%2012%20L12.2%209.2%27%2F%3E%3Cpath%20d%3D%27M37.8%2011.8%20L40.4%209.2%27%2F%3E%3C%2Fg%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%273.4%27%20stroke-linecap%3D%27round%27%20filter%3D%27url(%23b)%27%20transform%3D%27translate(1.2%202.6)%27%2F%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27%233f454c%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27url(%23m)%27%20stroke-width%3D%272.7%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M15.5%204.6%20C21%202.4%2030%202.3%2035.5%204.2%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%27.75%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fsvg%3E") center top / 50px 17px repeat-y;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.25)); }
+
+/* stacked layout (phones and small tablets): the notebook is bound along the top */
+@media (max-width: 960px) {
+  .xb .tl-co-card { padding-bottom: 34px !important; border-radius: 9px 9px 3px 3px;
+    background-image: linear-gradient(180deg, transparent 80%, rgba(0,0,0,.1)), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.012%20.35%27%20numOctaves%3D%273%27%20seed%3D%274%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%200%200%200%200%20.27%200%200%200%200%20.22%200%200%200%20.07%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%200%200%200%200%20.3%200%200%200%200%20.25%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E"); background-size: auto, 220px 220px, 160px 160px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 30px -24px rgba(30,40,20,.45); }
+  .xb .tl-roles { border-radius: 3px 3px 9px 9px; padding-top: 40px !important;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.04) 2.5%, transparent 6%),
+      radial-gradient(circle 1.1px, rgba(60,55,45,.42) 95%, transparent),
+      repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, #5b8ec9 24%, transparent) 27px 28px),
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%200%200%200%200%20.3%200%200%200%200%20.25%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+    background-size: auto, 7px 3px, 100% 28px, 160px 160px;
+    background-position: 0 0, 0 24px, 0 40px, 0 0;
+    background-repeat: no-repeat, repeat-x, repeat, repeat;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 2px 2px 0 -1px #fbf8f1, 3px 3px 0 -1px rgba(0,0,0,.14), 5px 5px 0 -2px #f7f3ea, 6px 6px 0 -2px rgba(0,0,0,.14),
+      8px 8px 0 -3px #8f8577, 9px 9px 0 -3px #6f675b, 0 24px 40px -30px rgba(30,40,20,.5); }
+  .xb .tl-co::after { left: 12px; right: 12px; top: auto; bottom: -25px; width: auto; height: 50px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2717%27%20height%3D%2750%27%20viewBox%3D%270%200%2017%2050%27%3E%20%3Cg%20transform%3D%27matrix(0%201%201%200%200%200)%27%3E%3Cdefs%3E%20%3ClinearGradient%20id%3D%27m%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27%2F%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23d9dde2%27%2F%3E%3Cstop%20offset%3D%27.7%27%20stop-color%3D%27%238f959d%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234d535b%27%2F%3E%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%27h%27%20cx%3D%27.5%27%20cy%3D%27.4%27%20r%3D%27.6%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230d1014%27%2F%3E%3Cstop%20offset%3D%27.75%27%20stop-color%3D%27%231d2229%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233a3f46%27%2F%3E%3C%2FradialGradient%3E%20%3Cfilter%20id%3D%27b%27%20x%3D%27-20%25%27%20y%3D%27-40%25%27%20width%3D%27140%25%27%20height%3D%27180%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%27.9%27%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Cg%20fill%3D%27url(%23h)%27%3E%3Cellipse%20cx%3D%2711%27%20cy%3D%2710.2%27%20rx%3D%273.1%27%20ry%3D%273.3%27%2F%3E%3Cellipse%20cx%3D%2739%27%20cy%3D%2710.2%27%20rx%3D%273.1%27%20ry%3D%273.3%27%2F%3E%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.7%27%3E%3Cpath%20d%3D%27M8.2%2011.6%20A3.1%203.3%200%200%200%2013.8%2011.6%27%2F%3E%3Cpath%20d%3D%27M36.2%2011.6%20A3.1%203.3%200%200%200%2041.8%2011.6%27%2F%3E%3C%2Fg%3E%20%3Cg%20stroke%3D%27%235b6169%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M9.6%2012%20L12.2%209.2%27%2F%3E%3Cpath%20d%3D%27M37.8%2011.8%20L40.4%209.2%27%2F%3E%3C%2Fg%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%273.4%27%20stroke-linecap%3D%27round%27%20filter%3D%27url(%23b)%27%20transform%3D%27translate(1.2%202.6)%27%2F%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27%233f454c%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M12.6%2010.6%20C10.5%201.2%2040.5%200.6%2038.2%209.6%27%20fill%3D%27none%27%20stroke%3D%27url(%23m)%27%20stroke-width%3D%272.7%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M15.5%204.6%20C21%202.4%2030%202.3%2035.5%204.2%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%27.75%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E") left center / 17px 50px repeat-x; }
+}
