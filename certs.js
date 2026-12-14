@@ -5,7 +5,8 @@
   var n = cards.length, pad = function (x) { return (x < 10 ? "0" : "") + x; };
 
   // ---- coverflow: the centre card raised in front, its neighbours blurred on each side ----
-  rail.classList.add("cg-stack");
+  rail.classList.add("cg-stack", "cg-fan");
+  if ("IntersectionObserver" in window) { var cfIO = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { rail.classList.add("fan-open"); cfIO.disconnect(); } }, { threshold: .25 }); cfIO.observe(rail); } else rail.classList.add("fan-open");
   var cfCur = 0, cfBusy = false, cfTouched = false;
   var cfNav = document.createElement("div"); cfNav.className = "cg-nav";
   cfNav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificate"><i class="fa-solid fa-arrow-right"></i></button>' +
@@ -21,7 +22,8 @@
     cards.forEach(function (c, i) {
       var d = (i - cfCur + n) % n, pos = d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : d <= n / 2 ? 2 : -2;
       c.classList.remove("p0", "pR", "pL", "pHR", "pHL"); c.classList.add(cfPOS[pos]);
-      c.classList.toggle("is-top", pos === 0); c.setAttribute("aria-hidden", pos ? "true" : "false"); c.tabIndex = pos ? -1 : 0;
+      c.classList.toggle("is-top", pos === 0);
+      var sd = d > n / 2 ? d - n : d; c.style.setProperty("--d", sd); c.style.setProperty("--ad", Math.abs(sd)); c.setAttribute("aria-hidden", pos ? "true" : "false"); c.tabIndex = pos ? -1 : 0;
     });
     Array.prototype.forEach.call(cfDots, function (d, k) { d.classList.toggle("on", k === cfCur); });
     cfCount.textContent = pad(cfCur + 1) + " / " + pad(n);
@@ -110,8 +112,7 @@
     c.addEventListener("click", function (e) {
       e.preventDefault();
       if (cfMoved > 8) { cfMoved = 0; return; }
-      if (c.classList.contains("pR")) { cfNext(); return; }
-      if (!c.classList.contains("is-top")) { cfPrev(); return; }
+      if (!c.classList.contains("is-top")) { cfGo(i); return; }
       track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });

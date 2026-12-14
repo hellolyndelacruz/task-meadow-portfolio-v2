@@ -60,17 +60,18 @@
   var flap = card.querySelector(".flap"), word = flap ? flap.dataset.text : "";
   if (flap) {
     flap.setAttribute("aria-label", word);
-    flap.innerHTML = word.split("").map(function (c) { return '<span aria-hidden="true">' + c + "</span>"; }).join("");
+    flap.innerHTML = word.split("").map(function (c, i) { return '<span aria-hidden="true" style="--i:' + i + '"><b>' + c + "</b></span>"; }).join("");
   }
+  var busy = false;
   function scramble() {
-    if (!flap || still) return;
+    if (!flap || busy) return; busy = true; setTimeout(function () { busy = false; }, 5600);
     var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ?#", cells = flap.children;
     [].forEach.call(cells, function (el, i) {
-      var n = 0, max = 6 + i * 2;
+      var n = 0, max = 3 + i;
       (function step() {
         el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
-        el.textContent = ++n >= max ? word[i] : A[Math.floor(Math.random() * A.length)].toLowerCase();
-        if (n < max) setTimeout(step, 70);
+        el.firstChild.textContent = ++n >= max ? word[i] : A[Math.floor(Math.random() * A.length)].toLowerCase();
+        if (n < max) setTimeout(step, 420);
       })();
     });
   }
@@ -86,5 +87,11 @@
   function go() { setTimeout(scramble, 250); count(); }
   if (wrap.classList.contains("in")) go();
   else { var mo = new MutationObserver(function () { if (wrap.classList.contains("in")) { mo.disconnect(); go(); } }); mo.observe(wrap, { attributes: true, attributeFilter: ["class"] }); }
-  if (flap) flap.addEventListener("mouseenter", scramble);
+  if (flap) {
+    flap.addEventListener("mouseenter", scramble);
+    // replay every few seconds while the word is on screen
+    var seen = false;
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(flap);
+    setInterval(function () { if (seen && !document.hidden) scramble(); }, 9000);
+  }
 })();

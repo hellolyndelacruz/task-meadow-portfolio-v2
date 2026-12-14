@@ -1,0 +1,103 @@
+/* ---------- crossed marquee ribbons between the hero and About ---------- */
+.xrib { position: relative; z-index: 6; height: 0; pointer-events: none; }
+.xrib-band { position: absolute; left: -6vw; right: -6vw; top: 0; overflow: hidden; white-space: nowrap; padding: 13px 0;
+  font: 800 clamp(15px, 1.6vw, 21px)/1 var(--f-body, Nunito, sans-serif); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 14px 30px -14px rgba(0,0,0,.55); }
+.xrib-a { transform: translateY(-50%) rotate(-3.2deg); background: var(--flag, #d52b1e); color: #fff; }
+.xrib-b { transform: translateY(-50%) rotate(2.4deg); background: #fbf6ea; color: #2a211b; }
+.xrib-t { display: inline-flex; animation: xribGo 38s linear infinite; }
+.xrib-b .xrib-t { animation-direction: reverse; animation-duration: 46s; }
+.xrib-t span { display: inline-flex; align-items: center; gap: .9em; padding-right: .9em; }
+.xrib-t i { font-style: normal; color: var(--gold, #e9b949); font-size: .85em; }
+.xrib-b .xrib-t i { color: var(--flag, #d52b1e); }
+@keyframes xribGo { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .xrib-band { padding: 10px 0; } }
+/* keep the tapes moving even when the device asks for less motion: a slow, steady scroll */
+@media (prefers-reduced-motion: reduce) { .xrib .xrib-t { animation: xribGo 60s linear infinite !important; } .xrib .xrib-b .xrib-t { animation-direction: reverse !important; animation-duration: 72s !important; } }
+
+
+/* ---------- About: Lyn's hanging ID badge (drag, throw, tap to flip) ---------- */
+.abl { position: sticky; top: 84px; display: flex; flex-direction: column; align-items: center; padding-top: 0; }
+.abl-rail { width: 70%; height: 8px; border-radius: 8px; background: linear-gradient(180deg, #e6d7bf, #a98d6a); box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.lny { position: relative; width: min(300px, 80vw); transform-origin: 50% 0; will-change: transform; z-index: 2; }
+.lny-strap { display: block; position: relative; margin: 0 auto; width: 28px; height: 96px; overflow: hidden; background: var(--flag, #d52b1e); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.lny-strap::before { content: "TASK MEADOW ✦ TASK MEADOW ✦ TASK MEADOW"; position: absolute; left: 50%; top: 6px; transform: translateX(-50%); writing-mode: vertical-rl;
+  font: 700 9px/1 var(--f-mono, monospace); letter-spacing: .18em; color: rgba(255,255,255,.92); white-space: nowrap; }
+.lny-strap::after { content: ""; position: absolute; left: 50%; top: -5px; width: 15px; height: 15px; transform: translateX(-50%); border-radius: 50%; background: #c9a24a; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.lny-clip { position: absolute; left: 50%; top: -13px; width: 48px; height: 22px; transform: translateX(-50%); border-radius: 6px; z-index: 3; background: linear-gradient(180deg, #f4f4f2, #c4c4bf); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.lny-clip::after { content: ""; position: absolute; left: 11px; right: 11px; top: 8px; height: 5px; border-radius: 4px; background: rgba(0,0,0,.25); }
+.lny-card { all: unset; box-sizing: border-box; display: block; position: relative; width: 100%; aspect-ratio: 30 / 41; cursor: grab; touch-action: pan-y; perspective: 1300px; -webkit-tap-highlight-color: transparent; user-select: none; }
+.lny-card:active { cursor: grabbing; }
+.lny-card:focus-visible { outline: 3px solid var(--gold, #e9b949); outline-offset: 6px; border-radius: 20px; }
+.lny-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.3,1.4,.4,1); }
+.lny.flip .lny-in { transform: rotateY(180deg); }
+.lny-face { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 50px -22px rgba(30,20,10,.6), inset 0 0 0 1px rgba(0,0,0,.06); }
+.lny-front { background: #fffdf8; display: flex; flex-direction: column; color: #1d2733; }
+.lny-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%); transform: translateX(-100%); animation: ablSheen 6s ease-in-out infinite 2s; }
+@keyframes ablSheen { 0%, 70% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
+.abl-cover { position: relative; height: 34%; background: url("assets/swiss/oeschinen.jpg") center 40% / cover; display: flex; justify-content: space-between; align-items: flex-start; padding: 12px; }
+.abl-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%); }
+.abl-brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(20,30,40,.45); color: #fff; font: 700 9.5px var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; }
+.abl-brand .idc-mark { width: 13px; height: 13px; }
+.abl-chip { position: relative; z-index: 1; width: 34px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #f3dc94, #c9a24a 55%, #f0d27a); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.abl-photo { position: relative; width: 116px; height: 116px; margin: -60px 0 0 20px; border-radius: 22px; overflow: visible; }
+.abl-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; border: 4px solid #fffdf8; box-shadow: 0 10px 22px -8px rgba(0,0,0,.45); -webkit-user-drag: none; }
+.abl-dot { position: absolute; right: -2px; bottom: -2px; width: 20px; height: 20px; border-radius: 50%; background: #22c55e; border: 3px solid #fffdf8; animation: ablPulse 2.2s ease-out infinite; }
+@keyframes ablPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow: 0 0 0 12px rgba(34,197,94,0); } }
+.abl-id { display: block; padding: 12px 20px 0; }
+.abl-id small { display: block; font: 600 9.5px/1 var(--f-mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: #8a8a8e; }
+.abl-id b { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; font: 700 21px/1.1 var(--f-display, serif); }
+.abl-id b .verified { width: 18px; height: 18px; flex: none; }
+.abl-id em { display: block; font: 700 13.5px/1.35 var(--f-body, sans-serif); font-style: normal; color: var(--green-d, #2f5d3a); }
+.abl-loc { display: block; margin-top: 8px; font-size: 12.5px; color: #555; }
+.abl-loc i { color: var(--flag, #d52b1e); margin-right: 3px; }
+.abl-strip { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-top: 1px dashed rgba(0,0,0,.14); font: 600 11px var(--f-mono, monospace); letter-spacing: .2em; color: #666; }
+.abl-bars { width: 92px; height: 20px; background: repeating-linear-gradient(90deg, #1d1d1f 0 2px, transparent 2px 4px, #1d1d1f 4px 5px, transparent 5px 8px, #1d1d1f 8px 11px, transparent 11px 13px); opacity: .8; }
+.lny-back { transform: rotateY(180deg); background: radial-gradient(120% 80% at 100% 0%, #3f7550, #1f4a2c 60%, #173a22); color: #fdf8ee; padding: 26px 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.lny-back small { font: 600 9.5px/1 var(--f-mono, monospace); letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+.abl-big { font: 600 23px/1.2 var(--f-display, serif); padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.25); }
+.abl-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.abl-stats span { padding: 10px; border-radius: 12px; background: rgba(255,255,255,.1); font-size: 11.5px; line-height: 1.3; color: rgba(253,248,238,.85); }
+.abl-stats b { display: block; font: 800 22px/1.1 var(--f-display, serif); color: var(--gold, #e9b949); }
+.abl-open { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.abl-open i { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.25); }
+.lny-sig { margin-top: auto; text-align: right; font: 700 34px/1 var(--f-hand, Caveat, cursive); color: #ffe9a8; transform: rotate(-6deg); }
+.lny-hint { display: flex; justify-content: center; gap: 8px; margin: 16px 0 0; font: 600 10.5px/1 var(--f-mono, monospace); letter-spacing: .18em; text-transform: uppercase; color: var(--ink, #2a211b); }
+.lny-hint span { background: rgba(255,255,255,.75); padding: 7px 11px; border-radius: 999px; box-shadow: 0 4px 10px -6px rgba(0,0,0,.3); }
+.abl-connect { margin: 16px 0 8px; font-size: 22px; }
+.abl-social { display: flex; gap: 10px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.85); box-shadow: 0 10px 24px -14px rgba(0,0,0,.4); }
+.abl-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: #2f5d3a; text-decoration: none; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.abl-social a:nth-child(1) { background: #0a66c2; } .abl-social a:nth-child(2) { background: #1877f2; } .abl-social a:nth-child(3) { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); } .abl-social a:nth-child(4) { background: #d44638; } .abl-social a:nth-child(5) { background: #16a34a; }
+.abl-social a:hover { transform: translateY(-3px) scale(1.08); }
+.abl-social a:focus-visible { outline: 3px solid var(--gold, #e9b949); outline-offset: 2px; }
+/* entrance: the badge drops onto its strap */
+.abl .lny { translate: 0 -40px; opacity: 0; transition: translate 1.1s cubic-bezier(.3,1.6,.5,1) .2s, opacity .5s .2s; }
+.abl.in .lny { translate: 0 0; opacity: 1; }
+@media (max-width: 1000px) { .abl { position: relative; top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .abl .lny { transition: translate 1.1s cubic-bezier(.3,1.6,.5,1) .2s, opacity .5s .2s !important; }
+  .lny-in { transition: transform .85s cubic-bezier(.3,1.4,.4,1) !important; }
+  .lny-front::after { animation: ablSheen 6s ease-in-out infinite 2s !important; }
+  .abl-dot { animation: ablPulse 2.2s ease-out infinite !important; }
+  .abl-social a { transition: transform .3s !important; }
+}
+
+/* desktop: the badge hangs from a soft cloth ribbon that comes out from under the red tape above (drawn by lanyard.js) */
+.lny-rope { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; overflow: visible; }
+.lny-rope .rp { filter: drop-shadow(0 7px 6px rgba(0,0,0,.28)); }
+.lny-rope .rp-fill { fill: var(--flag, #d52b1e); }
+/* woven texture: fine bars across the strap, and a looser rib */
+.lny-rope .rp-weave { fill: none; stroke: rgba(70,0,0,.22); stroke-width: 30; stroke-dasharray: 1 1.6; }
+.lny-rope .rp-shade { fill: none; stroke: rgba(0,0,0,.14); stroke-width: 30; stroke-dasharray: 2 9; }
+.lny-rope .rp-sheen { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 7; transform: translate(-2px, -1px); }
+/* stitched edges and a darker woven border */
+.lny-rope .rp-st { fill: none; stroke: rgba(255,235,230,.55); stroke-width: .9; stroke-dasharray: 3 2.4; }
+.lny-rope .rp-edge { fill: none; stroke: rgba(90,0,0,.45); stroke-width: 1.4; }
+.lny-rope text { font: 700 8.5px var(--f-mono, monospace); letter-spacing: .22em; fill: rgba(255,255,255,.9); dominant-baseline: central; }
+html.has-rope .abl { position: relative; top: 0; }
+html.has-rope .abl-rail, html.has-rope .abl .lny-strap { display: none; }
+html.has-rope .abl .lny { margin-top: 40px; translate: none; }
+/* desktop: the badge travels down the About column as you scroll; the lanyard stretches with it */
+html.has-rope .ab { align-items: stretch; }
+html.has-rope .abl { align-self: stretch; justify-content: flex-start; }
+.abl-move { display: flex; flex-direction: column; align-items: center; width: 100%; will-change: transform; }
+html.has-rope .abl { z-index: 30; }

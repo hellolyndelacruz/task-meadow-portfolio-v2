@@ -27,7 +27,7 @@
 #certificates .cg-stack > .cert:not(.p0) .cert-seal { opacity: 0 !important; }
 
 /* swipe hint over the centre card: a hand and arrows drifting left, gone after the first swipe */
-.cg-swipe { position: absolute; z-index: 6; left: 50%; top: calc(30px + min(440px, 74vw) * .36); transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+.cg-swipe { position: absolute; z-index: 6; left: 50%; top: calc(30px + min(560px, 80vw) * .36); transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
   padding: 9px 16px 9px 12px; border-radius: 999px; color: #fff; pointer-events: none; background: rgba(15,22,30,.62); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5);
   font: 700 12px var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; transition: opacity .4s; }
 .cg-swipe .cg-hand { display: inline-block; font-size: 18px; margin-right: 4px; animation: cgHand 1.8s ease-in-out infinite; }
@@ -66,3 +66,32 @@
 }
 
 
+
+/* ---------- fanned deck: cards spread in an arc, the centre one raised ---------- */
+#certificates .cg-stack.cg-fan { --gap: min(150px, 21vw); --open: 0; padding-bottom: 70px !important; }
+#certificates .cg-stack.cg-fan.fan-open { --open: 1; }
+#certificates .cg-fan > .cert:not(.p0) { opacity: calc(1 - max(0, var(--ad) - 2)) !important; filter: none !important;
+  z-index: calc(5 - var(--ad)) !important; pointer-events: auto;
+  transform: translateX(calc(var(--d) * var(--gap) * var(--open))) translateY(calc((var(--ad) * var(--ad) * 9px + var(--ad) * 16px) * var(--open))) rotate(calc(var(--d) * 7deg * var(--open))) scale(calc(1 - var(--ad) * .1)) !important;
+  transition: transform .6s cubic-bezier(.3,1.2,.4,1), opacity .4s; transition-delay: calc(var(--ad) * 30ms); }
+#certificates .cg-fan > .cert:not(.p0) .cert-body { opacity: .35; transition: opacity .4s; }
+#certificates .cg-fan > .cert:not(.p0):hover { filter: none !important; }
+#certificates .cg-fan > .cert:not(.p0):hover .cert-body { opacity: .8; }
+#certificates .cg-fan > .cert.p0 { transition: transform .7s cubic-bezier(.3,1.25,.4,1), box-shadow .5s; }
+#certificates .cg-fan > .cert.p0.dragging { transition: none; }
+@media (max-width: 760px) { #certificates .cg-stack.cg-fan { --gap: 17vw; padding-bottom: 46px !important; } }
+@media (prefers-reduced-motion: reduce) { #certificates .cg-fan > .cert { transition: none !important; } }
+
+/* performance: no live backdrop blur or filters in the fan; a baked frosted look instead, dimming through a cheap overlay */
+#certificates .cg-fan > .cert { -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: linear-gradient(160deg, rgba(120,140,150,.78), rgba(40,55,62,.82)) !important; contain: layout paint; backface-visibility: hidden; }
+#certificates .cg-fan > .cert::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0b1418; opacity: calc(var(--ad, 0) * .14); pointer-events: none; transition: opacity .4s; z-index: 2; }
+#certificates .cg-fan > .cert:not(.p0):hover::after { opacity: 0; }
+#certificates .cg-fan > .cert:not(.p0) { box-shadow: 0 16px 30px -18px rgba(0,0,0,.6) !important; }
+#certificates .cg-fan > .cert:not(.p0) .cert-body { transition: none; }
+
+/* bigger deck: fills the wide band */
+#certificates .cg-stack.cg-fan { --gap: min(230px, 22vw); }
+#certificates .cg-fan > .cert { width: min(560px, 80vw); }
+#certificates .cg-fan > .cert .cert-body h3 { font-size: clamp(20px, 1.8vw, 26px); }
+@media (max-width: 760px) { #certificates .cg-stack.cg-fan { --gap: 16vw; } #certificates .cg-fan > .cert { width: min(440px, 76vw); } }

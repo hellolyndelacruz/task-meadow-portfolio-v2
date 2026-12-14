@@ -36,8 +36,11 @@
 .flap > span { position: relative; display: inline-grid; place-items: center; min-width: .74em; padding: .05em .08em .08em; border-radius: 7px; font: 700 .76em/1 var(--f-mono); color: var(--tg);
   background: linear-gradient(180deg, #2a3038 0 50%, #1b2026 50% 100%); box-shadow: 0 3px 0 #0d1013, 0 8px 14px -6px rgba(0,0,0,.45); }
 .flap > span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.55); }
-.flap > span.flip { animation: flapIn .14s ease-in-out; }
+.flap > span.flip { animation: flapIn .4s ease-in-out; }
+.flap > span > b { font: inherit; color: var(--tg); animation: flapHue 10s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.45s); }
+@keyframes flapHue { 0%, 100% { color: var(--tg); } 25% { color: #ff6b5e; } 50% { color: #6fb6ff; } 75% { color: #7fd99a; } }
 @keyframes flapIn { 0% { transform: rotateX(0); } 50% { transform: rotateX(-88deg); } 100% { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .flap > span.flip { animation: flapIn .4s ease-in-out !important; } .flap > span > b { animation: flapHue 10s ease-in-out infinite !important; animation-delay: calc(var(--i, 0) * -.45s) !important; } }
 
 .tkt-lead { margin: 0 0 22px; max-width: 520px; font-size: 16px; line-height: 1.65; color: var(--ti2); }
 

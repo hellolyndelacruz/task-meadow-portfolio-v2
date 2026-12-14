@@ -1,0 +1,36 @@
+/* ---------- About: skills, remote setup and education in one tabbed card ---------- */
+.ab-card.ab-more { grid-column: 1 / -1; padding: 18px 22px 20px; }
+.abm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.abm-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card-2, rgba(0,0,0,.04)); border: 1px solid var(--line); }
+.abm-tabs button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  font: 700 13.5px var(--f-body); color: var(--ink-2); transition: background .25s, color .25s, box-shadow .25s; }
+.abm-tabs button i { color: var(--green); font-size: 13px; transition: color .25s; }
+.abm-tabs button:hover { color: var(--ink); }
+.abm-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 6px 14px -8px rgba(0,0,0,.35); }
+.abm-tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.ab-more .rw-go { position: static; transition: opacity .3s; }
+.ab-more:not(.abm-on2) .rw-go { opacity: 0; pointer-events: none; }
+
+/* all panes share one grid cell, so the card keeps the tallest pane's height and never jumps */
+.abm-panes { display: grid; grid-template-columns: minmax(0, 1fr); }
+.abm-pane, .ab-card .abm-pane { grid-area: 1 / 1 !important; padding: 0 !important; display: block !important; min-width: 0; transition: opacity .3s ease, transform .3s ease; }
+.abm-pane[hidden] { visibility: hidden; opacity: 0; transform: translateY(6px); pointer-events: none; }
+.abm-pane.ab-train { display: flex !important; flex-direction: column; }
+.ab-more .ab-tags { margin-bottom: 12px; }
+.ab-more .ab-link { margin-top: auto; }
+.ab-more .ab-edu ul { max-width: 640px; }
+.ab-more .ab-ready-list.rw-list { gap: 10px; }
+.ab-more .ab-ready-list .rw { padding: 12px 12px 14px !important; }
+.ab-more .rw-top { margin-bottom: 6px; }
+.ab-more .rw-vis { width: 34px; height: 34px; border-radius: 10px; }
+.ab-more .rw em { font-size: 16px; }
+
+@media (max-width: 560px) {
+  .ab-card.ab-more { padding: 16px 14px 18px; }
+  .abm-tabs { width: 100%; }
+  .abm-tabs button { flex: 1; justify-content: center; padding: 8px 6px; font-size: 12.5px; gap: 6px; }
+  .abm-tabs button i { display: none; }
+  .ab-more .rw-go { display: none; }
+  .ab-more .ab-ready-list.rw-list { grid-template-columns: 1fr 1fr; }
+  .ab-more .rw small { display: none; }
+}
